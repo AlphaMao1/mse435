@@ -21,5 +21,5 @@
 9. **Astro 的 build 插件体系是唯一构建入口**：compiler 输出经 `import.meta.glob` 读入，因此 dev/build 前必须先跑 `pnpm compile`（root 脚本已串联）。这是刻意选择——渲染进程永远不接触原始 Markdown。
 10. **Playwright 视觉回归为基线生成模式**：本轮产出 baselines（screenshots/），尚未开启像素 diff 断言（避免首版噪声误报）；CI 中应先 `--update-snapshots` 固化再转断言模式。
 11. **axe target-size 的行内豁免**是显式决定：散文脚注角标与文本链接适用 WCAG 2.5.8 行内例外，规则在扫描中禁用并由补充断言（非行内控件 ≥24px）接管，详见 accessibility.json 的 rule 字段。
-12. **L3 中美成本「编辑推演」计算器暂缓**：功能原型已完成但属新增交互，按用户要求先在独立 worktree 实施、确认后再合并；当前页面提供同等信息的静态表格与来源链接。
+12. **L3 中美成本「编辑推演」计算器：不做（用户决定，2026-08-27）**。原型曾在独立 worktree 完成并测试通过，最终确认放弃合并；页面保留承载同等信息的静态对照与来源链接，交互层面以 L3 workload-location 与图片 lightbox 为限。
 13. **讲者头像覆盖率 6/9**：Chase Lochmiller、Sachin Katti、Tuhin Srivastava、Yash Patil、Eric Kauderer-Abrams 中未取得可靠公开肖像者以字章呈现（Yash Patil、Eric 同此）；后续拿到可引用来源后在 `fetch-identities.mjs` 增补候选即可自动更新。
