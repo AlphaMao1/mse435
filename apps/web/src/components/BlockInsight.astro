@@ -8,11 +8,14 @@ interface Props {
 const { node } = Astro.props;
 const meta = node.meta;
 
-const quoteStart = node.textExcerpt.slice(0, 12);
-let tag = "用户洞察";
+let tag = "";
 if (meta.type === "external-research") tag = "延伸研究";
 else if (meta.type === "speaker-prediction") tag = "讲者预测";
-else if (meta.type === "user-insight" && quoteStart.startsWith("课程结束后看")) tag = "";
+else if (meta.type === "user-insight") {
+  // ownership is now explicit in the quote itself; avoid doubling the label
+  const quoteStart = node.textExcerpt.slice(0, 16);
+  tag = quoteStart.includes("Alpha Mao 观点") ? "" : "Alpha Mao 观点";
+}
 
 const speakerName = meta.speaker ?? "";
 const timeLabel = meta.time ?? "";

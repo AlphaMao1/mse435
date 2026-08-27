@@ -260,3 +260,77 @@ for (const rootEl of document.querySelectorAll<HTMLElement>(".wl-explainer")) {
     });
   }
 }
+
+
+/* ------------------------------------------------------------------ */
+/* 4. Original-image viewer (Figure Focus, lightweight)                */
+/* ------------------------------------------------------------------ */
+
+let lb: HTMLDialogElement | null = null;
+
+function ensureLightbox(): HTMLDialogElement {
+  if (lb) return lb;
+  lb = document.createElement("dialog");
+  lb.className = "fig-lightbox";
+  lb.innerHTML =
+    '<div class="lb-bar">' +
+    '<span class="lb-title" role="heading" aria-level="2"></span>' +
+    '<span><button class="lb-close" type="button">关闭 Esc</button>' +
+    '<a class="lb-open" target="_blank" rel="noopener noreferrer">在新窗口打开原图 ↗</a></span>' +
+    "</div>" +
+    '<div class="lb-scroll"><img alt="" draggable="false" /></div>';
+  document.body.appendChild(lb);
+  const close = () => lb?.close();
+  lb.querySelector(".lb-close")!.addEventListener("click", close);
+  lb.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).classList.contains("lb-scroll")) close();
+  });
+  lb.addEventListener("cancel", (e) => e.preventDefault());
+  // wheel-free drag pan
+  const sc = lb.querySelector<HTMLElement>(".lb-scroll")!;
+  let down = false;
+  let sx = 0;
+  let sy = 0;
+  sc.addEventListener("pointerdown", (e) => {
+    down = true;
+    sx = e.clientX + sc.scrollLeft;
+    sy = e.clientY + sc.scrollTop;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    sc.scrollLeft = sx - e.clientX;
+    sc.scrollTop = sy - e.clientY;
+  });
+  window.addEventListener("pointerup", () => (down = false));
+  return lb;
+}
+
+document.addEventListener("click", (e) => {
+  const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-zoom-src]");
+  if (!btn) return;
+  const src = btn.getAttribute("data-zoom-src");
+  if (!src) return;
+  e.preventDefault();
+  const box = ensureLightbox();
+  const figureEl = btn.closest("figure");
+  const cap = figureEl?.querySelector(".fig-caption, figcaption")?.textContent?.trim() ?? "";
+  const alt = figureEl?.querySelector("img")?.getAttribute("alt") ?? "";
+  box.querySelector(".lb-title")!.textContent = cap.slice(0, 120) || alt;
+  box.querySelector<HTMLAnchorElement>(".lb-open")!.href = src;
+  const img = box.querySelector("img")!;
+  img.src = src;
+  img.alt = alt;
+  box.showModal();
+});
+
+/* ------------------------------------------------------------------ */
+/* 5. Visible affordance for horizontally clipped panes                 */
+/* ------------------------------------------------------------------ */
+
+const markScrollables = () => {
+  document.querySelectorAll<HTMLElement>(".spec-body, .table-scroll").forEach((el) => {
+    el.classList.toggle("is-scrollable", el.scrollWidth > el.clientWidth + 8 && !el.closest("details"));
+  });
+};
+markScrollables();
+window.addEventListener("resize", markScrollables, { passive: true });

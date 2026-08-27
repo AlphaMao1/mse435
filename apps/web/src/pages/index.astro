@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { orderedArticles, course } from "../lib/content";
+import { orgMark } from "../lib/identities";
 ---
 
 <Base title="MS&E 435｜AI 超级周期经济学 · 中文课程编校版" description={course.lectures[0]?.summary} current="home">
@@ -28,7 +29,13 @@ import { orderedArticles, course } from "../lib/content";
               <span class="toc-body">
                 <span class="toc-title">{index.title}</span>
                 <span class="toc-summary">{index.summary}</span>
-                <span class="meta-line">
+                <span class="meta-line toc-speakers">
+                  {[...new Set(index.speakers.map((x) => x.organization).filter(Boolean))].map((o) => {
+                    const m = orgMark(o);
+                    return m ? (
+                      <img class="toc-mark" src={m.src} alt={`${o} 标志`} width="14" height="14" loading="lazy" decoding="async" />
+                    ) : null;
+                  })}
                   {index.speakers.map((s) => s.name).join(" · ")} · {index.date}
                 </span>
               </span>

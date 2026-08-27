@@ -1,0 +1,122 @@
+{
+  "schema": "mse435-identities/v1",
+  "fetched": "2026-08-27T13:26:10.125Z",
+  "people": {
+    "apoorv-agrawal": {
+      "file": "p-apoorv-agrawal.jpg",
+      "sourceUrl": "https://unavatar.io/github/apoorv03",
+      "bytes": 23714,
+      "name": "Apoorv Agrawal"
+    },
+    "chase-lochmiller": {
+      "file": "p-chase-lochmiller.svg",
+      "sourceUrl": "monogram-fallback",
+      "bytes": 300,
+      "name": "Chase Lochmiller"
+    },
+    "ali-ghodsi": {
+      "file": "p-ali-ghodsi.jpg",
+      "sourceUrl": "https://unavatar.io/github/alighodsi",
+      "bytes": 14266,
+      "name": "Ali Ghodsi"
+    },
+    "sachin-katti": {
+      "file": "p-sachin-katti.svg",
+      "sourceUrl": "monogram-fallback",
+      "bytes": 300,
+      "name": "Sachin Katti"
+    },
+    "yash-patil": {
+      "file": "p-yash-patil.svg",
+      "sourceUrl": "monogram-fallback",
+      "bytes": 300,
+      "name": "Yash Patil"
+    },
+    "tuhin-srivastava": {
+      "file": "p-tuhin-srivastava.svg",
+      "sourceUrl": "monogram-fallback",
+      "bytes": 300,
+      "name": "Tuhin Srivastava"
+    },
+    "guillermo-rauch": {
+      "file": "p-guillermo-rauch.jpg",
+      "sourceUrl": "https://unavatar.io/github/rauchg",
+      "bytes": 29330,
+      "name": "Guillermo Rauch"
+    },
+    "eric-kaudererer-abrams": {
+      "file": "p-eric-kaudererer-abrams.svg",
+      "sourceUrl": "monogram-fallback",
+      "bytes": 300,
+      "name": "Eric Kauderer-Abrams"
+    },
+    "josh-meier": {
+      "file": "p-josh-meier.png",
+      "sourceUrl": "https://unavatar.io/github/joshmeier",
+      "bytes": 1529,
+      "name": "Josh Meier"
+    }
+  },
+  "orgs": {
+    "altimeter": {
+      "file": "o-altimeter.jpg",
+      "sourceUrl": "https://unavatar.io/twitter/altimetercap",
+      "bytes": 7953,
+      "name": "Altimeter"
+    },
+    "crusoe": {
+      "file": "o-crusoe.png",
+      "sourceUrl": "https://www.crusoe.ai/favicon.ico",
+      "bytes": 19121,
+      "name": "Crusoe"
+    },
+    "databricks": {
+      "file": "o-databricks.png",
+      "sourceUrl": "https://unavatar.io/github/databricks",
+      "bytes": 23611,
+      "name": "Databricks"
+    },
+    "openai": {
+      "file": "o-openai.png",
+      "sourceUrl": "https://unavatar.io/github/openai",
+      "bytes": 4081,
+      "name": "OpenAI"
+    },
+    "stanford": {
+      "file": "o-stanford.svg",
+      "sourceUrl": "monogram-fallback",
+      "bytes": 298,
+      "name": "Stanford"
+    },
+    "applied-compute": {
+      "file": "o-applied-compute.png",
+      "sourceUrl": "https://unavatar.io/github/applied-compute",
+      "bytes": 7018,
+      "name": "Applied Compute"
+    },
+    "baseten": {
+      "file": "o-baseten.ico",
+      "sourceUrl": "https://www.baseten.co/favicon.ico",
+      "bytes": 15406,
+      "name": "Baseten"
+    },
+    "vercel": {
+      "file": "o-vercel.png",
+      "sourceUrl": "https://unavatar.io/github/vercel",
+      "bytes": 2754,
+      "name": "Vercel"
+    },
+    "anthropic": {
+      "file": "o-anthropic.ico",
+      "sourceUrl": "https://www.anthropic.com/favicon.ico",
+      "bytes": 15086,
+      "name": "Anthropic"
+    },
+    "chai-discovery": {
+      "file": "o-chai-discovery.png",
+      "sourceUrl": "https://unavatar.io/github/chaidiscovery",
+      "bytes": 1517,
+      "name": "Chai Discovery"
+    }
+  }
+}

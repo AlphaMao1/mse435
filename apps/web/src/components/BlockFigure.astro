@@ -3,11 +3,19 @@ import type { BlockSegment } from "@mse435/content-schema";
 import { sourceById } from "../lib/content";
 import { figureMode } from "../lib/figureLayouts";
 
+/* intrinsic sizes captured by sync-assets → never upscale small slides */
+const sizeFiles = import.meta.glob("../../public/data/images.json", { eager: true }) as Record<
+  string,
+  { default: Record<string, { w: number; h: number }> }
+>;
+const SIZES: Record<string, { w: number; h: number }> = Object.values(sizeFiles)[0]?.default ?? {};
+
 interface Props {
   node: BlockSegment;
 }
 const { node } = Astro.props;
 const meta = node.meta;
+const nat = meta.webAsset ? SIZES[meta.webAsset] : undefined;
 
 const PROVENANCE_LABELS: Record<string, string> = {
   "publisher-original": "出版物原图",
@@ -19,6 +27,8 @@ const PROVENANCE_LABELS: Record<string, string> = {
 };
 const provLabel = meta.provenance ? PROVENANCE_LABELS[meta.provenance] ?? meta.provenance : undefined;
 const sourceRec = meta.sourceId ? sourceById(meta.sourceId) : undefined;
+const wAttr = nat?.w;
+const hAttr = nat?.h;
 const captionHtml = node.payloadHtml.join("");
 const aside = figureMode(meta.id) === "wide";
 ---
@@ -31,6 +41,9 @@ const aside = figureMode(meta.id) === "wide";
           <img
             src={meta.webAsset}
             alt={meta.alt ?? ""}
+            width={wAttr}
+            height={hAttr}
+            style={`--nat-w:${wAttr}px`}
             loading="lazy"
             decoding="async"
           />
@@ -56,7 +69,16 @@ const aside = figureMode(meta.id) === "wide";
     ) : (
       <>
         <div class="fig-media">
-          <img src={meta.webAsset} alt={meta.alt ?? ""} loading="lazy" decoding="async" />
+          <img
+            class="fig-img"
+            src={meta.webAsset}
+            alt={meta.alt ?? ""}
+            width={wAttr}
+            height={hAttr}
+            style={`--nat-w:${wAttr}px`}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <figcaption>
           <div class="fig-caption" set:html={captionHtml} />
@@ -71,6 +93,11 @@ const aside = figureMode(meta.id) === "wide";
               <a class="src-chip" href={meta.source} target="_blank" rel="noopener noreferrer">
                 来源链接 ↗
               </a>
+            )}
+            {meta.webAsset && (
+              <button class="fig-zoom" type="button" data-zoom-src={meta.webAsset} aria-haspopup="dialog">
+                放大查看 ⤢
+              </button>
             )}
           </div>
         </figcaption>

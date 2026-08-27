@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,7 +7,7 @@ const srcAssets = join(here, "../../content/assets");
 const dest = join(here, "public");
 
 if (!existsSync(srcAssets)) {
-  console.error(`[sync-assets] missing ${srcAssets} — run the compiler first (content/ lives at repo root)`);
+  console.error(`[sync-assets] missing ${srcAssets}`);
   process.exit(1);
 }
 mkdirSync(dest, { recursive: true });
@@ -26,10 +26,68 @@ for (const f of ["source-registry.json", "search-records.json", "course.json"]) 
   if (existsSync(p)) cpSync(p, join(dataDir, f));
 }
 
-function count(dir) {
-  return readdirSync(dir).length;
+/* ---------------------------------------------------------------
+   intrinsic-size manifest — renderer uses natural sizes so small
+   slide reconstructions are never upscaled into blur
+   --------------------------------------------------------------- */
+function dim(buf) {
+  if (buf.length > 24 && buf[0] === 0x89 && buf[1] === 0x50) {
+    return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  }
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let o = 2;
+    while (o < buf.length - 9) {
+      if (buf[o] !== 0xff) {
+        o++;
+        continue;
+      }
+      const marker = buf[o + 1];
+      const len = buf.readUInt16BE(o + 2);
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return { w: buf.readUInt16BE(o + 7), h: buf.readUInt16BE(o + 5) };
+      }
+      o += 2 + len;
+    }
+    return null;
+  }
+  if (buf.length > 30 && buf.subarray(8, 12).toString() === "WEBP") {
+    const fmt = buf.subarray(12, 16).toString();
+    try {
+      if (fmt === "VP8 ") return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+      if (fmt === "VP8L") {
+        const b = buf.readUInt32LE(21);
+        return { w: (b & 0x3fff) + 1, h: ((b >> 14) & 0x3fff) + 1 };
+      }
+      if (fmt === "VP8X") {
+        return {
+          w: 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16)),
+          h: 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16)),
+        };
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+  return null;
 }
-console.log(
-  `[sync-assets] assets: ${count(join(dest, "assets"))} lectures · data files synced`,
-);
-void statSync;
+
+function walkImg(dir, acc = []) {
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) walkImg(p, acc);
+    else if (/\.(png|jpe?g|webp)$/i.test(f)) acc.push(p);
+  }
+  return acc;
+}
+
+const manifest = {};
+for (const p of walkImg(join(dest, "assets"))) {
+  const d = dim(readFileSync(p));
+  if (!d) continue;
+  const rel = p.slice(join(dest, "assets").length + 1).split(/[\\/]/).join("/");
+  manifest[`/assets/${rel}`] = d;
+}
+writeFileSync(join(dataDir, "images.json"), JSON.stringify(manifest));
+
+console.log(`[sync-assets] assets + ${Object.keys(manifest).length} image sizes synced`);

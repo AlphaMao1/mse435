@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ArticleFlow from "../../components/ArticleFlow.astro";
 import { orderedArticles } from "../../lib/content";
+import { speakerIdentities } from "../../lib/identities";
 
 export function getStaticPaths() {
   return orderedArticles().map((x) => ({ params: { slug: x.index.slug } }));
@@ -13,9 +14,7 @@ const found = all.find((x) => x.index.slug === slug);
 if (!found) throw new Error(`article not found: ${slug}`);
 const { article } = found;
 
-const speakersLine = article.speakers
-  .map((s) => s.name + (s.organization ? `（${s.organization}）` : ""))
-  .join(" · ");
+const identities = speakerIdentities(article);
 
 /* LectureHeader contract (Design System §6): surface the 2–4 canonical
    questions the lecture answers. They already exist in the 本课在回答什么
@@ -53,8 +52,33 @@ const questions = headerQuestions(article);
       {article.titleEn && <p class="meta-line" style="margin:-10px 0 18px;">{article.titleEn}</p>}
       <p class="lecture-deck">{article.summary}</p>
       <div class="lecture-meta meta-line hairline-top">
-        <span>{speakersLine}</span>
-        <span>约 {article.stats.reading_minutes ?? "?"} 分钟</span>
+        <div class="identity-row">
+          {
+            identities.map((sp) => (
+              <span class="ident-chip">
+                {sp.avatarSrc && (
+                  <img
+                    class="ident-face"
+                    src={sp.avatarSrc}
+                    alt={`讲者 ${sp.name} 的照片`}
+                    width="42"
+                    height="42"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                {sp.orgSrc && (
+                  <img class="ident-org" src={sp.orgSrc} alt="" width="16" height="16" loading="lazy" decoding="async" />
+                )}
+                <span class="ident-text">
+                  <span class="ident-name">{sp.name}</span>
+                  {sp.organization && <span class="ident-orgname">{sp.organization}</span>}
+                </span>
+              </span>
+            ))
+          }
+          <span class="meta-plain">约 {article.stats.reading_minutes ?? "?"} 分钟</span>
+        </div>
       </div>
 
       {

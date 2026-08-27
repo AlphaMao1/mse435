@@ -16,11 +16,11 @@ const MODES: Record<string, FigureMode> = {
   "l01-value-stack-2026": "reading",
   "l01-gross-profit-share": "reading",
   // L3 — engineering system course; give the physical/evidence figures room
-  "l03-ai-factory-components": "wide",
+  "l03-ai-factory-components": "reading", // 640×360 源图：避免放大发糊
   "l03-electrons-to-intelligence": "reading",
-  "l03-cost-build-up": "wide",
+  "l03-cost-build-up": "reading", // 640×360
   "l03-workload-location": "stage",
-  "l03-iaas-economics": "reading",
+  "l03-iaas-economics": "reading", // 640×360
   "l03-managed-ai-economics": "reading",
   // L4–L9
   "l04-value-stack": "reading",

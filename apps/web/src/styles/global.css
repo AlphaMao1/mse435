@@ -685,10 +685,98 @@ figure.ms-figure {
   margin: 44px 0;
   padding: 0;
 }
-.fig-media img {
-  width: 100%;
+.fig-media {
+  text-align: center;
+}
+/* natural-size cap prevents upscaling 640px slide reconstructions */
+.fig-media img,
+img.fig-img {
+  display: inline-block;
+  max-width: min(100%, var(--nat-w, 100%));
+  height: auto;
   border: 1px solid var(--mse-hairline);
   background: var(--mse-surface);
+}
+.fig-zoom {
+  all: unset;
+  cursor: zoom-in;
+  font: inherit;
+  font-family: var(--mse-font-meta);
+  font-size: 11px;
+  color: var(--mse-evidence);
+  padding: 5px 2px;
+}
+.fig-zoom:hover {
+  color: var(--mse-course);
+}
+
+/* horizontally clipped panes get a visible affordance instead of silent cut */
+.is-scrollable {
+  position: relative;
+}
+.is-scrollable::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 42px;
+  pointer-events: none;
+  background: linear-gradient(to left, rgba(246, 242, 235, 0.95), rgba(246, 242, 235, 0));
+}
+
+/* original-image viewer (progressive enhancement; 原图 link is the fallback) */
+dialog.fig-lightbox {
+  border: none;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(23, 23, 23, 0.92);
+}
+dialog.fig-lightbox:not([open]) {
+  display: none;
+}
+.fig-lightbox .lb-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  z-index: 3;
+  background: rgba(23, 23, 23, 0.85);
+  color: #efeae1;
+  font-family: var(--mse-font-meta);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.fig-lightbox .lb-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fig-lightbox a,
+.fig-lightbox button.lb-close {
+  all: unset;
+  cursor: pointer;
+  color: #f6d9d9;
+  border-bottom: 1px solid rgba(246, 217, 217, 0.5);
+  padding: 5px 8px;
+  min-height: 0;
+  white-space: nowrap;
+}
+.fig-lightbox .lb-scroll {
+  position: absolute;
+  inset: 48px 0 0;
+  overflow: auto;
+  cursor: grab;
+  display: grid;
+  place-items: center;
+}
+.fig-lightbox .lb-scroll img {
+  margin: auto;
+  max-width: none;
+  user-select: none;
 }
 .fig-layout-wide {
   display: grid;
@@ -894,4 +982,65 @@ figcaption em,
 /* diagrams keep their own scroll behavior inside the body pane */
 .spec-frame svg {
   min-width: 640px;
+}
+
+
+/* ---------------- identity cluster ---------------- */
+.identity-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+}
+.ident-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.ident-face {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--mse-surface);
+  box-shadow: 0 0 0 1px var(--mse-border);
+}
+.ident-org {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  margin-left: -26px;
+  align-self: flex-end;
+  transform: translateY(6px);
+  background: #fff;
+  border-radius: 3px;
+  padding: 1px;
+  box-shadow: 0 0 0 1px var(--mse-hairline);
+}
+.ident-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+.ident-name {
+  font-size: 14.5px;
+  font-weight: 650;
+}
+.ident-orgname,
+.meta-plain {
+  font-family: var(--mse-font-meta);
+  font-size: 11px;
+  color: var(--mse-ink-muted);
+  letter-spacing: 0.03em;
+}
+.toc-mark {
+  vertical-align: -2px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: #fff;
+  padding: 1px;
+  box-shadow: 0 0 0 1px var(--mse-hairline);
+}
+.toc-mark + .toc-mark {
+  margin-left: 2px;
 }
