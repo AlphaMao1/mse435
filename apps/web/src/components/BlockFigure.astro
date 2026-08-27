@@ -11,9 +11,11 @@ const meta = node.meta;
 
 const PROVENANCE_LABELS: Record<string, string> = {
   "publisher-original": "出版物原图",
-  "publisher-original-rendered-capture": "原文渲染截图",
-  "secondary-slide-reconstruction-from-official-video": "课堂画面二次恢复",
-  "secondary-reconstruction-from-official-video": "课堂画面二次恢复",
+  "publisher-original-rendered-capture": "原文页面截图",
+  "publisher-original-via-author-rss": "作者原文（RSS 抓取）",
+  "reconstructed-frame-from-official-video": "据官方录像截帧恢复的画面",
+  "secondary-slide-reconstruction-from-official-video": "据官方录像重绘的课堂画面",
+  "secondary-reconstruction-from-official-video": "据官方录像重绘的课堂画面",
 };
 const provLabel = meta.provenance ? PROVENANCE_LABELS[meta.provenance] ?? meta.provenance : undefined;
 const sourceRec = meta.sourceId ? sourceById(meta.sourceId) : undefined;

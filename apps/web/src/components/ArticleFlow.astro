@@ -4,6 +4,7 @@ import BlockFigure from "./BlockFigure.astro";
 import BlockQA from "./BlockQA.astro";
 import BlockInsight from "./BlockInsight.astro";
 import BlockProseClaim from "./BlockProseClaim.astro";
+import FlowAfter from "./FlowAfter.astro";
 import FigureSpec from "./FigureSpec.astro";
 import { figureMode } from "../lib/figureLayouts";
 
@@ -54,20 +55,19 @@ const items = article.nodes;
     switch (n.payloadKind) {
       case "image": {
         const mode = figureMode(n.meta.id);
-        return mode === "reading" ? (
-          <div class="wrap-read">
+        const body = (
+          <>
             <BlockFigure node={n} />
-          </div>
-        ) : (
-          <div class="wrap-wide">
-            <BlockFigure node={n} />
-          </div>
+            <FlowAfter node={n} />
+          </>
         );
+        return mode === "reading" ? <div class="wrap-read">{body}</div> : <div class="wrap-wide">{body}</div>;
       }
       case "figure-spec":
         return (
           <div class:list={[figureMode(n.meta.id) === "stage" ? "wrap-stage" : "wrap-read"]}>
             <FigureSpec node={n} />
+            <FlowAfter node={n} />
           </div>
         );
       case "qa":

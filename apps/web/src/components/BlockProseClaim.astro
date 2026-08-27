@@ -2,14 +2,15 @@
 import type { BlockSegment } from "@mse435/content-schema";
 
 /** course-claim / calculation / context-card — ordinary prose with an anchor.
- *  Calculation gets a structured formula presentation; claims stay pure. */
+ *  Calculation gets a structured formula presentation; claims stay pure.
+ *  Compiler output is whitelist-serialized trusted HTML (ADR-003). */
 interface Props {
   node: BlockSegment;
 }
 const { node } = Astro.props;
 const meta = node.meta;
 
-let html = node.flowHtml.join("");
+let html = node.flowHtml.join("\n");
 if (meta.type === "calculation") {
   // first standalone code paragraph becomes the formula plate
   html = html.replace(
@@ -22,11 +23,11 @@ if (meta.type === "calculation") {
 {
   meta.type === "calculation" ? (
     <div id={meta.anchor} class="calc-block ms-block" data-type="calculation" data-origin={meta.origin}>
-      {html}
+      <Fragment set:html={html} />
     </div>
   ) : (
     <div id={meta.anchor} class="ms-block" data-kind="claim" data-type={meta.type}>
-      {html}
+      <Fragment set:html={html} />
     </div>
   )
 }

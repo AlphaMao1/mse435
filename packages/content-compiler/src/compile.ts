@@ -218,6 +218,7 @@ export function compileLecture(
     if (
       payloadKind !== "prose" &&
       payloadKind !== "image" &&
+      payloadKind !== "figure-spec" && // formal visuals may exist without a seed payload
       payloadHtml.length === 0 &&
       !(payloadKind === "qa")
     ) {

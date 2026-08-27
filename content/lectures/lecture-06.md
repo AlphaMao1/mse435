@@ -37,7 +37,7 @@ updated: 2026-08-27
 
 ## 人物与来源口径
 
-**Yash Patil** 是企业 AI 公司创始人兼 CEO。Stanford Course Materials 将公司写作 **Applied Intelligence**；课堂开场画面和口头介绍则使用 **Applied Compute**。公开标题沿用官方课程页，来源层保留这一差异，不静默替任何一方更名。官方课程页日期为 **May 08**，开场画面显示 **May 7, 2026**；本文 frontmatter 采用课程页日期。[^lecture]
+**Yash Patil** 是企业 AI 公司创始人兼 CEO。Stanford Course Materials 将公司写作 **Applied Intelligence**；课堂开场画面和口头介绍则使用 **Applied Compute**。公开标题沿用官方课程页，来源层保留这一差异，不静默替任何一方更名。官方课程页日期为 5 月 8 日，开场画面写的是 May 7, 2026——两处不一致照实保留，本站采用课程页日期。[^lecture]
 
 Yash 的产品位置决定了课堂视角：他关心的不是通用榜单上最强的模型，而是模型能否在某家企业的具体任务上达到可定义、可复现、可持续改善的结果。
 

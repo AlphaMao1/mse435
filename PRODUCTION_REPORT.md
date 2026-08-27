@@ -46,6 +46,20 @@
 
 源代码 repo（本目录）、pnpm-lock.yaml、`apps/web/dist/` 静态产物、compiler outputs（build/content-model/*）、测试与 QA 报告（tests/qa/*）、golden 截图包（screenshots/）、`PRODUCTION_STATUS.md`、`KNOWN_LIMITATIONS.md`、`CONTENT_ISSUES.md`（本轮为空）、ADR 001–003、构建/预览/测试命令（README.md）。
 
-## 6. 剩余事项
+## 6. 第二轮｜面向陌生读者的内容审查（2026-08-27）
+
+按"对外公开、零上下文可读"标准对内容与渲染文本重审，结论：
+
+**过程残留清零**。全量模式扫描（Dossier/Study Pack/语义块/figure-spec/frontmatter/v1v2/轮次/会话与工具痕迹/占位符）在可见正文中仅命中三类问题并已修复：L6/L7/L8 的日期记账句（去除 frontmatter 等私有词汇，事实保留）、L5 的"编辑图说明"绘图指令段（改写为读者引出句）、L7 一处论文体自指；`mse435:block` 注释层按规范本就不进入阅读视图。
+
+**术语先行检查通过**：抽查 prefill/KV cache/Tensor Core/HBM/NVLink/TTFT/ARR/checkpoint/system of record/VHH/scFv/CRO/target crowding 等，全部在首次出现处有中文地基或同位解释；跨课引用使用编号+主题（课程含目录语境）。
+
+**依赖清晰性**：关键数字→脚注→Source Registry 链路自动校验；每个图形的来源行/折叠数据表/alt 描述齐备；prev-next 与搜索深链测试覆盖。
+
+**重审中发现并修复的严重回归**（详见 CONTENT_ISSUES.md 渲染层部分）：figure 类块的后续正文未渲染、claim 块被转义为字面 HTML、两个 spec 视觉改写了原文表格、表头 uppercase 扭曲原文。为此新增 **9 课 × 桌面/移动「文本零丢失」自动化门槛**——今后任何布局分支漏掉内容都会在 CI 直接失败。
+
+测试规模由 24 增至 **42 项，全部通过**。
+
+## 7. 剩余事项
 
 进入发布前建议执行一次 Acceptance Gate 0「陌生读者测试」（真人只看站点复述一课），以及在外链可达网络重跑 link-audit。除此之外，04_ACCEPTANCE_CRITERIA.md 中 A–I 各项均可勾选。

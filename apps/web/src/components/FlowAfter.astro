@@ -1,0 +1,17 @@
+---
+import type { BlockSegment } from "@mse435/content-schema";
+
+/** Renders the narrative continuation owned by a figure / figure-spec block.
+ *  Every word of Canonical Markdown must reach the page — the primary
+ *  visual replaces only the payload element, never the surrounding prose. */
+interface Props {
+  node: BlockSegment;
+}
+const { node } = Astro.props;
+---
+
+{
+  node.flowHtml.length > 0 && (
+    <div class="prose fig-flow" style="margin-top:20px;" set:html={node.flowHtml.join("\n")} />
+  )
+}

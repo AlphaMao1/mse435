@@ -251,25 +251,27 @@ function evalPosttrainDeploy(): SpecVisual {
 }
 
 function softwareLayers(): SpecVisual {
+  /* Keep every canonical cell verbatim: zero-loss applies to figure visuals
+     too — the visual treatment is styling, not rewriting. */
   const rows = [
-    ["展示、表单、短期演示", "很快", "高度自动化", "用户研究、可靠交互、品牌一致性"],
-    ["常规后端、数据表、工作流", "快速进入生成范围", "较自动化", "正确业务规则、异常处理"],
-    ["历史数据与跨系统集成", "可大量辅助", "半自动", "既有状态、迁移和责任边界"],
-    ["身份、权限、安全、审计", "可生成配置", "辅助生成", "授权、风险、合规和问责"],
-    ["长期运行与系统记录", "部分自动化", "人工主导", "真实性、可恢复性、持续维护"],
+    ["展示、表单、短期演示", "很快", "用户研究、可靠交互、品牌一致性"],
+    ["常规后端、数据表、工作流", "快速进入生成范围", "正确业务规则、异常处理"],
+    ["历史数据与跨系统集成", "可大量辅助", "既有状态、迁移和责任边界"],
+    ["身份、权限、安全、审计", "可生成配置", "授权、风险、合规和问责"],
+    ["长期运行与系统记录", "部分自动化", "真实性、可恢复性、持续维护"],
   ];
   const body = rows
     .map(
-      ([layer, speed, badge, hard]) => `
+      ([layer, speed, hard]) => `
       <tr>
         <td data-th="软件层">${esc(layer)}</td>
-        <td data-th="当前生成速度"><span class="badge b-${esc(badge).slice(0, 2)}">${esc(speed)}</span></td>
+        <td data-th="当前生成速度"><span class="badge">${esc(speed)}</span></td>
         <td data-th="仍然困难的部分">${esc(hard)}</td>
       </tr>`,
     )
     .join("");
-  const html = `<div class="table-scroll" tabindex="0" role="region" aria-label="数据表（可左右滚动）"><table class="spec-table">
-      <thead><tr><th scope="col">软件层</th><th scope="col">AI 影响</th><th scope="col">仍然困难的部分</th></tr></thead>
+  const html = `<div class="table-scroll" tabindex="0" role="region" aria-label="软件层比较表（可左右滚动）"><table class="spec-table">
+      <thead><tr><th scope="col">软件层</th><th scope="col">当前生成速度</th><th scope="col">仍然困难的部分</th></tr></thead>
       <tbody>${body}</tbody></table></div>`;
   return {
     title: "AI 生成软件的速度分层：影响自表层向治理层递减",
@@ -348,10 +350,16 @@ function twoRoutes(): SpecVisual {
       </dl>
     </section>
   </div>`;
+  const fallback = `<details class="data-fallback"><summary>查看对照表</summary><div class="table-scroll" tabindex="0" role="region" aria-label="两条路线对照表（可左右滚动）"><table>
+    <thead><tr><th scope="col">路线</th><th scope="col">输入</th><th scope="col">AI 主要作用</th><th scope="col">输出</th></tr></thead>
+    <tbody>
+      <tr><td>Chai：专业分子设计</td><td>靶点结构、表位和分子约束</td><td>直接生成候选分子</td><td>少量待实验验证的分子</td></tr>
+      <tr><td>Anthropic：通用科研 Agent</td><td>科研问题、论文、数据、工具和流程</td><td>组织完整研究工作并调用专业模型</td><td>分析、实验方案和下一步行动</td></tr>
+    </tbody></table></div></details>`;
   return {
     title: "生命科学中的两条 AI 路线对照",
     desc: "对照表：Chai 直接生成候选分子，输出待验证分子；Anthropic 组织完整科研过程并调用专业模型，输出分析与行动方案。两条路线互补而不互斥。",
-    body: html,
+    body: html + fallback,
   };
 }
 
