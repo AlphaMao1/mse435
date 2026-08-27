@@ -173,10 +173,12 @@ body {
 }
 
 .site-footer {
-  margin-top: 88px;
+  margin-top: 96px;
+  background: #f0eae0;
   border-top: 1px solid var(--mse-hairline);
-  padding-block: 28px 56px;
+  padding-block: 34px 64px;
   font-size: 13px;
+  line-height: 1.75;
   color: var(--mse-ink-muted);
 }
 .site-footer .wrap-read p {
@@ -226,17 +228,17 @@ body {
 .lecture-title {
   font-family: var(--mse-font-display);
   font-weight: 700;
-  font-size: clamp(30px, 5vw, 42px);
-  line-height: 1.28;
-  letter-spacing: 0.01em;
+  font-size: clamp(31px, 4.6vw, 46px);
+  line-height: 1.24;
+  letter-spacing: 0.015em;
   margin: 10px 0 18px;
 }
 
 .lecture-deck {
-  font-size: 19px;
-  line-height: 1.72;
+  font-size: 19.5px;
+  line-height: 1.74;
   color: var(--mse-ink-muted);
-  margin: 0 0 22px;
+  margin: 0 0 24px;
 }
 
 .lecture-meta {
@@ -294,7 +296,21 @@ body {
 }
 
 .section-head {
-  margin-block: 58px 20px;
+  margin-block: 72px 22px;
+}
+.article {
+  counter-reset: mse-section;
+}
+.prose-h2.section-head::before {
+  counter-increment: mse-section;
+  content: counter(mse-section, decimal-leading-zero) "  ";
+  font-family: var(--mse-font-meta);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--mse-course);
+  vertical-align: 8px;
+  margin-right: 12px;
 }
 
 h3.anchor-q,
@@ -307,12 +323,16 @@ h3.anchor-q,
 
 .lede blockquote {
   margin: 0;
-  font-size: 20px;
-  line-height: 1.75;
+  font-family: var(--mse-font-display);
+  font-size: 21.5px;
+  line-height: 1.76;
   color: var(--mse-ink);
   font-weight: 500;
-  padding: 2px 0 2px 18px;
+  padding: 2px 4px 2px 20px;
   border-left: 3px solid var(--mse-course);
+}
+.lede blockquote p + p {
+  margin-top: 0.55em;
 }
 
 a {
@@ -387,6 +407,9 @@ thead th {
 }
 tbody tr:last-child td {
   border-bottom: none;
+}
+tbody tr:hover td {
+  background: rgba(239, 234, 225, 0.45);
 }
 tbody td:first-child {
   white-space: nowrap;
@@ -466,10 +489,16 @@ sup.footnote-ref {
   line-height: 0;
 }
 sup.footnote-ref a {
+  position: relative;
   text-decoration: none;
   color: var(--mse-evidence);
   font-family: var(--mse-font-meta);
-  padding: 8px 6px; /* raise hit area toward ≥24px without shifting baseline */
+  padding: 3px 2px; /* visual footprint stays inline-sized … */
+}
+sup.footnote-ref a::before {
+  content: "";
+  position: absolute;
+  inset: -11px -7px; /* …while the hit area clears WCAG sizing */
 }
 sup.footnote-ref a:hover {
   color: var(--mse-course);
@@ -498,6 +527,8 @@ sup.footnote-ref a:hover {
 }
 .pn-card:hover {
   border-color: var(--mse-course);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(23, 23, 23, 0.06);
 }
 .pn-card .kicker {
   font-size: 11px;
@@ -812,4 +843,55 @@ figcaption em,
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+
+/* header question pull-forward */
+.answer-box {
+  margin-top: 26px;
+}
+.question-list {
+  margin: 0;
+  padding-left: 1.6em;
+}
+.question-list li {
+  margin-block: 0.4em;
+  color: var(--mse-ink);
+}
+.answer-box h2 {
+  all: unset;
+  display: block;
+  font-family: var(--mse-font-meta);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mse-ink-muted);
+  margin-bottom: 10px;
+}
+
+/* figure-spec framed header bar */
+.spec-frame {
+  padding: 0;
+}
+.spec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--mse-hairline);
+}
+.spec-title {
+  font-family: var(--mse-font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.spec-body {
+  padding: 22px 20px;
+  overflow-x: auto;
+}
+/* diagrams keep their own scroll behavior inside the body pane */
+.spec-frame svg {
+  min-width: 640px;
 }

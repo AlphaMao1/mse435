@@ -16,6 +16,31 @@ const { article } = found;
 const speakersLine = article.speakers
   .map((s) => s.name + (s.organization ? `（${s.organization}）` : ""))
   .join(" · ");
+
+/* LectureHeader contract (Design System §6): surface the 2–4 canonical
+   questions the lecture answers. They already exist in the 本课在回答什么
+   section; this only moves the reading forward — no new claims. */
+function headerQuestions(model: typeof article): string[] {
+  const nodes = model.nodes;
+  const start = nodes.findIndex((n) => n.kind === "heading" && n.text.trim() === "本课在回答什么");
+  if (start < 0) return [];
+  const out: string[] = [];
+  for (let i = start + 1; i < nodes.length; i++) {
+    const n = nodes[i];
+    if (n.kind === "heading") break;
+    const html =
+      n.kind === "prose"
+        ? n.html
+        : [...(n.payloadHtml ?? []), ...(n.flowHtml ?? [])].join("");
+    for (const m of html.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
+      const t = m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      if (t) out.push(t);
+    }
+    if (out.length >= 4) break;
+  }
+  return out.length >= 2 ? out.slice(0, 4) : [];
+}
+const questions = headerQuestions(article);
 ---
 
 <Base title={`${article.title}｜MS&E 435 课程编校版`} description={article.summary}>
@@ -31,6 +56,19 @@ const speakersLine = article.speakers
         <span>{speakersLine}</span>
         <span>约 {article.stats.reading_minutes ?? "?"} 分钟</span>
       </div>
+
+      {
+        questions.length >= 2 && (
+          <section class="answer-box hairline-top" aria-label="本课在回答什么">
+            <h2>本课在回答什么</h2>
+            <ol class="question-list">
+              {questions.map((q) => (
+                <li>{q}</li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
     </header>
 
     <ArticleFlow {article} />

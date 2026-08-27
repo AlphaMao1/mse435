@@ -26,15 +26,13 @@ const seedHtml =
 <figure id={meta.anchor} class="ms-block spec-figure" data-type="figure-spec">
   {
     spec && (
-      <>
-        <div
-          class="spec-frame"
-          tabindex="0"
-          role="region"
-          aria-label={`编辑图形（可横向滚动）：${spec.title}`}
-          set:html={spec.body}
-        />
-      </>
+      <div class="spec-frame" tabindex="0" role="region" aria-label={`编辑图形：${spec.title}`}>
+        <header class="spec-head">
+          <span class="kicker neutral">编辑图</span>
+          <span class="spec-title">{spec.title}</span>
+        </header>
+        <div class="spec-body" set:html={spec.body} />
+      </div>
     )
   }
   {

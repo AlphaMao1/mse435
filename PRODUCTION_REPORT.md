@@ -60,6 +60,22 @@
 
 测试规模由 24 增至 **42 项，全部通过**。
 
-## 7. 剩余事项
+## 7. 第三轮｜整体美观度提升（2026-08-27）
+
+对照参考系逐项校准后落地的改进（全部服务于内容本身，未触碰冻结规则——无 hero、Cardinal 仅作身份色、无彩虹卡片）：
+
+| 改进 | 参考系依据 | 说明 |
+|---|---|---|
+| 自托管子集衬线 | DESIGN_SYSTEM §3 允许项；Stripe Press 的出版物确定性 | 从九课语料自动裁出 Noto Serif SC 三个字重（共约 300 KB），裸 Windows 不再回退宋体 |
+| 标题尺度与行距 | Works in Progress 的 confident headline | 主标最大 46px / 行高 1.24，层级更清晰 |
+| 章节编号 | 学术期刊/WIP 章节语法 | `01/02…` Cardinal 等宽小号前置，仅装饰计数、不进入 DOM 文本 |
+| 引言体升级 | Quanta pull-quote | 导语引块改用衬线 + 意大利度，保留 Cardinal 左缘条 |
+| 首屏问题组前移 | Design System LectureHeader 契约（2–4 questions） | "本课在回答什么"的问题列表提前至头部，数据仍来自 Canonical 正文，零新增主张 |
+| 规格图图版化 | OWID/出版物的 figure plate | spec-frame 增加「编辑图 + 图题」头部栏，横向滚动只作用于图形窗格 |
+| 细节修正 | — | 脚注命中区改绝对定位扩展（不再撑行高）、footer 纸带底色、表格行 hover、prev/next 微浮动 |
+
+JS 预算复测不变（最重页 2.50 KB gzip）；42 项测试全绿；截图包已重出。
+
+## 8. 剩余事项
 
 进入发布前建议执行一次 Acceptance Gate 0「陌生读者测试」（真人只看站点复述一课），以及在外链可达网络重跑 link-audit。除此之外，04_ACCEPTANCE_CRITERIA.md 中 A–I 各项均可勾选。

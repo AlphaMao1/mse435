@@ -33,8 +33,10 @@
   --mse-font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
     "Noto Sans SC", sans-serif;
-  --mse-font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC",
-    "Source Han Serif SC", serif;
+  /* self-hosted corpus subset (see scripts/build-fonts.mjs), graceful
+     system-serif fallbacks keep rendering sane before swap-in */
+  --mse-font-display: "MSE Serif Display", "Noto Serif SC", "Source Han Serif SC",
+    "Songti SC", "STSong", serif;
   --mse-font-meta: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
 
