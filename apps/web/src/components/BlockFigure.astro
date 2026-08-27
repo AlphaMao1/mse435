@@ -1,0 +1,78 @@
+---
+import type { BlockSegment } from "@mse435/content-schema";
+import { sourceById } from "../lib/content";
+import { figureMode } from "../lib/figureLayouts";
+
+interface Props {
+  node: BlockSegment;
+}
+const { node } = Astro.props;
+const meta = node.meta;
+
+const PROVENANCE_LABELS: Record<string, string> = {
+  "publisher-original": "出版物原图",
+  "publisher-original-rendered-capture": "原文渲染截图",
+  "secondary-slide-reconstruction-from-official-video": "课堂画面二次恢复",
+  "secondary-reconstruction-from-official-video": "课堂画面二次恢复",
+};
+const provLabel = meta.provenance ? PROVENANCE_LABELS[meta.provenance] ?? meta.provenance : undefined;
+const sourceRec = meta.sourceId ? sourceById(meta.sourceId) : undefined;
+const captionHtml = node.payloadHtml.join("");
+const aside = figureMode(meta.id) === "wide";
+---
+
+<figure id={meta.anchor} class="ms-figure ms-block" data-type="figure">
+  {
+    aside ? (
+      <div class="fig-layout-wide">
+        <div class="fig-media">
+          <img
+            src={meta.webAsset}
+            alt={meta.alt ?? ""}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <aside class="fig-side">
+          <span class="kicker neutral">图证</span>
+          <div class="fig-caption" set:html={captionHtml} />
+          <div class="fig-provenance">
+            {provLabel && <span>{provLabel}</span>}
+            {sourceRec && (
+              <button class="source-hook" type="button" data-source-id={meta.sourceId} aria-haspopup="dialog">
+                来源 ↗
+              </button>
+            )}
+            {!sourceRec && meta.source && (
+              <a class="src-chip" href={meta.source} target="_blank" rel="noopener noreferrer">
+                来源链接 ↗
+              </a>
+            )}
+          </div>
+        </aside>
+      </div>
+    ) : (
+      <>
+        <div class="fig-media">
+          <img src={meta.webAsset} alt={meta.alt ?? ""} loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <div class="fig-caption" set:html={captionHtml} />
+          <div class="fig-provenance">
+            {provLabel && <span>{provLabel}</span>}
+            {sourceRec && (
+              <button class="source-hook" type="button" data-source-id={meta.sourceId} aria-haspopup="dialog">
+                来源 ↗
+              </button>
+            )}
+            {!sourceRec && meta.source && (
+              <a class="src-chip" href={meta.source} target="_blank" rel="noopener noreferrer">
+                来源链接 ↗
+              </a>
+            )}
+          </div>
+        </figcaption>
+      </>
+    )
+  }
+</figure>

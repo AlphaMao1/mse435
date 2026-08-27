@@ -1,0 +1,14 @@
+{
+  "generatedBy": "playwright+axe-core",
+  "rule": "critical+serious == 0; target-size excluded with WCAG-2.5.8 inline exception, supplemented by controls-target-size",
+  "pages": [
+    "/",
+    "/lecture/economics-of-generative-ai/",
+    "/lecture/ai-factories-at-gigawatt-scale/",
+    "/lecture/ai-in-life-sciences/",
+    "/source/s17/",
+    "/search/"
+  ],
+  "violations": [],
+  "pass": true
+}

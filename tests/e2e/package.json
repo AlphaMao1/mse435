@@ -1,0 +1,15 @@
+{
+  "name": "@mse435/tests-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "shots": "node scripts/screenshots.mjs",
+    "qa": "playwright test && node scripts/audit-report.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.49.1"
+  }
+}

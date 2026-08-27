@@ -1,0 +1,320 @@
+---
+import type { BlockSegment } from "@mse435/content-schema";
+import { renderSpec } from "../lib/specs";
+import { sourceById } from "../lib/content";
+
+interface Props {
+  node: BlockSegment;
+}
+const { node } = Astro.props;
+const meta = node.meta;
+const spec = renderSpec(meta.id);
+const srcRec = meta.sourceId ? sourceById(meta.sourceId) : undefined;
+
+/* Zero-loss rule: when a formal visual exists it carries title/desc and
+   (for quantitative specs) a data table already. The canonical payload seed
+   is repeated only when it is a short chain one-liner that is not otherwise
+   visible on screen; dense payloads like tables are never duplicated. */
+const seedRaw = node.payloadHtml.join("");
+const seedPlain = seedRaw.replace(/<[^>]+>/g, "").trim();
+const seedHtml =
+  !spec || (spec && seedPlain.length > 0 && seedPlain.length <= 120 && !seedRaw.includes("<table"))
+    ? seedRaw
+    : "";
+---
+
+<figure id={meta.anchor} class="ms-block spec-figure" data-type="figure-spec">
+  {
+    spec && (
+      <>
+        <div
+          class="spec-frame"
+          tabindex="0"
+          role="region"
+          aria-label={`编辑图形（可横向滚动）：${spec.title}`}
+          set:html={spec.body}
+        />
+      </>
+    )
+  }
+  {
+    !spec && (
+      <div class="spec-fallback" set:html={node.payloadHtml.join("") || "<p>（图形待实现）</p>"} />
+    )
+  }
+  <figcaption class="fig-caption">
+    {seedHtml && <span class="spec-seed" set:html={seedHtml} />}
+    <div class="fig-provenance">
+      {spec && <span>编辑图 · 据课程与来源内容绘制</span>}
+      {srcRec && (
+        <button class="source-hook" type="button" data-source-id={meta.sourceId} aria-haspopup="dialog">
+          来源 ↗
+        </button>
+      )}
+      {!srcRec && meta.source && (
+        <a class="src-chip" href={meta.source} target="_blank" rel="noopener noreferrer">
+          来源链接 ↗
+        </a>
+      )}
+    </div>
+  </figcaption>
+</figure>
+
+<style is:global>
+  /* ---------------- spec visual language ---------------- */
+  .spec-frame {
+    padding: 22px 22px;
+    background: var(--mse-surface);
+    border: 1px solid var(--mse-hairline);
+    border-radius: var(--mse-radius);
+    overflow-x: auto;
+  }
+  .spec-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 640px;
+    font-family: inherit;
+  }
+
+  /* chain */
+  .spec-chain,
+  .drug-chain ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+  .spec-chain li,
+  .drug-chain .dc-stage {
+    flex: 1 1 150px;
+    background: var(--mse-note);
+    border-radius: var(--mse-radius);
+    padding: 10px 14px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .spec-chain li::after,
+  .drug-chain .dc-stage::after {
+    content: "→";
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #b9b0a3;
+    font-size: 15px;
+    z-index: 1;
+  }
+  .spec-chain li:last-child::after,
+  .drug-chain li:last-child::after {
+    content: none;
+  }
+  .sc-t {
+    font-weight: 650;
+    font-size: 14px;
+  }
+  .sc-n {
+    font-size: 12px;
+    color: var(--mse-ink-muted);
+  }
+
+  /* generic data table used by specs */
+  .spec-table {
+    min-width: 0;
+  }
+  .spec-table td[data-th]::before {
+    content: attr(data-th) "：";
+    color: var(--mse-ink-muted);
+    font-size: 12px;
+  }
+
+  /* badges for software layers */
+  .badge {
+    display: inline-block;
+    font-family: var(--mse-font-meta);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--mse-border);
+    color: var(--mse-ink-muted);
+    white-space: nowrap;
+  }
+
+  /* two routes */
+  .two-routes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 760px) {
+    .two-routes {
+      grid-template-columns: 1fr;
+    }
+  }
+  .route h4 {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    font-weight: 700;
+  }
+  .route-chip {
+    display: inline-block;
+    font-family: var(--mse-font-meta);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 6px;
+    vertical-align: 2px;
+    border: 1px solid transparent;
+  }
+  .route-chai {
+    background: var(--mse-evidence-soft);
+    color: var(--mse-evidence);
+  }
+  .route-anthro {
+    background: var(--mse-note);
+    color: var(--mse-course);
+  }
+  .route dl {
+    margin: 0;
+  }
+  .route dt {
+    font-family: var(--mse-font-meta);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--mse-ink-muted);
+    margin-top: 10px;
+  }
+  .route dd {
+    margin: 2px 0 0;
+    font-size: 14px;
+    line-height: 1.66;
+  }
+
+  /* drug development chain */
+  .drug-chain .dc-stage {
+    flex-direction: row;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .dc-num {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--mse-course);
+    color: #fff;
+    font-family: var(--mse-font-meta);
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .dc-late {
+    /* keep AA contrast: no opacity games, differentiate via the badge only */
+    background: var(--mse-surface);
+  }
+  .dc-late .dc-num {
+    background: var(--mse-ink-muted);
+  }
+  .dc-note {
+    margin: 16px 2px 0;
+    font-size: 13.5px;
+    color: var(--mse-ink-muted);
+  }
+  @media (max-width: 760px) {
+    .drug-chain ol {
+      flex-direction: column;
+    }
+    .drug-chain .dc-stage::after {
+      content: "↓";
+      right: auto;
+      left: 9px;
+      top: calc(100% - 7px);
+      transform: none;
+    }
+  }
+
+  /* workload-location explainer */
+  .wl-explainer {
+    display: grid;
+    gap: 16px;
+  }
+  .wl-static-takeaway {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  /* controls only exist once JS is running */
+  .wl-controls {
+    display: none;
+  }
+  html.js .wl-controls {
+    display: flex;
+  }
+  html.js .wl-noscript-hint {
+    display: none;
+  }
+  .wl-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .wl-btn {
+    font: inherit;
+    font-size: 13.5px;
+    padding: 9px 16px;
+    min-height: var(--mse-touch-min);
+    border-radius: 999px;
+    border: 1px solid var(--mse-border);
+    background: var(--mse-paper);
+    cursor: pointer;
+  }
+  .wl-btn:hover {
+    border-color: var(--mse-evidence);
+    color: var(--mse-evidence);
+  }
+  .wl-btn[aria-pressed="true"] {
+    background: var(--mse-evidence);
+    border-color: var(--mse-evidence);
+    color: #fff;
+  }
+  .wl-table tr[data-wl-row][data-active="true"] {
+    background: var(--mse-evidence-soft);
+  }
+  .wl-table tr[data-wl-row][data-dim="true"] {
+    opacity: 0.45;
+  }
+  .wl-panel {
+    font-size: 14.5px;
+    line-height: 1.7;
+    background: var(--mse-evidence-soft);
+    border-radius: var(--mse-radius);
+    padding: 14px 18px;
+  }
+  .wl-noscript-hint {
+    font-size: 12px;
+    color: var(--mse-ink-muted);
+    margin: 0;
+  }
+
+  /* chai2 fallback table disclosure */
+  details.data-fallback {
+    margin-top: 14px;
+  }
+  details.data-fallback > summary {
+    cursor: pointer;
+    font-family: var(--mse-font-meta);
+    font-size: 12px;
+    color: var(--mse-evidence);
+    min-height: var(--mse-touch-min);
+    display: flex;
+    align-items: center;
+  }
+</style>

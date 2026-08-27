@@ -1,0 +1,137 @@
+---
+import Base from "../layouts/Base.astro";
+import { orderedArticles, sourcesSync } from "../lib/content";
+
+const topics = [...new Set(orderedArticles().flatMap(({ index }) => index.topics))].sort();
+const people = new Map<string, { org?: string; lectures: string[]; slugs: string[] }>();
+for (const { index, article } of orderedArticles())
+  for (const s of article.speakers) {
+    const rec = people.get(s.name) ?? { org: s.organization, lectures: [], slugs: [] };
+    if (!rec.lectures.includes(index.lectureNumber.toString())) {
+      rec.lectures.push(index.lectureNumber.toString());
+      rec.slugs.push(`/lecture/${index.slug}/`);
+    }
+    people.set(s.name, rec);
+  }
+
+const sources = sourcesSync();
+---
+
+<Base title="索引与搜索｜MS&E 435 课程编校版" description="按课程、主题、人物与来源浏览全部九课内容。" current="search">
+  <section class="wrap-read" style="padding-top:48px;">
+    <p class="kicker">INDEX · SEARCH</p>
+    <h1 class="lecture-title" style="font-size:clamp(26px,4vw,34px);">索引与全文搜索</h1>
+  </section>
+
+  <section class="wrap-read" aria-label="全文搜索" style="margin-top:10px;">
+    <label class="sr-only" for="pf-q">搜索关键词</label>
+    <div class="searchbar">
+      <input id="pf-q" type="search" placeholder="搜索九课正文、图形与来源…" autocomplete="off" />
+    </div>
+    <p id="pf-status" class="meta-line" role="status" aria-live="polite" style="min-height:1.4em;"></p>
+    <ol id="pf-results" role="list" style="list-style:none;margin:0;padding:0;" hidden></ol>
+  </section>
+
+  <section class="wrap-read" style="margin-top:36px;">
+    <h2 class="prose-h2 section-head" style="font-size:20px;">九课</h2>
+    <ul role="list" style="list-style:none;margin:0;padding:0;">
+      {
+        orderedArticles().map(({ index }) => (
+          <li style="border-bottom:1px solid var(--mse-hairline);">
+            <a href={`/lecture/${index.slug}/`} style="display:flex;gap:14px;padding:12px 2px;text-decoration:none;align-items:baseline;">
+              <span class="meta-line">{String(index.lectureNumber).padStart(2, "0")}</span>
+              <span>{index.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="prose-h2 section-head" style="font-size:20px;">主题</h2>
+    <div class="chips">
+      {topics.map((t) => <span class="chip">{t}</span>)}
+    </div>
+
+    <h2 class="prose-h2 section-head" style="font-size:20px;">讲者</h2>
+    <div class="chips">
+      {
+        [...people.entries()].map(([name, rec]) => (
+          <a class="chip chip-link" href={`/search/#person-${name}`}>
+            {name}
+            {rec.org ? ` · ${rec.org}` : ""}
+          </a>
+        ))
+      }
+    </div>
+
+    <h2 class="prose-h2 section-head" style="font-size:20px;">来源层</h2>
+    <ul role="list" style="list-style:none;margin:0;padding:0;">
+      {
+        sources
+          .filter((s) => ["official-video", "assigned-reading", "course-site"].includes(s.sourceType))
+          .map((s) => {
+            const label =
+              s.title ??
+              (s.url.startsWith("http")
+                ? `${s.sourceType === "assigned-reading" ? "指定阅读" : "来源"} · ${new URL(s.url).hostname}`
+                : s.id);
+            return (
+              <li style="border-bottom:1px solid var(--mse-hairline);padding:10px 2px;">
+                <a href={`/source/${s.id}/`} style="text-decoration:none;font-size:15px;" class="src-line">
+                  {label}
+                </a>
+                <span class="meta-line" style="margin-left:8px;">{s.publisher}</span>
+              </li>
+            );
+          })
+      }
+    </ul>
+    <p class="meta-line" style="margin-top:18px;">
+      完整 Source Registry 共 {sources.length} 条记录（含正文引用与延伸研究），可从任何来源角标进入。
+    </p>
+  </section>
+
+  <style>
+    .src-line {
+      overflow-wrap: anywhere;
+    }
+    .searchbar input {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      padding: 13px 16px;
+      border: 1px solid var(--mse-border);
+      border-radius: var(--mse-radius);
+      background: var(--mse-surface);
+      color: var(--mse-ink);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-size: 13px;
+      padding: 5px 12px;
+      min-height: 0;
+      border: 1px solid var(--mse-border);
+      border-radius: 999px;
+      background: var(--mse-surface);
+      text-decoration: none;
+      color: var(--mse-ink);
+    }
+    .chip-link:hover {
+      border-color: var(--mse-evidence);
+      color: var(--mse-evidence);
+    }
+    #pf-results li a {
+      display: block;
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--mse-hairline);
+      text-decoration: none;
+    }
+  </style>
+
+  <script src="../scripts/enhance.ts"></script>
+  <script src="../scripts/search.ts"></script>
+</Base>

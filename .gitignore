@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.build/
+build/content-model/
+.astro/
+playwright-report/
+test-results/
+*.log
+.DS_Store

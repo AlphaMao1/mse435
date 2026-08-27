@@ -1,0 +1,32 @@
+---
+import type { BlockSegment } from "@mse435/content-schema";
+
+/** course-claim / calculation / context-card — ordinary prose with an anchor.
+ *  Calculation gets a structured formula presentation; claims stay pure. */
+interface Props {
+  node: BlockSegment;
+}
+const { node } = Astro.props;
+const meta = node.meta;
+
+let html = node.flowHtml.join("");
+if (meta.type === "calculation") {
+  // first standalone code paragraph becomes the formula plate
+  html = html.replace(
+    /<p><code>([\s\S]*?)<\/code><\/p>/,
+    (_m, code) => `<div class="calc-formula"><code>${code}</code></div>`,
+  );
+}
+---
+
+{
+  meta.type === "calculation" ? (
+    <div id={meta.anchor} class="calc-block ms-block" data-type="calculation" data-origin={meta.origin}>
+      {html}
+    </div>
+  ) : (
+    <div id={meta.anchor} class="ms-block" data-kind="claim" data-type={meta.type}>
+      {html}
+    </div>
+  )
+}

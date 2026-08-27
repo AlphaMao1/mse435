@@ -1,0 +1,1026 @@
+{
+  "schema": "mse435-sources-registry/v1",
+  "sources": [
+    {
+      "id": "s01",
+      "url": "https://www.youtube.com/watch?v=LNSvp-9b-J0",
+      "sourceType": "official-video",
+      "title": "生成式 AI 经济学导论｜课程官方录像",
+      "publisher": "Stanford MS&E 435",
+      "relatedLectures": [
+        "lecture-01"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s02",
+      "url": "https://mse435.stanford.edu/materials.html",
+      "sourceType": "course-site",
+      "title": "MS&E 435 课程官方材料页",
+      "publisher": "Stanford Graduate School of Business",
+      "relatedLectures": [
+        "lecture-01",
+        "lecture-02",
+        "lecture-03",
+        "lecture-04",
+        "lecture-05",
+        "lecture-06",
+        "lecture-07",
+        "lecture-08",
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s03",
+      "url": "https://apoorv03.com/p/the-economics-of-generative-ai",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-01"
+      ],
+      "relatedBlocks": [
+        "l01-value-stack-2024"
+      ],
+      "relatedFigures": [
+        "l01-value-stack-2024"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s04",
+      "url": "https://apoorv03.com/p/the-economics-of-generative-ai-two",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-01"
+      ],
+      "relatedBlocks": [
+        "l01-value-stack-2026",
+        "l01-gross-profit-share"
+      ],
+      "relatedFigures": [
+        "l01-value-stack-2026",
+        "l01-gross-profit-share"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s05",
+      "url": "https://apoorv03.com/p/the-state-of-consumer-ai-part-1-usage",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-01"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s06",
+      "url": "https://apoorv03.com/p/the-state-of-consumer-ai-part-2-engagement",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-01"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s07",
+      "url": "https://apoorv03.com/p/the-state-of-consumer-ai-part-3-time",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-01"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s08",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-01",
+        "lecture-04",
+        "lecture-05",
+        "lecture-07"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s09",
+      "url": "https://epoch.ai/data-insights/open-closed-eci-gap",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-01",
+        "lecture-04",
+        "lecture-05",
+        "lecture-07"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s10",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "value-stack-2024.png",
+      "relatedLectures": [
+        "lecture-01"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l01/value-stack-2024.png",
+      "provenanceNote": "publisher-original / rendered web capture"
+    },
+    {
+      "id": "s11",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "value-stack-2026.png",
+      "relatedLectures": [
+        "lecture-01"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l01/value-stack-2026.png",
+      "provenanceNote": "publisher-original / rendered web capture"
+    },
+    {
+      "id": "s12",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "gross-profit-share.png",
+      "relatedLectures": [
+        "lecture-01"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l01/gross-profit-share.png",
+      "provenanceNote": "publisher-original / rendered web capture"
+    },
+    {
+      "id": "s13",
+      "url": "https://www.youtube.com/watch?v=BBl8bNJP6ds",
+      "sourceType": "official-video",
+      "title": "芯片：GPU 经济学｜课程官方录像",
+      "publisher": "Stanford MS&E 435",
+      "relatedLectures": [
+        "lecture-02"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s14",
+      "url": "https://www.youtube.com/watch?v=npBC3R-dOr0",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-02"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s15",
+      "url": "https://www.youtube.com/watch?v=VfIK5LFGnlk",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-02"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s16",
+      "url": "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-02"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s17",
+      "url": "https://www.youtube.com/watch?v=GcCGzfKdCd0",
+      "sourceType": "official-video",
+      "title": "基础设施：建设吉瓦级 AI 工厂｜课程官方录像",
+      "publisher": "Stanford MS&E 435",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [
+        "l03-ai-factory-components",
+        "l03-electrons-to-intelligence",
+        "l03-cost-build-up",
+        "l03-iaas-economics",
+        "l03-managed-ai-economics"
+      ],
+      "relatedFigures": [
+        "l03-ai-factory-components",
+        "l03-electrons-to-intelligence",
+        "l03-cost-build-up",
+        "l03-iaas-economics",
+        "l03-managed-ai-economics"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s18",
+      "url": "https://www.generativevalue.com/p/a-primer-on-ai-data-centers",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s19",
+      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-ai-infrastructure-of-the-future",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s20",
+      "url": "https://investors.coreweave.com/financials/quarterly-results/",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s21",
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12412635&stockid=300442",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s22",
+      "url": "https://www.nber.org/papers/w25684",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s23",
+      "url": "https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s24",
+      "url": "https://www.nber.org/papers/w23928",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s25",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "ai-factory-components.png",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l03/ai-factory-components.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s26",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "electrons-to-intelligence.png",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l03/electrons-to-intelligence.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s27",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "cost-build-up.png",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l03/cost-build-up.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s28",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "revenue-iaas.png",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l03/revenue-iaas.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s29",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "revenue-managed-ai.png",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l03/revenue-managed-ai.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s30",
+      "url": "https://www.youtube.com/watch?v=sRvrXL83N-c",
+      "sourceType": "official-video",
+      "title": "Ali Ghodsi：基础设施、企业 AI 与服务软件化｜课程官方录像",
+      "publisher": "Stanford MS&E 435",
+      "relatedLectures": [
+        "lecture-04"
+      ],
+      "relatedBlocks": [
+        "l04-value-stack"
+      ],
+      "relatedFigures": [
+        "l04-value-stack"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s31",
+      "url": "https://docs.google.com/document/d/103cGe8qixC7ZzFsRu5Ww2VEW5YgH9zQaiaqbBsZ1lcc/edit?tab=t.0",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-04"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s32",
+      "url": "https://www.youtube.com/watch?v=WLrRhc6hig4",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-04"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s33",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "cloud-ai-value-stack.png",
+      "relatedLectures": [
+        "lecture-04"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l04/cloud-ai-value-stack.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s34",
+      "url": "https://www.youtube.com/watch?v=4k53z3Ysjg0",
+      "sourceType": "official-video",
+      "title": "Sachin Katti：基础设施与综合案例｜课程官方录像",
+      "publisher": "Stanford MS&E 435",
+      "relatedLectures": [
+        "lecture-05"
+      ],
+      "relatedBlocks": [
+        "l05-five-layer-cake"
+      ],
+      "relatedFigures": [
+        "l05-five-layer-cake"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s35",
+      "url": "https://www.youtube.com/watch?v=qqAbVTFnfk8",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-05"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s36",
+      "url": "https://www.youtube.com/watch?v=vjB7Nd8NvT0",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-05"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s37",
+      "url": "https://www.youtube.com/watch?v=LF3aUIM57uw",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-05"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s38",
+      "url": "https://cursor.com/blog/composer-2-technical-report",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-05"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s39",
+      "url": "https://cursor.com/blog/composer-2-5",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-05"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s40",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "ai-five-layer-cake.png",
+      "relatedLectures": [
+        "lecture-05"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l05/ai-five-layer-cake.png",
+      "provenanceNote": "reconstructed frame from official video"
+    },
+    {
+      "id": "s41",
+      "url": "https://www.youtube.com/watch?v=LRGX-gTegVA",
+      "sourceType": "official-video",
+      "title": "Yash Patil：智能——解锁企业内部知识｜课程官方录像",
+      "publisher": "Stanford MS&E 435",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [
+        "l06-bottlenecks",
+        "l06-pretraining-posttraining",
+        "l06-data-boundary"
+      ],
+      "relatedFigures": [
+        "l06-bottlenecks",
+        "l06-pretraining-posttraining",
+        "l06-data-boundary"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s42",
+      "url": "https://karpathy.bearblog.dev/year-in-review-2025/",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [
+        "l06-jagged-intelligence"
+      ],
+      "relatedFigures": [
+        "l06-jagged-intelligence"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s43",
+      "url": "https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s44",
+      "url": "https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s45",
+      "url": "https://privacy.anthropic.com/en/articles/7996868-is-my-data-used-for-model-training",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s46",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "bottlenecks.png",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l06/bottlenecks.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s47",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "pretraining-posttraining.png",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l06/pretraining-posttraining.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s48",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "data-boundary.png",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l06/data-boundary.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s49",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "jagged-intelligence.webp",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l06/jagged-intelligence.webp",
+      "provenanceNote": "publisher-original / assigned reading"
+    },
+    {
+      "id": "s50",
+      "url": "https://www.youtube.com/watch?v=Qh7Oxvo5sJI",
+      "sourceType": "official-video",
+      "title": "Tuhin Srivastava：推理——构建推理云｜课程官方录像",
+      "publisher": "Stanford MS&E 435",
+      "relatedLectures": [
+        "lecture-07"
+      ],
+      "relatedBlocks": [
+        "l07-platform-position"
+      ],
+      "relatedFigures": [
+        "l07-platform-position"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s51",
+      "url": "https://www.youtube.com/watch?v=XAbKflCncDo",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-07"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s52",
+      "url": "https://www.baseten.co/blog/ai-inference-explained/",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-07"
+      ],
+      "relatedBlocks": [
+        "l07-request-lifecycle"
+      ],
+      "relatedFigures": [
+        "l07-request-lifecycle"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s53",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "inference-request-lifecycle.png",
+      "relatedLectures": [
+        "lecture-07"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l07/inference-request-lifecycle.png",
+      "provenanceNote": "publisher-original / Baseten assigned reading"
+    },
+    {
+      "id": "s54",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "baseten-platform.png",
+      "relatedLectures": [
+        "lecture-07"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l07/baseten-platform.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s55",
+      "url": "https://www.youtube.com/watch?v=HA7lZd7zk3M",
+      "sourceType": "official-video",
+      "title": "Guillermo Rauch：应用、AI 编程与软件的未来｜课程官方录像",
+      "publisher": "Stanford MS&E 435",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [
+        "l08-traditional-agent-cloud",
+        "l08-agentic-infrastructure"
+      ],
+      "relatedFigures": [
+        "l08-traditional-agent-cloud",
+        "l08-agentic-infrastructure"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s56",
+      "url": "https://x.com/karpathy/status/1886192184808149383",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s57",
+      "url": "https://karpathy.medium.com/software-2-0-a64152b37c35",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [
+        "l08-software-2-0"
+      ],
+      "relatedFigures": [
+        "l08-software-2-0"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s58",
+      "url": "https://www.youtube.com/watch?v=faaRYgijQ-w",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s59",
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/least-privilege-for-ai-agents",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s60",
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s61",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "traditional-agent-cloud.png",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l08/traditional-agent-cloud.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s62",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "agentic-infrastructure.png",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l08/agentic-infrastructure.png",
+      "provenanceNote": "secondary slide reconstruction from official video"
+    },
+    {
+      "id": "s63",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "software-2-0.png",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l08/software-2-0.png",
+      "provenanceNote": "publisher-original / assigned reading via author RSS"
+    },
+    {
+      "id": "s64",
+      "url": "https://www.youtube.com/watch?v=nWKiJHKIZfo",
+      "sourceType": "official-video",
+      "title": "应用：生命科学中的 AI｜课程官方录像",
+      "publisher": "Stanford MS&E 435",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s65",
+      "url": "https://www.anthropic.com/news/claude-for-life-sciences",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [
+        "l09-claude-scrna-qc"
+      ],
+      "relatedFigures": [
+        "l09-claude-scrna-qc"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s66",
+      "url": "https://www.youtube.com/watch?v=rFFi2Guv2nU",
+      "sourceType": "assigned-reading",
+      "publisher": "Stanford MS&E 435 Assigned Reading",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s67",
+      "url": "https://www.biorxiv.org/content/10.1101/2025.07.05.663018v1",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [
+        "l09-chai2-evidence"
+      ],
+      "relatedFigures": [
+        "l09-chai2-evidence"
+      ],
+      "timeRanges": []
+    },
+    {
+      "id": "s68",
+      "url": "https://www.mabion.eu/science-hub/science-news/biopharma-drug-development-clinical-diversification/",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s69",
+      "url": "https://www.adaptyvbio.com/blog/adaptyv-api",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s70",
+      "url": "https://www.emeraldcloudlab.com/",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s71",
+      "url": "https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s72",
+      "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-kicks-off-2024-with-two-pharmaceutical-collaborations",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s73",
+      "url": "https://www.chaidiscovery.com/",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s74",
+      "url": "https://www.businesswire.com/news/home/20260602498831/en/Chai-Discovery-Announces-License-Agreement-with-Pfizer-to-Accelerate-Drug-Discovery-with-AI",
+      "sourceType": "external-research",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s75",
+      "url": "",
+      "sourceType": "asset-provenance",
+      "title": "claude-scrna-qc.png",
+      "relatedLectures": [
+        "lecture-09"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": [],
+      "originalAsset": "/assets/l09/claude-scrna-qc.png",
+      "provenanceNote": "publisher-original / Anthropic assigned reading"
+    },
+    {
+      "id": "s76",
+      "url": "https://nanda.media.mit.edu/ai_report_2025.pdf",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-04"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    }
+  ]
+}

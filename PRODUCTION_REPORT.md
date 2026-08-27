@@ -1,0 +1,51 @@
+# PRODUCTION REPORT｜MS&E 435 Web Edition v1
+
+日期：2026-08-27 · 执行：本地 Coding Agent（ZCode），按 `02_AGENT_MASTER_PROMPT.md` P0–P7 顺序完成
+
+## 1. 结果总览
+
+| Gate | 结果 |
+|---|---|
+| 1. Content gate | ✅ 9/9 lectures 编译通过，0 error / 0 warning |
+| 2. Provenance gate | ✅ Course / Assigned Reading / User / External / Editor 归属在 DOM 结构与标签中保留 |
+| 3. Golden-page gate | ✅ L1/L3/L9 桌面 + 移动全页截图通过（见 screenshots/） |
+| 4. Responsive gate | ✅ 320 / 390 / 768 / 1440 全部页面无横向溢出（自动化） |
+| 5. Accessibility gate | ✅ axe critical/serious = 0；键盘可达；reduced-motion 生效 |
+| 6. JS budget gate | ✅ 最重页面交互 JS 2.48 KB gzip；framework 运行时 = 0 KB |
+| 7. Source gate | ✅ 76 条 Source Registry；内部 source 路由与回链由编译器生成并校验 |
+| 8. Visual regression gate | ✅ Course Home / L1 / L3 / L9(±explainer) / Source Detail 基线已产出 |
+| 9. No-template-drift gate | ✅ L1（数据论证）/L3（工程系统+宽图+explainer）/L9（科学解释链）构图不同、系统同一 |
+| 10. Canonical independence gate | ✅ 内容独立目录 + 编译器可脱离 app 校验（测试固化） |
+
+数量基线：9 lectures · 104 semantic blocks（全局唯一）· 20 个原图资产 · 52 组脚注 · 13/13 figure-spec 已实现可视化 · Q&A 39 · User Insight 20。
+
+## 2. 关键实现
+
+- **独立 Content Compiler**（TypeScript + unified/remark-gfm + Zod + 白名单序列化器）：frontmatter 校验、`mse435:block` 语义解析与所有权规则、脚注重排、资产/内链/来源解析、Article Model + Source Registry + figure/search manifests + diagnostics 输出。11 个单元测试覆盖规范要求的所有错误条件。
+- **静态 Renderer**（Astro 5 static）：Course Home、9× Lecture、76× Source Detail、Search/Browse 单入口、About、404。版式严格按冻结 Design System：单一 master grid，Reading/Context/Wide Figure/Explainer Stage 四种语义宽度切换，移动端重排而非缩放。
+- **证据层**：每个 figure/spec 有 takeaway 与来源行；SourceQuick 桌面浮层 / 移动底部卡；Source Detail 页含 metadata → 支撑的正文块 → 原始链接/资产。
+- **搜索**：Pagefind Extended 构建后索引（zh-CN 分词）， Browse 列表来自 compiler 的 search-records.json，空索引时优雅降级为浏览模式。
+- **13 个 figure-spec 全部正式绘制**：其中 l03-workload-location 为唯一 Explainer Stage（任务选择器 + 静态表格完整降级）；chai2-evidence 明确区分两个分母；compute-arr 遵守"同步变化 ≠ 因果公式"且不虚构数值轴；drug-chain 标注 10–15 年传统基线并在移动端转纵向。
+
+## 3. 测试与审计
+
+- Compiler：11/11 通过（frontmatter、重复/畸形块、非法 origin/type、缺资产/alt、未定义脚注、raw HTML 阻断、Registry 稳定 ID、payload/flow 分离、结构快照）。
+- Playwright：24/24 通过（路由全量、四档宽度溢出、axe golden pages、控件命中尺寸、SourceQuick→Detail、脚注快速来源 + Esc 返回、explainer JS/无 JS 双态、内容独立性）。报告：`tests/qa/accessibility.json`、`controls-target-size.json`。
+- JS 预算：`tests/qa/js-budget.json`——88 页实测，无 React/Vue/Svelte 运行时痕迹，最重页 2.48 KB gzip。
+- 外链巡检：`tests/qa/external-links.json`——56 条 URL。多数不可达项为**本机网络环境所致**（YouTube/Stanford 等域名 TLS 直连被重置；McKinsey/OpenAI/businesswire 反爬 403；biorxiv/coreweave 限流 429），非死链结论需在正常网络复核；按计划只报告不阻断。
+
+## 4. 视觉校准记录（相对 Gate 3.5 冻结板的落地修正）
+
+- `.prose-h2` 一度重置水平 margin 导致标题跳列——修复后 master grid 全线对齐；
+- 图片资产同步路径错误导致首版破图——修正 sync 脚本基准后 OK；
+- figure payload 曾把图片段重复序列化进图注位——编译器现剥离独立图片段落，正文与图形不重复；
+- 三个 spec 表格滚动容器补齐焦点属性；晚段药物链不再用透明度压对比度；
+- SourceQuick 委托关闭逻辑曾误吞刚打开的面板——已区分触发器冒泡。
+
+## 5. 交付物清单
+
+源代码 repo（本目录）、pnpm-lock.yaml、`apps/web/dist/` 静态产物、compiler outputs（build/content-model/*）、测试与 QA 报告（tests/qa/*）、golden 截图包（screenshots/）、`PRODUCTION_STATUS.md`、`KNOWN_LIMITATIONS.md`、`CONTENT_ISSUES.md`（本轮为空）、ADR 001–003、构建/预览/测试命令（README.md）。
+
+## 6. 剩余事项
+
+进入发布前建议执行一次 Acceptance Gate 0「陌生读者测试」（真人只看站点复述一课），以及在外链可达网络重跑 link-audit。除此之外，04_ACCEPTANCE_CRITERIA.md 中 A–I 各项均可勾选。

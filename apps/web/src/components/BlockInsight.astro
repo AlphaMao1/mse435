@@ -1,0 +1,53 @@
+---
+import type { BlockSegment } from "@mse435/content-schema";
+import { sourceById } from "../lib/content";
+
+interface Props {
+  node: BlockSegment;
+}
+const { node } = Astro.props;
+const meta = node.meta;
+
+const quoteStart = node.textExcerpt.slice(0, 12);
+let tag = "用户洞察";
+if (meta.type === "external-research") tag = "延伸研究";
+else if (meta.type === "speaker-prediction") tag = "讲者预测";
+else if (meta.type === "user-insight" && quoteStart.startsWith("课程结束后看")) tag = "";
+
+const speakerName = meta.speaker ?? "";
+const timeLabel = meta.time ?? "";
+const srcRec = meta.sourceId ? sourceById(meta.sourceId) : undefined;
+---
+
+<aside id={meta.anchor} class="ms-insight ms-block" data-type={meta.type} data-origin={meta.origin}>
+  {tag && <span class="ms-insight-tag">{tag}</span>}
+  {
+    meta.type === "speaker-prediction" && (
+      <span class="ms-insight-tag">
+        讲者预测{speakerName ? `｜${speakerName}` : ""}
+        {timeLabel && (
+          <>
+            {" · "}
+            {srcRec ? (
+              <button class="source-hook" type="button" data-source-id={meta.sourceId} data-time={timeLabel} aria-haspopup="dialog">
+                {timeLabel}
+              </button>
+            ) : (
+              timeLabel
+            )}
+          </>
+        )}
+      </span>
+    )
+  }
+  <blockquote set:html={node.payloadHtml.join("")} />
+  {
+    node.flowHtml.length > 0 && (
+      <div class="insight-flow">
+        {node.flowHtml.map((h) => (
+          <Fragment set:html={h} />
+        ))}
+      </div>
+    )
+  }
+</aside>

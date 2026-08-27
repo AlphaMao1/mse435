@@ -1,0 +1,518 @@
+{
+  "schema": "mse435-qa/external-links/v1",
+  "rule": "report-only; unreachable external links do NOT block release",
+  "checked": 56,
+  "okCount": 22,
+  "problems": [
+    {
+      "url": "https://www.youtube.com/watch?v=LNSvp-9b-J0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://mse435.stanford.edu/materials.html",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-economics-of-generative-ai",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-state-of-consumer-ai-part-1-usage",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-state-of-consumer-ai-part-2-engagement",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-economics-of-generative-ai-two",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-state-of-consumer-ai-part-3-time",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-ai-infrastructure-of-the-future",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://investors.coreweave.com/financials/quarterly-results/",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BBl8bNJP6ds",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=npBC3R-dOr0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VfIK5LFGnlk",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=GcCGzfKdCd0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sRvrXL83N-c",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://docs.google.com/document/d/103cGe8qixC7ZzFsRu5Ww2VEW5YgH9zQaiaqbBsZ1lcc/edit?tab=t.0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WLrRhc6hig4",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=4k53z3Ysjg0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=vjB7Nd8NvT0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qqAbVTFnfk8",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LF3aUIM57uw",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LRGX-gTegVA",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Qh7Oxvo5sJI",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XAbKflCncDo",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=HA7lZd7zk3M",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.biorxiv.org/content/10.1101/2025.07.05.663018v1",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://karpathy.medium.com/software-2-0-a64152b37c35",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=faaRYgijQ-w",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nWKiJHKIZfo",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.businesswire.com/news/home/20260602498831/en/Chai-Discovery-Announces-License-Agreement-with-Pfizer-to-Accelerate-Drug-Discovery-with-AI",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rFFi2Guv2nU",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://x.com/karpathy/status/1886192184808149383",
+      "status": 0,
+      "ok": false,
+      "error": "ConnectTimeoutError: Connect Timeout Error (attempted address: x.com:443, timeout: 10000ms)"
+    },
+    {
+      "url": "https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx",
+      "status": 0,
+      "ok": false,
+      "error": "AbortError: This operation was aborted"
+    }
+  ],
+  "results": [
+    {
+      "url": "https://www.youtube.com/watch?v=LNSvp-9b-J0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://mse435.stanford.edu/materials.html",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-economics-of-generative-ai",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-state-of-consumer-ai-part-1-usage",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-state-of-consumer-ai-part-2-engagement",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-economics-of-generative-ai-two",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://apoorv03.com/p/the-state-of-consumer-ai-part-3-time",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-ai-infrastructure-of-the-future",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://investors.coreweave.com/financials/quarterly-results/",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BBl8bNJP6ds",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=npBC3R-dOr0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VfIK5LFGnlk",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=GcCGzfKdCd0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sRvrXL83N-c",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://docs.google.com/document/d/103cGe8qixC7ZzFsRu5Ww2VEW5YgH9zQaiaqbBsZ1lcc/edit?tab=t.0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WLrRhc6hig4",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=4k53z3Ysjg0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=vjB7Nd8NvT0",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qqAbVTFnfk8",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LF3aUIM57uw",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LRGX-gTegVA",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Qh7Oxvo5sJI",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XAbKflCncDo",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=HA7lZd7zk3M",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.biorxiv.org/content/10.1101/2025.07.05.663018v1",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://karpathy.medium.com/software-2-0-a64152b37c35",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=faaRYgijQ-w",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nWKiJHKIZfo",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://www.businesswire.com/news/home/20260602498831/en/Chai-Discovery-Announces-License-Agreement-with-Pfizer-to-Accelerate-Drug-Discovery-with-AI",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rFFi2Guv2nU",
+      "status": 0,
+      "ok": false,
+      "error": "Error: Client network socket disconnected before secure TLS connection was established"
+    },
+    {
+      "url": "https://x.com/karpathy/status/1886192184808149383",
+      "status": 0,
+      "ok": false,
+      "error": "ConnectTimeoutError: Connect Timeout Error (attempted address: x.com:443, timeout: 10000ms)"
+    },
+    {
+      "url": "https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx",
+      "status": 0,
+      "ok": false,
+      "error": "AbortError: This operation was aborted"
+    },
+    {
+      "url": "https://epoch.ai/data-insights/open-closed-eci-gap",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12412635&stockid=300442",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.generativevalue.com/p/a-primer-on-ai-data-centers",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.nber.org/papers/w23928",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.nber.org/papers/w25684",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cursor.com/blog/composer-2-technical-report",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cursor.com/blog/composer-2-5",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.baseten.co/blog/ai-inference-explained/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://karpathy.bearblog.dev/year-in-review-2025/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://privacy.anthropic.com/en/articles/7996868-is-my-data-used-for-model-training",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/least-privilege-for-ai-agents",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.anthropic.com/news/claude-for-life-sciences",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.emeraldcloudlab.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.adaptyvbio.com/blog/adaptyv-api",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-kicks-off-2024-with-two-pharmaceutical-collaborations",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.mabion.eu/science-hub/science-news/biopharma-drug-development-clinical-diversification/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.chaidiscovery.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://nanda.media.mit.edu/ai_report_2025.pdf",
+      "status": 200,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import { orderedArticles, course } from "../lib/content";
+---
+
+<Base title="MS&E 435｜AI 超级周期经济学 · 中文课程编校版" description={course.lectures[0]?.summary} current="home">
+  <section class="wrap-read" style="padding-top:56px;">
+    <p class="kicker">STANFORD MS&E 435 · SPRING 2026 · 中文编校版</p>
+    <h1 class="lecture-title" style="margin-bottom:14px;">Economics of the<br />AI Supercycle</h1>
+    <p class="lecture-deck">
+      九节课，把生成式 AI 的钱、芯片、电力、企业落地和生命科学串成一条可以核验的阅读路径。这里不是视频的文字摘要：每课保留了完整的论证过程、关键数字与课堂案例，学习者的独立思考单独标注，所有关键来源都可以继续下钻。
+    </p>
+    <div class="lecture-meta meta-line hairline-top">
+      <span>{course.lectures.length} 课 · 已完成编校</span>
+      <span>整理自官方录像与指定阅读</span>
+      <span><a href="/about/" class="src-detail-link">编排说明</a></span>
+    </div>
+  </section>
+
+  <section class="wrap-read" aria-label="阅读路径" style="margin-top:40px;">
+    <h2 class="prose-h2 section-head" style="font-size:20px;">阅读路径</h2>
+    <ol role="list" class="toc-list">
+      {
+        orderedArticles().map(({ index }) => (
+          <li class="toc-row">
+            <a href={`/lecture/${index.slug}/`} class="toc-link">
+              <span class="toc-num">{String(index.lectureNumber).padStart(2, "0")}</span>
+              <span class="toc-body">
+                <span class="toc-title">{index.title}</span>
+                <span class="toc-summary">{index.summary}</span>
+                <span class="meta-line">
+                  {index.speakers.map((s) => s.name).join(" · ")} · {index.date}
+                </span>
+              </span>
+              <span aria-hidden="true" class="toc-arrow">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <style>
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--mse-hairline);
+    }
+    .toc-row {
+      border-bottom: 1px solid var(--mse-hairline);
+    }
+    .toc-link {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 18px;
+      padding: 18px 6px;
+      align-items: baseline;
+      text-decoration: none;
+    }
+    .toc-link:hover {
+      background: rgba(239, 234, 225, 0.55);
+    }
+    .toc-num {
+      font-family: var(--mse-font-meta);
+      font-size: 15px;
+      color: var(--mse-course);
+      font-weight: 700;
+    }
+    .toc-title {
+      display: block;
+      font-family: var(--mse-font-display);
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .toc-summary {
+      display: block;
+      color: var(--mse-ink-muted);
+      font-size: 14.5px;
+      line-height: 1.66;
+      margin-bottom: 7px;
+      max-width: 58ch;
+    }
+    .toc-arrow {
+      color: var(--mse-ink-muted);
+    }
+  </style>
+
+  <script src="../scripts/enhance.ts"></script>
+</Base>

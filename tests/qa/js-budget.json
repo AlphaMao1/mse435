@@ -1,0 +1,105 @@
+{
+  "schema": "mse435-qa/js-budget/v1",
+  "rule": "ordinary page interactive JS target <10 KB gzip; framework runtime must be absent",
+  "frameworkRuntimeShipped": [],
+  "pagesMeasured": 88,
+  "worstPages": [
+    {
+      "url": "/",
+      "jsGzipBytes": 2536,
+      "cssGzipBytes": 3444,
+      "details": [
+        {
+          "src": "index.astro_astro_type_script_index_0_lang.C4vid-D2.js",
+          "gzipBytes": 2536
+        }
+      ],
+      "withinBudget": true
+    },
+    {
+      "url": "lecture\\ai-factories-at-gigawatt-scale\\",
+      "jsGzipBytes": 78,
+      "cssGzipBytes": 3444,
+      "details": [
+        {
+          "src": "_slug_.astro_astro_type_script_index_0_lang.BJkRhwrL.js",
+          "gzipBytes": 78
+        }
+      ],
+      "withinBudget": true
+    },
+    {
+      "url": "lecture\\ai-in-life-sciences\\",
+      "jsGzipBytes": 78,
+      "cssGzipBytes": 3444,
+      "details": [
+        {
+          "src": "_slug_.astro_astro_type_script_index_0_lang.BJkRhwrL.js",
+          "gzipBytes": 78
+        }
+      ],
+      "withinBudget": true
+    },
+    {
+      "url": "lecture\\building-the-inference-cloud\\",
+      "jsGzipBytes": 78,
+      "cssGzipBytes": 3444,
+      "details": [
+        {
+          "src": "_slug_.astro_astro_type_script_index_0_lang.BJkRhwrL.js",
+          "gzipBytes": 78
+        }
+      ],
+      "withinBudget": true
+    },
+    {
+      "url": "lecture\\coding-ai-and-future-of-software\\",
+      "jsGzipBytes": 78,
+      "cssGzipBytes": 3444,
+      "details": [
+        {
+          "src": "_slug_.astro_astro_type_script_index_0_lang.BJkRhwrL.js",
+          "gzipBytes": 78
+        }
+      ],
+      "withinBudget": true
+    },
+    {
+      "url": "lecture\\economics-of-generative-ai\\",
+      "jsGzipBytes": 78,
+      "cssGzipBytes": 3444,
+      "details": [
+        {
+          "src": "_slug_.astro_astro_type_script_index_0_lang.BJkRhwrL.js",
+          "gzipBytes": 78
+        }
+      ],
+      "withinBudget": true
+    },
+    {
+      "url": "lecture\\enterprise-ai-and-service-as-software\\",
+      "jsGzipBytes": 78,
+      "cssGzipBytes": 3444,
+      "details": [
+        {
+          "src": "_slug_.astro_astro_type_script_index_0_lang.BJkRhwrL.js",
+          "gzipBytes": 78
+        }
+      ],
+      "withinBudget": true
+    },
+    {
+      "url": "lecture\\enterprise-internal-knowledge\\",
+      "jsGzipBytes": 78,
+      "cssGzipBytes": 3444,
+      "details": [
+        {
+          "src": "_slug_.astro_astro_type_script_index_0_lang.BJkRhwrL.js",
+          "gzipBytes": 78
+        }
+      ],
+      "withinBudget": true
+    }
+  ],
+  "pass": false
+}

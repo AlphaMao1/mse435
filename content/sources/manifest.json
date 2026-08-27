@@ -1,0 +1,166 @@
+{
+  "schema": "mse435-sources/v1",
+  "generated": "2026-08-27",
+  "lectures": {
+    "lecture-01": {
+      "official_video": "https://www.youtube.com/watch?v=LNSvp-9b-J0",
+      "official_materials": "https://mse435.stanford.edu/materials.html",
+      "assigned_readings": [
+        "https://apoorv03.com/p/the-economics-of-generative-ai",
+        "https://apoorv03.com/p/the-economics-of-generative-ai-two",
+        "https://apoorv03.com/p/the-state-of-consumer-ai-part-1-usage",
+        "https://apoorv03.com/p/the-state-of-consumer-ai-part-2-engagement",
+        "https://apoorv03.com/p/the-state-of-consumer-ai-part-3-time"
+      ],
+      "assets": {
+        "assets/l01/value-stack-2024.png": "publisher-original / rendered web capture",
+        "assets/l01/value-stack-2026.png": "publisher-original / rendered web capture",
+        "assets/l01/gross-profit-share.png": "publisher-original / rendered web capture"
+      },
+      "external_research": [
+        "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance",
+        "https://epoch.ai/data-insights/open-closed-eci-gap"
+      ]
+    },
+    "lecture-02": {
+      "official_video": "https://www.youtube.com/watch?v=BBl8bNJP6ds",
+      "official_materials": "https://mse435.stanford.edu/materials.html",
+      "assigned_readings": [
+        "https://www.youtube.com/watch?v=npBC3R-dOr0",
+        "https://www.youtube.com/watch?v=VfIK5LFGnlk"
+      ],
+      "assets": {},
+      "external_research": [
+        "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale"
+      ]
+    },
+    "lecture-03": {
+      "official_video": "https://www.youtube.com/watch?v=GcCGzfKdCd0",
+      "official_materials": "https://mse435.stanford.edu/materials.html",
+      "assigned_readings": [
+        "https://www.generativevalue.com/p/a-primer-on-ai-data-centers",
+        "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-ai-infrastructure-of-the-future"
+      ],
+      "assets": {
+        "assets/l03/ai-factory-components.png": "secondary slide reconstruction from official video",
+        "assets/l03/electrons-to-intelligence.png": "secondary slide reconstruction from official video",
+        "assets/l03/cost-build-up.png": "secondary slide reconstruction from official video",
+        "assets/l03/revenue-iaas.png": "secondary slide reconstruction from official video",
+        "assets/l03/revenue-managed-ai.png": "secondary slide reconstruction from official video"
+      },
+      "external_research": [
+        "https://investors.coreweave.com/financials/quarterly-results/",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12412635&stockid=300442",
+        "https://www.nber.org/papers/w25684",
+        "https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf",
+        "https://www.nber.org/papers/w23928"
+      ]
+    },
+    "lecture-04": {
+      "official_video": "https://www.youtube.com/watch?v=sRvrXL83N-c",
+      "official_materials": "https://mse435.stanford.edu/materials.html",
+      "assigned_readings": [
+        "https://docs.google.com/document/d/103cGe8qixC7ZzFsRu5Ww2VEW5YgH9zQaiaqbBsZ1lcc/edit?tab=t.0",
+        "https://www.youtube.com/watch?v=WLrRhc6hig4"
+      ],
+      "assets": {
+        "assets/l04/cloud-ai-value-stack.png": "secondary slide reconstruction from official video"
+      },
+      "external_research": [
+        "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance",
+        "https://epoch.ai/data-insights/open-closed-eci-gap"
+      ]
+    },
+    "lecture-05": {
+      "official_video": "https://www.youtube.com/watch?v=4k53z3Ysjg0",
+      "official_materials": "https://mse435.stanford.edu/materials.html",
+      "assigned_readings": [
+        "https://www.youtube.com/watch?v=qqAbVTFnfk8",
+        "https://www.youtube.com/watch?v=vjB7Nd8NvT0",
+        "https://www.youtube.com/watch?v=LF3aUIM57uw"
+      ],
+      "assets": {
+        "assets/l05/ai-five-layer-cake.png": "reconstructed frame from official video"
+      },
+      "external_research": [
+        "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance",
+        "https://epoch.ai/data-insights/open-closed-eci-gap",
+        "https://cursor.com/blog/composer-2-technical-report",
+        "https://cursor.com/blog/composer-2-5"
+      ]
+    },
+    "lecture-06": {
+      "official_video": "https://www.youtube.com/watch?v=LRGX-gTegVA",
+      "official_materials": "https://mse435.stanford.edu/materials.html",
+      "assigned_readings": [
+        "https://karpathy.bearblog.dev/year-in-review-2025/",
+        "https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf"
+      ],
+      "assets": {
+        "assets/l06/bottlenecks.png": "secondary slide reconstruction from official video",
+        "assets/l06/pretraining-posttraining.png": "secondary slide reconstruction from official video",
+        "assets/l06/data-boundary.png": "secondary slide reconstruction from official video",
+        "assets/l06/jagged-intelligence.webp": "publisher-original / assigned reading"
+      },
+      "external_research": [
+        "https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/",
+        "https://privacy.anthropic.com/en/articles/7996868-is-my-data-used-for-model-training"
+      ]
+    },
+    "lecture-07": {
+      "official_video": "https://www.youtube.com/watch?v=Qh7Oxvo5sJI",
+      "official_materials": "https://mse435.stanford.edu/materials.html",
+      "assigned_readings": [
+        "https://www.youtube.com/watch?v=XAbKflCncDo",
+        "https://www.baseten.co/blog/ai-inference-explained/"
+      ],
+      "assets": {
+        "assets/l07/inference-request-lifecycle.png": "publisher-original / Baseten assigned reading",
+        "assets/l07/baseten-platform.png": "secondary slide reconstruction from official video"
+      },
+      "external_research": [
+        "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance",
+        "https://epoch.ai/data-insights/open-closed-eci-gap"
+      ]
+    },
+    "lecture-08": {
+      "official_video": "https://www.youtube.com/watch?v=HA7lZd7zk3M",
+      "official_materials": "https://mse435.stanford.edu/materials.html",
+      "assigned_readings": [
+        "https://x.com/karpathy/status/1886192184808149383",
+        "https://karpathy.medium.com/software-2-0-a64152b37c35",
+        "https://www.youtube.com/watch?v=faaRYgijQ-w"
+      ],
+      "assets": {
+        "assets/l08/traditional-agent-cloud.png": "secondary slide reconstruction from official video",
+        "assets/l08/agentic-infrastructure.png": "secondary slide reconstruction from official video",
+        "assets/l08/software-2-0.png": "publisher-original / assigned reading via author RSS"
+      },
+      "external_research": [
+        "https://learn.microsoft.com/en-us/security/zero-trust/sfi/least-privilege-for-ai-agents",
+        "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra"
+      ]
+    },
+    "lecture-09": {
+      "official_video": "https://www.youtube.com/watch?v=nWKiJHKIZfo",
+      "official_materials": "https://mse435.stanford.edu/materials.html",
+      "assigned_readings": [
+        "https://www.anthropic.com/news/claude-for-life-sciences",
+        "https://www.youtube.com/watch?v=rFFi2Guv2nU"
+      ],
+      "assets": {
+        "assets/l09/claude-scrna-qc.png": "publisher-original / Anthropic assigned reading"
+      },
+      "external_research": [
+        "https://www.biorxiv.org/content/10.1101/2025.07.05.663018v1",
+        "https://www.mabion.eu/science-hub/science-news/biopharma-drug-development-clinical-diversification/",
+        "https://www.adaptyvbio.com/blog/adaptyv-api",
+        "https://www.emeraldcloudlab.com/",
+        "https://ir.schrodinger.com/press-releases/news-details/2026/Schrdinger-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx",
+        "https://www.isomorphiclabs.com/articles/isomorphic-labs-kicks-off-2024-with-two-pharmaceutical-collaborations",
+        "https://www.chaidiscovery.com/",
+        "https://www.businesswire.com/news/home/20260602498831/en/Chai-Discovery-Announces-License-Agreement-with-Pfizer-to-Accelerate-Drug-Discovery-with-AI"
+      ]
+    }
+  }
+}

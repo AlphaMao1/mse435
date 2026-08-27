@@ -1,0 +1,49 @@
+---
+import type { BlockSegment } from "@mse435/content-schema";
+import { sourceById } from "../lib/content";
+
+interface Props {
+  node: BlockSegment;
+}
+const { node } = Astro.props;
+const meta = node.meta;
+
+/* question is stored as payload heading html; answer as flow */
+const qHtml = node.payloadHtml.join("");
+const timeLabel = meta.time ?? "";
+const srcRec = meta.sourceId ? sourceById(meta.sourceId) : undefined;
+---
+
+<div id={meta.anchor} class="qa-block ms-block">
+  <span class="kicker neutral qa-kicker">课堂问答</span>
+  {qHtml && <p class="qa-question" set:html={qHtml.replace(/^<h\d>|<\/h\d>$/g, "")} />}
+  <div class="qa-answer prose-sm">
+    {node.flowHtml.map((h) => <Fragment set:html={h} />)}
+  </div>
+  {
+    (timeLabel || srcRec) && (
+      <p class="meta-line" style="margin-top:8px;">
+        {timeLabel && (
+          <>
+            录像 {timeLabel}
+            {srcRec ? " · " : ""}
+          </>
+        )}
+        {srcRec && (
+          <a class="src-detail-link source-hook" href={`/source/${srcRec.id}/`} data-source-id={srcRec.id} aria-haspopup="dialog">
+            查看来源 ↗
+          </a>
+        )}
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .prose-sm {
+    font-size: 0.95em;
+  }
+  .prose-sm > * + * {
+    margin-top: 0.9em;
+  }
+</style>

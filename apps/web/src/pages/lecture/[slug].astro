@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import ArticleFlow from "../../components/ArticleFlow.astro";
+import { orderedArticles } from "../../lib/content";
+
+export function getStaticPaths() {
+  return orderedArticles().map((x) => ({ params: { slug: x.index.slug } }));
+}
+
+const all = orderedArticles();
+const { slug } = Astro.params;
+const found = all.find((x) => x.index.slug === slug);
+if (!found) throw new Error(`article not found: ${slug}`);
+const { article } = found;
+
+const speakersLine = article.speakers
+  .map((s) => s.name + (s.organization ? `（${s.organization}）` : ""))
+  .join(" · ");
+---
+
+<Base title={`${article.title}｜MS&E 435 课程编校版`} description={article.summary}>
+  <article lang="zh-CN" class="article" data-pagefind-body>
+    <header class="lecture-header wrap-read">
+      <p class="kicker">
+        LECTURE {String(article.lectureNumber).padStart(2, "0")} / 09 · WEEK {article.week} · {article.date}
+      </p>
+      <h1 class="lecture-title">{article.title}</h1>
+      {article.titleEn && <p class="meta-line" style="margin:-10px 0 18px;">{article.titleEn}</p>}
+      <p class="lecture-deck">{article.summary}</p>
+      <div class="lecture-meta meta-line hairline-top">
+        <span>{speakersLine}</span>
+        <span>约 {article.stats.reading_minutes ?? "?"} 分钟</span>
+      </div>
+    </header>
+
+    <ArticleFlow {article} />
+
+    {
+      article.footnotes.length > 0 && (
+        <section class="footnotes-section wrap-read" aria-label="来源与脚注">
+          <h2>本页来源</h2>
+          <ol role="list" style="list-style:none;padding:0;margin:0;">
+            {article.footnotes.map((fn) => (
+              <li id={`fn-${fn.label}`} class="footnote-item">
+                <span class="fn-num">[{fn.index}]</span>
+                <div set:html={fn.html} />
+                <a href={`/lecture/${article.slug}/#fnref-${fn.label}`} class="fn-back" aria-label={`返回引用 ${fn.index}`}>
+                  ↩ 回正文
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    <nav class="pn-nav wrap-read" aria-label="上一篇 / 下一篇">
+      {article.previous ? (
+        <a class="pn-card" href={`/lecture/${article.previous.slug}/`}>
+          <span class="kicker neutral">← 上一课 · L{String(Number(article.previous.id.slice(-2)))}</span>
+          <span class="pn-title">{article.previous.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {article.next && (
+        <a class="pn-card pn-next" href={`/lecture/${article.next.slug}/`}>
+          <span class="kicker neutral">下一课 · L{String(Number(article.next.id.slice(-2)))} →</span>
+          <span class="pn-title">{article.next.title}</span>
+        </a>
+      )}
+    </nav>
+
+    <div class="wrap-read" style="margin-top:40px;">
+      <a class="src-detail-link" href="/">← 返回课程目录</a>
+    </div>
+  </article>
+
+  <script
+    type="application/json"
+    id="mse-fnmap"
+    set:html={JSON.stringify(Object.fromEntries(article.footnotes.map((f) => [f.label, f.sourceIds])))}
+  />
+
+  <script src="../../scripts/enhance.ts"></script>
+</Base>

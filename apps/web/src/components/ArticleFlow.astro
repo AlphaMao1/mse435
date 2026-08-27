@@ -1,0 +1,93 @@
+---
+import type { ArticleModel } from "@mse435/content-schema";
+import BlockFigure from "./BlockFigure.astro";
+import BlockQA from "./BlockQA.astro";
+import BlockInsight from "./BlockInsight.astro";
+import BlockProseClaim from "./BlockProseClaim.astro";
+import FigureSpec from "./FigureSpec.astro";
+import { figureMode } from "../lib/figureLayouts";
+
+/** Renders the ordered content stream of a compiled Article Model.
+ *  Headings keep the master-grid alignment; prose flows inside the reading
+ *  column; semantic blocks dispatch to their components. */
+interface Props {
+  article: ArticleModel;
+}
+const { article } = Astro.props;
+
+let seenFirstHeading = false;
+const items = article.nodes;
+---
+
+{
+  items.map((n) => {
+    if (n.kind === "heading") {
+      seenFirstHeading = true;
+      return n.level === 2 ? (
+        <h2 id={n.anchor} class="prose-h2 section-head wrap-read">
+          {n.text}
+        </h2>
+      ) : (
+        <h3 id={n.anchor} class:list={["prose-h3", "wrap-read"]} style="margin-top:34px;margin-bottom:12px;">
+          {n.text}
+        </h3>
+      );
+    }
+
+    if (n.kind === "prose") {
+      /* the first blockquote before any heading is the lecture deck */
+      const isLede = !seenFirstHeading && n.html.trimStart().startsWith("<blockquote");
+      if (isLede) {
+        seenFirstHeading = false;
+        return <div class="lede wrap-read" set:html={n.html} />;
+      }
+      return (
+        <div
+          class="prose wrap-read"
+          style="margin-top:22px"
+          set:html={n.html}
+        />
+      );
+    }
+
+    /* semantic blocks */
+    switch (n.payloadKind) {
+      case "image": {
+        const mode = figureMode(n.meta.id);
+        return mode === "reading" ? (
+          <div class="wrap-read">
+            <BlockFigure node={n} />
+          </div>
+        ) : (
+          <div class="wrap-wide">
+            <BlockFigure node={n} />
+          </div>
+        );
+      }
+      case "figure-spec":
+        return (
+          <div class:list={[figureMode(n.meta.id) === "stage" ? "wrap-stage" : "wrap-read"]}>
+            <FigureSpec node={n} />
+          </div>
+        );
+      case "qa":
+        return (
+          <div class="wrap-read">
+            <BlockQA node={n} />
+          </div>
+        );
+      case "quote":
+        return (
+          <div class="wrap-read">
+            <BlockInsight node={n} />
+          </div>
+        );
+      default:
+        return (
+          <div class="prose wrap-read" style="margin-top:22px">
+            <BlockProseClaim node={n} />
+          </div>
+        );
+    }
+  })
+}

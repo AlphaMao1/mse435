@@ -1,0 +1,198 @@
+{
+  "project": "Stanford MS&E 435 Spring 2026 — Economics of the AI Supercycle",
+  "bundle": "Canonical Markdown — full 9 lectures",
+  "schema": "mse435-bundle/v1",
+  "status": "9/9 canonical lectures completed; content and schema audit passed",
+  "completed": "2026-08-27",
+  "validation": {
+    "lectures": 9,
+    "semantic_blocks": 104,
+    "footnote_references": 52,
+    "asset_files": 20,
+    "asset_references": 40,
+    "errors": 0,
+    "warnings": 0
+  },
+  "files": [
+    {
+      "path": "CONTENT_COMPLETENESS_AUDIT.md",
+      "size_bytes": 6307,
+      "sha256": "ba73fa966ca67779f2f0749dfff6752fb456cb07e6ee50553057fbbd9266f67f"
+    },
+    {
+      "path": "COVERAGE_MATRIX.md",
+      "size_bytes": 17453,
+      "sha256": "ecfce7befa21a57ac64eb62844ff68fb77bf060d119b6b87312df78bb5e8bf41"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3190,
+      "sha256": "710b8f75ddf727d9601194a5bb83f70be8f30f1331dcf89189f500001c08a78b"
+    },
+    {
+      "path": "SPEC.md",
+      "size_bytes": 16522,
+      "sha256": "b1eeaa15c25f724adbb75b01e78558269e5a647ef8da3ed00194d53e9c73fd01"
+    },
+    {
+      "path": "VALIDATION_REPORT.json",
+      "size_bytes": 495,
+      "sha256": "15f30975dcc78164d5f2750876671a5a266ba033d047944d94d01b460746b76b"
+    },
+    {
+      "path": "VALIDATION_REPORT.md",
+      "size_bytes": 641,
+      "sha256": "be6de83c0d232a356c21ccbb7712c931743e262e04a82c82b47c8b1113d9dbcb"
+    },
+    {
+      "path": "assets/l01/gross-profit-share.png",
+      "size_bytes": 33500,
+      "sha256": "51184e17adf3bff4605066b8c5638eb886a8bf97ee131aafc7bb7f8ac61ddf12"
+    },
+    {
+      "path": "assets/l01/value-stack-2024.png",
+      "size_bytes": 45976,
+      "sha256": "2ea98810d972676e28802ffba32a4635252df7bb8227d1025e6dea13879a4d37"
+    },
+    {
+      "path": "assets/l01/value-stack-2026.png",
+      "size_bytes": 71167,
+      "sha256": "b96ea624b0c0bba640d4617d59633e96ee572fc29748aa1adf3ab0b7c4f64704"
+    },
+    {
+      "path": "assets/l03/ai-factory-components.png",
+      "size_bytes": 62791,
+      "sha256": "9b4f245f1a26e95c718c7406765338b2083ef43992fca88d4967e256a2ff4724"
+    },
+    {
+      "path": "assets/l03/cost-build-up.png",
+      "size_bytes": 50274,
+      "sha256": "cf55cdb59d145ae60de59e618672a5858a9352c9bdab6fb4e7843aef85cc1ddd"
+    },
+    {
+      "path": "assets/l03/electrons-to-intelligence.png",
+      "size_bytes": 95350,
+      "sha256": "46c76a16fdaa35859b6b58b7b8bc68919d90961d25fec4d71697fffbeec27a1d"
+    },
+    {
+      "path": "assets/l03/revenue-iaas.png",
+      "size_bytes": 61602,
+      "sha256": "eb55a330c4b0c601195f4f7afa573027e3d131f3343f9af1e26a51387aabffec"
+    },
+    {
+      "path": "assets/l03/revenue-managed-ai.png",
+      "size_bytes": 64993,
+      "sha256": "81bee1fea2f7c5d6eb4b7eb0b12806dec21c8330ac35c9adb86017f5639b99b9"
+    },
+    {
+      "path": "assets/l04/cloud-ai-value-stack.png",
+      "size_bytes": 351304,
+      "sha256": "80660f44c7e3000b0ed968abaf6e395e485028a9be7e6fd5ba7a60da25ac9472"
+    },
+    {
+      "path": "assets/l05/ai-five-layer-cake.png",
+      "size_bytes": 686053,
+      "sha256": "b5743926ba90da1a963c1400bcf80dbb29b63219a933d2252aafaa7f545b8184"
+    },
+    {
+      "path": "assets/l06/bottlenecks.png",
+      "size_bytes": 484931,
+      "sha256": "44993de198dc03677f5682a9b4da6f934176bc40e6730bee7fb33e1699d7fc8c"
+    },
+    {
+      "path": "assets/l06/data-boundary.png",
+      "size_bytes": 414911,
+      "sha256": "31aa18f7e8325dd8671f06281b67a2dee8ba789604f9851e26cfd51765134949"
+    },
+    {
+      "path": "assets/l06/jagged-intelligence.webp",
+      "size_bytes": 20958,
+      "sha256": "af41c95e153c1d376d27f122c4c3bdc70857ab30b77df1a252013bd000cf23dc"
+    },
+    {
+      "path": "assets/l06/pretraining-posttraining.png",
+      "size_bytes": 696482,
+      "sha256": "f46fea2290d11c558c23cd481d92e92e585fc67e5ed7e5edda50f87c38931755"
+    },
+    {
+      "path": "assets/l07/baseten-platform.png",
+      "size_bytes": 532046,
+      "sha256": "93f3485c2cae660e150021ec1354ee6db0f6276cc6c5645b42c9613fd61e0844"
+    },
+    {
+      "path": "assets/l07/inference-request-lifecycle.png",
+      "size_bytes": 452532,
+      "sha256": "28d87ac87c883464204bafa4852b437e51779d486657791b1f6dff79e68e3256"
+    },
+    {
+      "path": "assets/l08/agentic-infrastructure.png",
+      "size_bytes": 248921,
+      "sha256": "a69b4bfa4c378f5b448f486d6862a99a00e4c4a9de94a07391bc6d8ca49eadc8"
+    },
+    {
+      "path": "assets/l08/software-2-0.png",
+      "size_bytes": 153089,
+      "sha256": "a2f350e1d107200bd88224ba68d6717f3f65eadcb48150bf6716b1d5a27b651b"
+    },
+    {
+      "path": "assets/l08/traditional-agent-cloud.png",
+      "size_bytes": 231252,
+      "sha256": "a9c17c774d8310b13f9270e1821b0e5d8ef278aa9ef2ddfd86b805b089adf5d3"
+    },
+    {
+      "path": "assets/l09/claude-scrna-qc.png",
+      "size_bytes": 1068707,
+      "sha256": "afeae26bb24fbd7dec2cda45f44943c2ad5854ed7e476845a65edefb50d3b985"
+    },
+    {
+      "path": "lectures/lecture-01.md",
+      "size_bytes": 19150,
+      "sha256": "a13d3c867cce0e57affddddca66e9f43f6019d3ccb6e072fc7c84961506b02dc"
+    },
+    {
+      "path": "lectures/lecture-02.md",
+      "size_bytes": 14933,
+      "sha256": "3c548de6dd35e0f324a7383739618af7fc4d0d5724846ca02834b29e57a76c09"
+    },
+    {
+      "path": "lectures/lecture-03.md",
+      "size_bytes": 27233,
+      "sha256": "550b84afbf33b72d99308520e92636ee8ea95912db1013587f48d97aaacbe154"
+    },
+    {
+      "path": "lectures/lecture-04.md",
+      "size_bytes": 14931,
+      "sha256": "a04cd96e7ae9526a282478df12c6bd38343b66f6b3b94f53da02295b777cb5cd"
+    },
+    {
+      "path": "lectures/lecture-05.md",
+      "size_bytes": 14201,
+      "sha256": "af3322194b2fdd8af7300d5d5f493b9ae5f312937e457cb6f8ddd433f40450cd"
+    },
+    {
+      "path": "lectures/lecture-06.md",
+      "size_bytes": 14973,
+      "sha256": "c95064819f0d42df72e9227830cceb92f85fc77f946f58dd837e028e96f69598"
+    },
+    {
+      "path": "lectures/lecture-07.md",
+      "size_bytes": 13480,
+      "sha256": "bb7803ccd1358c610756a8f3a48d0ecf9b403d1aaf3885958426179f82aa18a2"
+    },
+    {
+      "path": "lectures/lecture-08.md",
+      "size_bytes": 14624,
+      "sha256": "39249198d47b0a62dc0aaf422da2526cb0296459b28e0e7588ccd46d91a3c94a"
+    },
+    {
+      "path": "lectures/lecture-09.md",
+      "size_bytes": 24682,
+      "sha256": "a1ea0b0e592ba8116c6c96177949d79f7f8969b9e4ce7b01137a10c88bbcb741"
+    },
+    {
+      "path": "sources/manifest.json",
+      "size_bytes": 8348,
+      "sha256": "0f60800a578ff65541a56803bc6cd1db58a502cee97e4f0bdbe036282e411469"
+    }
+  ]
+}

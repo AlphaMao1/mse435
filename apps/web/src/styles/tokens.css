@@ -1,0 +1,49 @@
+/* MSE435 Design Tokens — frozen values from design/DESIGN_TOKENS.json */
+
+:root {
+  /* color roles */
+  --mse-paper: #f6f2eb;
+  --mse-surface: #fefcf8;
+  --mse-ink: #171717;
+  --mse-ink-muted: #655f57;
+  --mse-course: #8c1515;
+  --mse-evidence: #315f63;
+  --mse-evidence-soft: #e9f0ee;
+  --mse-note: #efeae1;
+  --mse-border: #d8d1c7;
+  --mse-hairline: #ded7cc;
+
+  /* layout */
+  --mse-reading: 740px;
+  --mse-context: 250px;
+  --mse-context-gap: 40px;
+  --mse-wide: 1080px;
+  --mse-explainer: 1240px;
+  --mse-mobile-margin: 18px;
+  --mse-page-pad: 24px;
+
+  /* type */
+  --mse-body-size: 18px;
+  --mse-body-line: 1.82;
+  --mse-body-mobile-size: 17px;
+  --mse-body-mobile-line: 1.76;
+  --mse-meta-min: 11px;
+  --mse-meta-max: 13px;
+
+  --mse-font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+    "Noto Sans SC", sans-serif;
+  --mse-font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC",
+    "Source Han Serif SC", serif;
+  --mse-font-meta: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  /* interaction */
+  --mse-touch-min: 44px;
+  --mse-focus-ring: var(--mse-evidence);
+  --mse-radius: 4px;
+
+  /* motion */
+  --mse-fast: 120ms;
+  --mse-med: 220ms;
+}

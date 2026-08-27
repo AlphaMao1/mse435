@@ -1,0 +1,133 @@
+---
+import Base from "../../layouts/Base.astro";
+import { sourcesSync, orderedArticles } from "../../lib/content";
+
+export function getStaticPaths() {
+  return sourcesSync().map((s) => ({ params: { id: s.id } }));
+}
+
+const sources = sourcesSync();
+const { id } = Astro.params;
+const src = sources.find((s) => s.id === id)!;
+
+const TYPE_LABELS: Record<string, string> = {
+  "official-video": "课程官方录像",
+  "course-site": "课程页面",
+  "assigned-reading": "指定课前阅读",
+  "external-research": "课后延伸研究",
+  "footnote-source": "正文引用来源",
+  "asset-provenance": "图片资产来源",
+};
+const typeLabel = TYPE_LABELS[src.sourceType] ?? src.sourceType;
+
+interface Backlink {
+  lectureId: string;
+  lectureTitle: string;
+  url: string;
+  excerpt: string;
+}
+const backlinks: Backlink[] = [];
+for (const { article } of orderedArticles()) {
+  for (const b of article.blocks) {
+    if (!src.relatedBlocks.includes(b.id)) continue;
+    backlinks.push({
+      lectureId: article.id,
+      lectureTitle: article.title,
+      url: `/lecture/${article.slug}/#${b.anchor}`,
+      excerpt: b.type === "figure" || b.type === "figure-spec" ? `图形：${b.alt ?? b.id}` : "",
+    });
+  }
+}
+for (const bl of backlinks) {
+  for (const { article } of orderedArticles()) {
+    if (article.id !== bl.lectureId) continue;
+    const n = article.nodes.find(
+      (x): x is Extract<typeof x, { kind: "block" }> => x.kind === "block" && x.meta.anchor === bl.url.split("#")[1],
+    );
+    if (n) {
+      bl.excerpt = n.textExcerpt.slice(0, 140);
+      break;
+    }
+  }
+}
+
+const relatedLectureTitles = new Map(orderedArticles().map(({ index }) => [index.id, index]));
+---
+
+<Base title={`来源 ${src.id}｜${src.title ?? typeLabel}｜MS&E 435 编校版`}>
+  <section class="wrap-read" style="padding-top:48px;">
+    <p class="kicker neutral">SOURCE · {typeLabel}</p>
+    <h1 class="lecture-title" style="font-size:clamp(24px,4vw,32px);">{src.title ?? src.url}</h1>
+    <div class="meta-line hairline-top">
+      {[src.publisher, src.publishedDate, src.timeRanges.length ? `课堂时间 ${src.timeRanges.join("、")}` : ""]
+        .filter(Boolean)
+        .join(" · ")}
+    </div>
+
+    {
+      src.url && (
+        <p style="margin-top:18px;">
+          <a class="src-detail-link" href={src.url} target="_blank" rel="noopener noreferrer">
+            打开原始链接 ↗
+          </a>
+          <span class="meta-line" style="display:block;overflow-wrap:anywhere;margin-top:6px;">{src.url}</span>
+        </p>
+      )
+    }
+
+    {
+      src.provenanceNote && (
+        <p class="meta-line" style="margin-top:12px;">
+          资产来源口径：{src.provenanceNote}
+        </p>
+      )
+    }
+
+    {
+      src.originalAsset && (
+        <figure style="margin-top:20px;">
+          <img src={src.originalAsset} alt="" loading="lazy" decoding="async" style="border:1px solid var(--mse-hairline);max-width:420px;" />
+          <figcaption class="fig-caption">原始公开资产</figcaption>
+        </figure>
+      )
+    }
+
+    {
+      !backlinks.some(() => true) && src.relatedLectures.length > 0 && (
+        <p style="margin-top:22px;">
+          关联课程：
+          {src.relatedLectures.map((lid) => {
+            const idx = relatedLectureTitles.get(lid);
+            return idx ? <a href={`/lecture/${idx.slug}/`} class="src-detail-link">{idx.title}</a> : lid;
+          })}
+        </p>
+      )
+    }
+  </section>
+
+  {
+    backlinks.length > 0 && (
+      <section class="wrap-read" style="margin-top:44px;">
+        <h2 class="prose-h2 section-head" style="font-size:20px;">
+          支撑的正文与图形
+        </h2>
+        <ul role="list" style="list-style:none;margin:0;padding:0;">
+          {backlinks.map((bl) => (
+            <li style="border-bottom:1px solid var(--mse-hairline);padding:16px 2px;">
+              <a href={bl.url} style="text-decoration:none;display:block;">
+                <span class="kicker neutral" style="font-size:11px;">{bl.lectureTitle}</span>
+                <p style="margin:8px 0 0;font-size:15px;line-height:1.72;color:var(--mse-ink);">
+                  {bl.excerpt || "查看关联片段"}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="wrap-read" style="margin:40px auto 0;">
+    <a class="src-detail-link" href="/search/">← 返回索引</a>
+  </section>
+</Base>
