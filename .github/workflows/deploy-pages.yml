@@ -46,11 +46,11 @@ jobs:
           fi
           echo "SITE_URL=https://${GITHUB_REPOSITORY_OWNER}.github.io" >> "$GITHUB_ENV"
 
-      - name: Validate content
-        run: pnpm --filter @mse435/content-compiler test
-
       - name: Build static site
         run: pnpm build
+
+      - name: Validate content
+        run: pnpm --filter @mse435/content-compiler test
 
       - name: Type-check renderer
         run: pnpm --filter @mse435/web typecheck

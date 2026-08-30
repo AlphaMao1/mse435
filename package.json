@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "compile": "pnpm --filter @mse435/content-compiler build && pnpm --filter @mse435/content-compiler compile",
+    "compile": "pnpm --filter @mse435/content-schema build && pnpm --filter @mse435/content-compiler build && pnpm --filter @mse435/content-compiler compile",
     "dev": "pnpm compile && pnpm --filter @mse435/web dev",
     "build": "pnpm compile && pnpm --filter @mse435/web build",
     "preview": "pnpm --filter @mse435/web preview",
