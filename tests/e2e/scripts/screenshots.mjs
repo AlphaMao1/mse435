@@ -13,7 +13,7 @@ const PAGES = [
   ["lecture-01-desktop", "/lecture/economics-of-generative-ai/"],
   ["lecture-03-desktop", "/lecture/ai-factories-at-gigawatt-scale/"],
   ["lecture-09-desktop", "/lecture/ai-in-life-sciences/"],
-  ["source-detail-l3", "/source/s12/"],
+  ["source-detail-l3", "/source/s25/"],
   ["search-index", "/search/"],
 ];
 
@@ -34,8 +34,14 @@ async function shot(name, url, viewport) {
   await page.goto(BASE + url, { waitUntil: "networkidle" });
   // settle lazy images
   await page.evaluate(async () => {
+    await document.fonts.ready;
     window.scrollTo(0, document.body.scrollHeight);
-    await new Promise((r) => setTimeout(r, 400));
+    await Promise.all(
+      Array.from(document.images).map((img) =>
+        img.decode().catch(() => undefined),
+      ),
+    );
+    await new Promise((r) => setTimeout(r, 200));
     window.scrollTo(0, 0);
     await new Promise((r) => setTimeout(r, 200));
   });

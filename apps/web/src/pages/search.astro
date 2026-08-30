@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { orderedArticles, sourcesSync } from "../lib/content";
+import { sitePath } from "../lib/paths";
 
 const topics = [...new Set(orderedArticles().flatMap(({ index }) => index.topics))].sort();
 const people = new Map<string, { org?: string; lectures: string[]; slugs: string[] }>();
@@ -9,7 +10,7 @@ for (const { index, article } of orderedArticles())
     const rec = people.get(s.name) ?? { org: s.organization, lectures: [], slugs: [] };
     if (!rec.lectures.includes(index.lectureNumber.toString())) {
       rec.lectures.push(index.lectureNumber.toString());
-      rec.slugs.push(`/lecture/${index.slug}/`);
+      rec.slugs.push(sitePath(`/lecture/${index.slug}/`));
     }
     people.set(s.name, rec);
   }
@@ -38,7 +39,7 @@ const sources = sourcesSync();
       {
         orderedArticles().map(({ index }) => (
           <li style="border-bottom:1px solid var(--mse-hairline);">
-            <a href={`/lecture/${index.slug}/`} style="display:flex;gap:14px;padding:12px 2px;text-decoration:none;align-items:baseline;">
+            <a href={sitePath(`/lecture/${index.slug}/`)} style="display:flex;gap:14px;padding:12px 2px;text-decoration:none;align-items:baseline;">
               <span class="meta-line">{String(index.lectureNumber).padStart(2, "0")}</span>
               <span>{index.title}</span>
             </a>
@@ -56,7 +57,7 @@ const sources = sourcesSync();
     <div class="chips">
       {
         [...people.entries()].map(([name, rec]) => (
-          <a class="chip chip-link" href={`/search/#person-${name}`}>
+          <a class="chip chip-link" href={sitePath(`/search/#person-${name}`)}>
             {name}
             {rec.org ? ` · ${rec.org}` : ""}
           </a>
@@ -64,7 +65,7 @@ const sources = sourcesSync();
       }
     </div>
 
-    <h2 class="prose-h2 section-head" style="font-size:20px;">来源层</h2>
+    <h2 class="prose-h2 section-head" style="font-size:20px;">来源</h2>
     <ul role="list" style="list-style:none;margin:0;padding:0;">
       {
         sources
@@ -77,7 +78,7 @@ const sources = sourcesSync();
                 : s.id);
             return (
               <li style="border-bottom:1px solid var(--mse-hairline);padding:10px 2px;">
-                <a href={`/source/${s.id}/`} style="text-decoration:none;font-size:15px;" class="src-line">
+                <a href={sitePath(`/source/${s.id}/`)} style="text-decoration:none;font-size:15px;" class="src-line">
                   {label}
                 </a>
                 <span class="meta-line" style="margin-left:8px;">{s.publisher}</span>
@@ -87,7 +88,7 @@ const sources = sourcesSync();
       }
     </ul>
     <p class="meta-line" style="margin-top:18px;">
-      完整 Source Registry 共 {sources.length} 条记录（含正文引用与延伸研究），可从任何来源角标进入。
+      共 {sources.length} 条来源记录（含正文引用与延伸研究），可从正文中的来源角标进入。
     </p>
   </section>
 

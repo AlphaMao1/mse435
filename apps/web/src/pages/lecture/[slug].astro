@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import ArticleFlow from "../../components/ArticleFlow.astro";
 import { orderedArticles } from "../../lib/content";
 import { speakerIdentities } from "../../lib/identities";
+import { sitePath } from "../../lib/paths";
 
 export function getStaticPaths() {
   return orderedArticles().map((x) => ({ params: { slug: x.index.slug } }));
@@ -56,7 +57,7 @@ const questions = headerQuestions(article);
           {
             identities.map((sp) => (
               <span class="ident-chip">
-                {sp.avatarSrc && (
+                {sp.avatarSrc ? (
                   <img
                     class="ident-face"
                     src={sp.avatarSrc}
@@ -66,6 +67,10 @@ const questions = headerQuestions(article);
                     loading="lazy"
                     decoding="async"
                   />
+                ) : (
+                  <span class="ident-face ident-face--mono" aria-hidden="true">
+                    {sp.monogram}
+                  </span>
                 )}
                 {sp.orgSrc && (
                   <img class="ident-org" src={sp.orgSrc} alt="" width="16" height="16" loading="lazy" decoding="async" />
@@ -106,7 +111,7 @@ const questions = headerQuestions(article);
               <li id={`fn-${fn.label}`} class="footnote-item">
                 <span class="fn-num">[{fn.index}]</span>
                 <div set:html={fn.html} />
-                <a href={`/lecture/${article.slug}/#fnref-${fn.label}`} class="fn-back" aria-label={`返回引用 ${fn.index}`}>
+                <a href={sitePath(`/lecture/${article.slug}/#fnref-${fn.label}`)} class="fn-back" aria-label={`返回引用 ${fn.index}`}>
                   ↩ 回正文
                 </a>
               </li>
@@ -118,7 +123,7 @@ const questions = headerQuestions(article);
 
     <nav class="pn-nav wrap-read" aria-label="上一篇 / 下一篇">
       {article.previous ? (
-        <a class="pn-card" href={`/lecture/${article.previous.slug}/`}>
+        <a class="pn-card" href={sitePath(`/lecture/${article.previous.slug}/`)}>
           <span class="kicker neutral">← 上一课 · L{String(Number(article.previous.id.slice(-2)))}</span>
           <span class="pn-title">{article.previous.title}</span>
         </a>
@@ -126,7 +131,7 @@ const questions = headerQuestions(article);
         <span />
       )}
       {article.next && (
-        <a class="pn-card pn-next" href={`/lecture/${article.next.slug}/`}>
+        <a class="pn-card pn-next" href={sitePath(`/lecture/${article.next.slug}/`)}>
           <span class="kicker neutral">下一课 · L{String(Number(article.next.id.slice(-2)))} →</span>
           <span class="pn-title">{article.next.title}</span>
         </a>
@@ -134,11 +139,12 @@ const questions = headerQuestions(article);
     </nav>
 
     <div class="wrap-read" style="margin-top:40px;">
-      <a class="src-detail-link" href="/">← 返回课程目录</a>
+      <a class="src-detail-link" href={sitePath("/")}>← 返回课程目录</a>
     </div>
   </article>
 
   <script
+    is:inline
     type="application/json"
     id="mse-fnmap"
     set:html={JSON.stringify(Object.fromEntries(article.footnotes.map((f) => [f.label, f.sourceIds])))}

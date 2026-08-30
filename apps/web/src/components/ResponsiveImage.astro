@@ -1,0 +1,45 @@
+---
+import { sitePath } from "../lib/paths";
+
+interface Variant {
+  src: string;
+  width: number;
+}
+
+interface Props {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  variants?: Variant[];
+  sizes: string;
+  class?: string;
+  style?: string;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  variants,
+  sizes,
+  class: className,
+  style,
+} = Astro.props;
+const srcset = variants?.map((variant) => `${sitePath(variant.src)} ${variant.width}w`).join(", ");
+---
+
+<picture>
+  {srcset && <source type="image/webp" srcset={srcset} sizes={sizes} />}
+  <img
+    class={className}
+    src={sitePath(src)}
+    alt={alt}
+    width={width}
+    height={height}
+    style={style}
+    loading="lazy"
+    decoding="async"
+  />
+</picture>

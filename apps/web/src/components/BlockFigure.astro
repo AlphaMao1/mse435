@@ -2,20 +2,25 @@
 import type { BlockSegment } from "@mse435/content-schema";
 import { sourceById } from "../lib/content";
 import { figureMode } from "../lib/figureLayouts";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import { sitePath } from "../lib/paths";
 
 /* intrinsic sizes captured by sync-assets → never upscale small slides */
 const sizeFiles = import.meta.glob("../../public/data/images.json", { eager: true }) as Record<
   string,
-  { default: Record<string, { w: number; h: number }> }
+  { default: Record<string, { w: number; h: number; variants?: Array<{ src: string; width: number }> }> }
 >;
-const SIZES: Record<string, { w: number; h: number }> = Object.values(sizeFiles)[0]?.default ?? {};
+const SIZES: Record<string, { w: number; h: number; variants?: Array<{ src: string; width: number }> }> =
+  Object.values(sizeFiles)[0]?.default ?? {};
 
 interface Props {
   node: BlockSegment;
 }
 const { node } = Astro.props;
 const meta = node.meta;
-const nat = meta.webAsset ? SIZES[meta.webAsset] : undefined;
+if (!meta.webAsset) throw new Error(`Figure ${meta.id} is missing webAsset`);
+const webAsset = meta.webAsset;
+const nat = SIZES[webAsset];
 
 const PROVENANCE_LABELS: Record<string, string> = {
   "publisher-original": "出版物原图",
@@ -31,6 +36,10 @@ const wAttr = nat?.w;
 const hAttr = nat?.h;
 const captionHtml = node.payloadHtml.join("");
 const aside = figureMode(meta.id) === "wide";
+const responsiveSizes = aside
+  ? "(min-width: 1128px) 1080px, calc(100vw - 48px)"
+  : "(min-width: 788px) 740px, calc(100vw - 36px)";
+const imageStyle = wAttr ? `--nat-w:${wAttr}px` : undefined;
 ---
 
 <figure id={meta.anchor} class="ms-figure ms-block" data-type="figure">
@@ -38,14 +47,14 @@ const aside = figureMode(meta.id) === "wide";
     aside ? (
       <div class="fig-layout-wide">
         <div class="fig-media">
-          <img
-            src={meta.webAsset}
+          <ResponsiveImage
+            src={webAsset}
             alt={meta.alt ?? ""}
             width={wAttr}
             height={hAttr}
-            style={`--nat-w:${wAttr}px`}
-            loading="lazy"
-            decoding="async"
+            variants={nat?.variants}
+            sizes={responsiveSizes}
+            style={imageStyle}
           />
         </div>
         <aside class="fig-side">
@@ -69,15 +78,15 @@ const aside = figureMode(meta.id) === "wide";
     ) : (
       <>
         <div class="fig-media">
-          <img
+          <ResponsiveImage
             class="fig-img"
-            src={meta.webAsset}
+            src={webAsset}
             alt={meta.alt ?? ""}
             width={wAttr}
             height={hAttr}
-            style={`--nat-w:${wAttr}px`}
-            loading="lazy"
-            decoding="async"
+            variants={nat?.variants}
+            sizes={responsiveSizes}
+            style={imageStyle}
           />
         </div>
         <figcaption>
@@ -94,11 +103,9 @@ const aside = figureMode(meta.id) === "wide";
                 来源链接 ↗
               </a>
             )}
-            {meta.webAsset && (
-              <button class="fig-zoom" type="button" data-zoom-src={meta.webAsset} aria-haspopup="dialog">
-                放大查看 ⤢
-              </button>
-            )}
+            <button class="fig-zoom" type="button" data-zoom-src={sitePath(webAsset)} aria-haspopup="dialog">
+              放大查看 ⤢
+            </button>
           </div>
         </figcaption>
       </>

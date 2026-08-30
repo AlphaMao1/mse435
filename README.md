@@ -1,69 +1,71 @@
-# Stanford MS&E 435｜Web Edition（中文课程编校版）
+# Stanford MS&E 435｜中文 Web 编校版
 
-把 Stanford MS&E 435《Economics of the AI Supercycle》（Spring 2026）九节课编辑成的**中文 Web 原生课程编校版**：第一次阅读像研究出版物，需要核验时显露 Source / Method / Data，真正复杂的机制才进入可探索 Explainer。
-
-North Star、产品定义、设计冻结与技术架构的完整说明见 `Handoff` 包（`00_NORTH_STAR.md` / `01_PRODUCT_TARGET.md`）；本 README 只讲怎么跑。
+Stanford MS&E 435《Economics of the AI Supercycle》（Spring 2026）九课中文 Web 版。页面把课堂主线、指定阅读、Alpha Mao笔记和延伸研究组织成可连续阅读、可检索、可下钻来源的静态课程网站。
 
 ## 架构
 
 ```text
-content/lectures/*.md + assets + sources/manifest.json   ← 内容真源（不可被前端改写）
-        ↓  packages/content-compiler（TypeScript + unified/remark-gfm + 白名单序列化 + Zod）
-build/content-model/*.json                              ← Article Model / Source Registry / manifests
-        ↓  apps/web（Astro 5 静态输出，零框架运行时）
-apps/web/dist                                           ← 可部署到任意静态主机
-        ↓  pagefind --site dist                         ← 中文全文搜索索引（构建后）
+content/lectures/*.md + assets + sources/manifest.json
+        ↓  content-compiler
+build/content-model/*.json
+        ↓  Astro 静态渲染
+apps/web/dist
+        ↓  Pagefind
+可直接部署的静态网站
 ```
 
-关键边界（详见 `docs/adr/`）：
+- Canonical Markdown 是内容真源，前端只消费编译后的 Article Model。
+- 网站不包含 React、Vue 或 Svelte 运行时；交互使用少量 vanilla TypeScript。
+- 表格、脚注、来源和正文在关闭 JavaScript 后仍可阅读。
 
-- **Compiler 先于框架**：Astro 只消费 JSON 契约，从不解析 Canonical Markdown；删除 `apps/web` 不影响内容与校验。
-- **Canonical Markdown 独立可读**：标准 Markdown + HTML 注释语义块，不使用 MDX/JSX。
-- **渐进增强**：交互全部 vanilla TS；未用 JS 时表格/公式/Q&A 完整可读。
-
-## 常用命令
+## 本地运行
 
 ```bash
-pnpm install                # 安装全部 workspace 依赖
-
-pnpm compile                # 编译九课 → build/content-model/
-pnpm --filter @mse435/content-compiler test          # compiler 单元测试
-
-pnpm --filter @mse435/web dev      # 本地开发（先编译再 astro dev）
-pnpm build                         # 编译 + 静态构建 + Pagefind 索引 → apps/web/dist
-
-# 本地预览 dist（任选其一）
-npx serve apps/web/dist
-node tests/e2e/scripts/static-server.mjs apps/web/dist 4321
-
-# QA
-cd tests/e2e && npx playwright test      # 路由/响应式溢出/axe/交互/独立性 全量回归
-node tests/e2e/scripts/screenshots.mjs   # 生成全页截图 → screenshots/
-node tests/e2e/scripts/audit-report.mjs  # JS 体积预算报告 → tests/qa/js-budget.json
-node tests/e2e/scripts/link-audit.mjs    # 外链巡检（只报告，不阻断）→ tests/qa/external-links.json
+pnpm install
+pnpm compile
+pnpm --filter @mse435/content-compiler test
+pnpm --filter @mse435/web typecheck
+pnpm build
+pnpm test:e2e
 ```
+
+预览构建产物：
+
+```bash
+node tests/e2e/scripts/static-server.mjs apps/web/dist 4321
+```
+
+然后访问 `http://127.0.0.1:4321/`。
+
+## GitHub Pages
+
+仓库包含 `.github/workflows/deploy-pages.yml`。推送到 GitHub 的 `main` 分支后，工作流会自动：
+
+1. 校验内容并构建静态网站；
+2. 根据仓库名设置 GitHub Pages 子路径；
+3. 上传 `apps/web/dist`；
+4. 发布到 `https://<GitHub 用户名>.github.io/<仓库名>/`。
+
+首次使用时，在 GitHub 仓库的 **Settings → Pages → Build and deployment** 中把 Source 设为 **GitHub Actions**。
 
 ## 目录
 
 ```text
-content/                    # Canonical Markdown 九课 + 20 资产 + Source Manifest（真源）
-packages/content-schema/    # Zod：frontmatter / 语义块 / Article Model / Source Registry
-packages/content-compiler/  # 独立编译器与 CLI（含单元测试）
-packages/design-tokens/     # 冻结 Design Tokens（JSON/CSS 同源）
-apps/web/                   # Astro static renderer
-tests/e2e/                  # Playwright QA + 截图 + 审计脚本
-docs/adr/                   # 架构决策记录
-screenshots/                # golden pages 桌面 + 移动全页截图
-tests/qa/                   # accessibility / js-budget / external-links 报告
+content/                    # 九课 Markdown、20 个图像资产、来源清单
+packages/content-schema/    # 内容与 Article Model schema
+packages/content-compiler/  # 独立内容编译器
+apps/web/                   # Astro 静态网站
+tests/e2e/                  # 完整性、交互、响应式与视觉回归测试
+tests/qa/                   # 自动生成的机器检查结果
+screenshots/                # 视觉回归基准图
+docs/adr/                   # 仍然有效的架构决策
 ```
 
-## 发布产物
+## 当前基线
 
-`apps/web/dist/` 是纯静态目录（HTML/CSS/JS/图片/Pagefind 索引），可直接部署到 Cloudflare Pages、Vercel、Netlify、GitHub Pages 或任意对象存储——没有服务端依赖，也没有托管商格式绑定。
-
-## 维护守则
-
-1. 内容问题登记 `CONTENT_ISSUES.md`，禁止为版式需求修改 `content/lectures/*.md`；
-2. 新语义块类型必须先进 content-schema 与 compiler 测试；
-3. 视觉改动后重跑 `screenshots.mjs` 并对比 L1/L3/L9 三张永久基准页（desktop+mobile）；
-4. 性能预算作为发布门槛：普通页面交互 JS <10 KB gzip，单 island <60 KB gzip，framework 运行时 = 0。
+- 9 课；
+- 45 个语义块；
+- 78 条来源；
+- 55 组脚注；
+- 24 段 Alpha Mao笔记；
+- 20 个图像资产。

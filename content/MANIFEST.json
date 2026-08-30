@@ -2,12 +2,12 @@
   "project": "Stanford MS&E 435 Spring 2026 — Economics of the AI Supercycle",
   "bundle": "Canonical Markdown — full 9 lectures",
   "schema": "mse435-bundle/v1",
-  "status": "9/9 canonical lectures completed; content and schema audit passed",
-  "completed": "2026-08-27",
+  "status": "9/9 canonical lectures completed (2026-08-29 final content baseline)",
+  "completed": "2026-08-29",
   "validation": {
     "lectures": 9,
-    "semantic_blocks": 104,
-    "footnote_references": 52,
+    "semantic_blocks": 45,
+    "footnote_references": 55,
     "asset_files": 20,
     "asset_references": 40,
     "errors": 0,
@@ -15,34 +15,9 @@
   },
   "files": [
     {
-      "path": "CONTENT_COMPLETENESS_AUDIT.md",
-      "size_bytes": 6307,
-      "sha256": "ba73fa966ca67779f2f0749dfff6752fb456cb07e6ee50553057fbbd9266f67f"
-    },
-    {
-      "path": "COVERAGE_MATRIX.md",
-      "size_bytes": 17453,
-      "sha256": "ecfce7befa21a57ac64eb62844ff68fb77bf060d119b6b87312df78bb5e8bf41"
-    },
-    {
       "path": "README.md",
-      "size_bytes": 3190,
-      "sha256": "710b8f75ddf727d9601194a5bb83f70be8f30f1331dcf89189f500001c08a78b"
-    },
-    {
-      "path": "SPEC.md",
-      "size_bytes": 16522,
-      "sha256": "b1eeaa15c25f724adbb75b01e78558269e5a647ef8da3ed00194d53e9c73fd01"
-    },
-    {
-      "path": "VALIDATION_REPORT.json",
-      "size_bytes": 495,
-      "sha256": "15f30975dcc78164d5f2750876671a5a266ba033d047944d94d01b460746b76b"
-    },
-    {
-      "path": "VALIDATION_REPORT.md",
-      "size_bytes": 641,
-      "sha256": "be6de83c0d232a356c21ccbb7712c931743e262e04a82c82b47c8b1113d9dbcb"
+      "size_bytes": 1130,
+      "sha256": "348fbfaf88c21657c796bf448b8c3e9e4451cb5e4e54be81b0d5024997c45b14"
     },
     {
       "path": "assets/l01/gross-profit-share.png",
@@ -146,53 +121,53 @@
     },
     {
       "path": "lectures/lecture-01.md",
-      "size_bytes": 19150,
-      "sha256": "a13d3c867cce0e57affddddca66e9f43f6019d3ccb6e072fc7c84961506b02dc"
+      "size_bytes": 18539,
+      "sha256": "5d25b170485b3e1441d7e851ba4d8b8c061769ee0691b0cb95ad6d72e0342f95"
     },
     {
       "path": "lectures/lecture-02.md",
-      "size_bytes": 14933,
-      "sha256": "3c548de6dd35e0f324a7383739618af7fc4d0d5724846ca02834b29e57a76c09"
+      "size_bytes": 18474,
+      "sha256": "43885975003afb6d015c69184c257b53ef28889c694b034976c8103a055bcbad"
     },
     {
       "path": "lectures/lecture-03.md",
-      "size_bytes": 27233,
-      "sha256": "550b84afbf33b72d99308520e92636ee8ea95912db1013587f48d97aaacbe154"
+      "size_bytes": 22118,
+      "sha256": "ea1acebc4607baeea1956bd814438993b070d537639a92ebb4a3075dbf23e09d"
     },
     {
       "path": "lectures/lecture-04.md",
-      "size_bytes": 14931,
-      "sha256": "a04cd96e7ae9526a282478df12c6bd38343b66f6b3b94f53da02295b777cb5cd"
+      "size_bytes": 19713,
+      "sha256": "cd6d2efad175f15fd80b2eff23bcf9e4d6863237f0a418e1327b6559c2979ddb"
     },
     {
       "path": "lectures/lecture-05.md",
-      "size_bytes": 14201,
-      "sha256": "af3322194b2fdd8af7300d5d5f493b9ae5f312937e457cb6f8ddd433f40450cd"
+      "size_bytes": 18329,
+      "sha256": "86d44c56929170b12a60d07e58296f364d4fb2f3819a785ee6bf9d52b679d727"
     },
     {
       "path": "lectures/lecture-06.md",
-      "size_bytes": 14973,
-      "sha256": "c95064819f0d42df72e9227830cceb92f85fc77f946f58dd837e028e96f69598"
+      "size_bytes": 18860,
+      "sha256": "c25addedc4f0c7209092cdb30f78946a4680b66de33d19ed1738afa95476b077"
     },
     {
       "path": "lectures/lecture-07.md",
-      "size_bytes": 13480,
-      "sha256": "bb7803ccd1358c610756a8f3a48d0ecf9b403d1aaf3885958426179f82aa18a2"
+      "size_bytes": 15555,
+      "sha256": "78c3599be65478762a95fe900d2530389c7417731b555bff467879992ff34713"
     },
     {
       "path": "lectures/lecture-08.md",
-      "size_bytes": 14624,
-      "sha256": "39249198d47b0a62dc0aaf422da2526cb0296459b28e0e7588ccd46d91a3c94a"
+      "size_bytes": 17770,
+      "sha256": "c286596660feb7db130c47e1de3bf9190270b2e372642df5f5a5b6e7a5fbc663"
     },
     {
       "path": "lectures/lecture-09.md",
-      "size_bytes": 24682,
-      "sha256": "a1ea0b0e592ba8116c6c96177949d79f7f8969b9e4ce7b01137a10c88bbcb741"
+      "size_bytes": 22060,
+      "sha256": "10183824c5048cab6f0980354f41683a852882ce9df7fffb507b2bd54e881337"
     },
     {
       "path": "sources/manifest.json",
-      "size_bytes": 8348,
-      "sha256": "0f60800a578ff65541a56803bc6cd1db58a502cee97e4f0bdbe036282e411469"
+      "size_bytes": 8514,
+      "sha256": "ae62de3f4b17d6c18feaa9ff81d3050bf970c0173b1fc2f653c3dc20c5cedf39"
     }
   ]
 }

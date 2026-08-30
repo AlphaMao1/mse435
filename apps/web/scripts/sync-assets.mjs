@@ -1,6 +1,7 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { dirname, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 const here = fileURLToPath(new URL("..", import.meta.url)); // apps/web/
 const srcAssets = join(here, "../../content/assets");
@@ -82,12 +83,33 @@ function walkImg(dir, acc = []) {
 }
 
 const manifest = {};
+const responsiveDir = join(dest, "assets-responsive");
+if (relative(dest, responsiveDir).startsWith("..")) throw new Error(`unsafe responsive asset path: ${responsiveDir}`);
+rmSync(responsiveDir, { recursive: true, force: true });
+mkdirSync(responsiveDir, { recursive: true });
+let variantCount = 0;
 for (const p of walkImg(join(dest, "assets"))) {
   const d = dim(readFileSync(p));
   if (!d) continue;
   const rel = p.slice(join(dest, "assets").length + 1).split(/[\\/]/).join("/");
-  manifest[`/assets/${rel}`] = d;
+  const variants = [];
+  if (d.w > 640) {
+    const widths = [...new Set([640, 960, 1280, 1600, 2160, d.w].filter((width) => width <= d.w))].sort(
+      (a, b) => a - b,
+    );
+    const extension = extname(rel);
+    const stem = rel.slice(0, -extension.length);
+    for (const width of widths) {
+      const outRel = `${stem}-${width}.webp`;
+      const outPath = join(responsiveDir, outRel);
+      mkdirSync(dirname(outPath), { recursive: true });
+      await sharp(p).resize({ width, withoutEnlargement: true }).webp({ quality: 82, effort: 4 }).toFile(outPath);
+      variants.push({ src: `/assets-responsive/${outRel}`, width });
+      variantCount++;
+    }
+  }
+  manifest[`/assets/${rel}`] = { ...d, variants };
 }
 writeFileSync(join(dataDir, "images.json"), JSON.stringify(manifest));
 
-console.log(`[sync-assets] assets + ${Object.keys(manifest).length} image sizes synced`);
+console.log(`[sync-assets] ${Object.keys(manifest).length} assets + ${variantCount} responsive variants synced`);

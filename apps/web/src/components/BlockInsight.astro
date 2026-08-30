@@ -10,11 +10,10 @@ const meta = node.meta;
 
 let tag = "";
 if (meta.type === "external-research") tag = "延伸研究";
-else if (meta.type === "speaker-prediction") tag = "讲者预测";
 else if (meta.type === "user-insight") {
   // ownership is now explicit in the quote itself; avoid doubling the label
   const quoteStart = node.textExcerpt.slice(0, 16);
-  tag = quoteStart.includes("Alpha Mao 观点") ? "" : "Alpha Mao 观点";
+  tag = quoteStart.includes("Alpha Mao笔记") ? "" : "Alpha Mao笔记";
 }
 
 const speakerName = meta.speaker ?? "";
@@ -25,9 +24,9 @@ const srcRec = meta.sourceId ? sourceById(meta.sourceId) : undefined;
 <aside id={meta.anchor} class="ms-insight ms-block" data-type={meta.type} data-origin={meta.origin}>
   {tag && <span class="ms-insight-tag">{tag}</span>}
   {
-    meta.type === "speaker-prediction" && (
+    meta.type === "speaker-prediction" && (speakerName || timeLabel) && (
       <span class="ms-insight-tag">
-        讲者预测{speakerName ? `｜${speakerName}` : ""}
+        {speakerName}
         {timeLabel && (
           <>
             {" · "}
@@ -43,7 +42,7 @@ const srcRec = meta.sourceId ? sourceById(meta.sourceId) : undefined;
       </span>
     )
   }
-  <blockquote set:html={node.payloadHtml.join("")} />
+  <Fragment set:html={node.payloadHtml.join("")} />
   {
     node.flowHtml.length > 0 && (
       <div class="insight-flow">

@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = process.argv[2] ?? "dist-web";
 const port = Number(process.argv[3] ?? 4321);
+const mountPath = (process.argv[4] ?? "").replace(/\/$/, "");
 const distDir = resolve(process.cwd(), root);
 
 const MIME = {
@@ -28,7 +29,15 @@ const MIME = {
 
 createServer((req, res) => {
   try {
-    const urlPath = decodeURIComponent((req.url ?? "/").split("?")[0]);
+    let urlPath = decodeURIComponent((req.url ?? "/").split("?")[0]);
+    if (mountPath) {
+      if (urlPath === mountPath) urlPath = "/";
+      else if (urlPath.startsWith(`${mountPath}/`)) urlPath = urlPath.slice(mountPath.length);
+      else {
+        res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("not found");
+        return;
+      }
+    }
     let filePath = join(distDir, urlPath);
     if (!filePath.startsWith(distDir)) {
       res.writeHead(403).end();
@@ -50,5 +59,5 @@ createServer((req, res) => {
     res.writeHead(500).end();
   }
 }).listen(port, "127.0.0.1", () => {
-  console.log(`[static] serving ${distDir} at http://127.0.0.1:${port}`);
+  console.log(`[static] serving ${distDir} at http://127.0.0.1:${port}${mountPath || "/"}`);
 });

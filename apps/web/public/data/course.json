@@ -12,7 +12,7 @@
       "date": "2026-04-03",
       "title": "生成式 AI 经济学导论",
       "titleEn": "Intro to the Economics of Generative AI",
-      "summary": "从“AI 的钱现在流向哪里”出发，解释基础设施先行、持续推理成本与跨层公司边界如何共同塑造生成式 AI 的收入和利润分布。",
+      "summary": "从 AI 收入的“倒三角”出发，理解资本开支周期、持续推理成本、模型层与消费 AI 商业化如何共同决定价值和利润的分布。",
       "speakers": [
         {
           "name": "Apoorv Agrawal",
@@ -25,7 +25,7 @@
         "vertical-integration",
         "consumer-ai"
       ],
-      "blockCount": 12,
+      "blockCount": 8,
       "figureCount": 3
     },
     {
@@ -36,7 +36,7 @@
       "date": "2026-04-10",
       "title": "芯片：GPU 经济学",
       "titleEn": "Silicon — The GPU Economy",
-      "summary": "从一枚 token 的计算与数据移动出发，解释推理市场、异构硬件、单位成本下降与总算力增长，以及 NVIDIA、自研芯片和独立芯片公司的不同竞争条件。",
+      "summary": "从 token 的生产函数出发，理解推理为何成为独立工作负载、GPU 与专用推理芯片如何取舍，以及效率提升、需求反弹和平台迁移成本怎样共同决定芯片层的价值。",
       "speakers": [
         {
           "name": "Brad Gerstner",
@@ -54,14 +54,14 @@
         }
       ],
       "topics": [
-        "gpu-economy",
-        "inference",
-        "accelerators",
-        "heterogeneous-compute",
-        "custom-silicon"
+        "inference-economics",
+        "gpu",
+        "specialized-accelerators",
+        "cuda-ecosystem",
+        "rebound-effect"
       ],
-      "blockCount": 10,
-      "figureCount": 1
+      "blockCount": 2,
+      "figureCount": 0
     },
     {
       "id": "lecture-03",
@@ -71,7 +71,7 @@
       "date": "2026-04-17",
       "title": "基础设施：建设吉瓦级 AI 工厂",
       "titleEn": "Infrastructure, Building AI Factories at Gigawatt Scale",
-      "summary": "把 AI 资本开支还原成电力、建筑、冷却、网络和计算设备，并解释成本、上线时间、任务位置与人的稀缺性如何共同决定 AI 工厂的经济性。",
+      "summary": "把 AI 数据中心理解为从能源、机电和网络到 token 与数字劳动的转换链，分析吉瓦级园区的成本、收入、负载特征、选址逻辑与资本—劳动边界。",
       "speakers": [
         {
           "name": "Chase Lochmiller",
@@ -85,13 +85,13 @@
       ],
       "topics": [
         "ai-factory",
-        "energy",
-        "data-centers",
-        "bottlenecks",
-        "digital-labor"
+        "data-center-economics",
+        "power",
+        "digital-labor",
+        "site-selection"
       ],
-      "blockCount": 13,
-      "figureCount": 6
+      "blockCount": 8,
+      "figureCount": 5
     },
     {
       "id": "lecture-04",
@@ -101,7 +101,7 @@
       "date": "2026-04-24",
       "title": "Ali Ghodsi：基础设施、企业 AI 与服务软件化",
       "titleEn": "Ali Ghodsi (Databricks), Infrastructure, Enterprise AI, and Service As a Software",
-      "summary": "从模型能力与企业生产率的断层出发，解释企业语境、流程重构和软件各层壁垒，并讨论应用价值、开放权重与公司竞争优势如何重新分布。",
+      "summary": "从“模型已经很强，企业为什么没有被重写”出发，分析上下文、隐性规则、组织改造和责任边界，进而重新定义软件、应用层壁垒与服务软件化。",
       "speakers": [
         {
           "name": "Ali Ghodsi",
@@ -115,13 +115,13 @@
       ],
       "topics": [
         "enterprise-ai",
-        "organizational-context",
-        "workflow-redesign",
-        "software-economics",
-        "competitive-advantage"
+        "context-engineering",
+        "service-as-software",
+        "switching-costs",
+        "organizational-change"
       ],
-      "blockCount": 11,
-      "figureCount": 2
+      "blockCount": 4,
+      "figureCount": 1
     },
     {
       "id": "lecture-05",
@@ -131,7 +131,7 @@
       "date": "2026-05-01",
       "title": "Sachin Katti：基础设施与综合案例",
       "titleEn": "Sachin Katti (OpenAI), Infrastructure & Capstone Case",
-      "summary": "从“纸面算力”到可用智能，解释 Agent 任务图、完整任务成本、异构算力与集中式推理，并区分当前基础设施稀缺和长期价值迁移。",
+      "summary": "把 Agent 任务还原成异构计算任务图，分析全栈协同设计、自研芯片、内存与网络，以及为什么 AI 工厂真正稀缺的控制点可能是跨层编排。",
       "speakers": [
         {
           "name": "Sachin Katti",
@@ -144,14 +144,14 @@
         }
       ],
       "topics": [
-        "usable-compute",
-        "agent-economics",
-        "heterogeneous-compute",
-        "inference-location",
-        "open-weights"
+        "agent-compute",
+        "heterogeneous-systems",
+        "custom-silicon",
+        "orchestration",
+        "ai-infrastructure"
       ],
-      "blockCount": 13,
-      "figureCount": 4
+      "blockCount": 4,
+      "figureCount": 1
     },
     {
       "id": "lecture-06",
@@ -160,13 +160,13 @@
       "week": 6,
       "date": "2026-05-08",
       "title": "Yash Patil：智能——解锁企业内部知识",
-      "titleEn": "Yash Patil (Applied Intelligence), Intelligence, Unlocking Enterprise Internal Knowledge",
-      "summary": "从 AI 突破的一系列瓶颈出发，解释训练后优化、企业评价、专门化和经验数据，并说明真正持续学习为什么仍未解决。",
+      "titleEn": "Yash Patil (Applied Compute), Intelligence, Unlocking Enterprise Internal Knowledge",
+      "summary": "从企业知识进一步进入“经验”问题：Agent 如何在真实环境中行动、观察结果并形成学习闭环，以及数据优势、专用模型和持续学习的边界在哪里。",
       "speakers": [
         {
           "name": "Yash Patil",
           "role": "guest",
-          "organization": "Applied Intelligence"
+          "organization": "Applied Compute"
         },
         {
           "name": "Apoorv Agrawal",
@@ -174,14 +174,14 @@
         }
       ],
       "topics": [
-        "posttraining",
-        "enterprise-evaluation",
-        "specialization",
-        "experience-data",
-        "continual-learning"
+        "enterprise-knowledge",
+        "era-of-experience",
+        "agent-data",
+        "continual-learning",
+        "post-training"
       ],
-      "blockCount": 11,
-      "figureCount": 5
+      "blockCount": 7,
+      "figureCount": 4
     },
     {
       "id": "lecture-07",
@@ -191,7 +191,7 @@
       "date": "2026-05-15",
       "title": "Tuhin Srivastava：推理——构建推理云",
       "titleEn": "Tuhin Srivastava (Baseten), Inference, Building the Inference Cloud",
-      "summary": "从一次线上请求的完整路径出发，解释模型如何变成稳定推理服务，以及独立推理平台、开放模型、多云容量与自持 GPU 的长期边界。",
+      "summary": "从一次推理请求的完整生命周期出发，理解缓存、批处理、路由和异构硬件怎样决定成本，并检验独立推理平台能否从计算加价走向生产—评价—再配置闭环。",
       "speakers": [
         {
           "name": "Tuhin Srivastava",
@@ -204,14 +204,14 @@
         }
       ],
       "topics": [
-        "inference-serving",
-        "posttraining",
-        "multi-cloud",
-        "model-deployment",
-        "platform-boundary"
+        "inference-cloud",
+        "model-serving",
+        "scheduling",
+        "open-models",
+        "platform-economics"
       ],
-      "blockCount": 10,
-      "figureCount": 3
+      "blockCount": 3,
+      "figureCount": 2
     },
     {
       "id": "lecture-08",
@@ -221,7 +221,7 @@
       "date": "2026-05-22",
       "title": "Guillermo Rauch：应用、AI 编程与软件的未来",
       "titleEn": "Guillermo Rauch (Vercel), Applications, Coding AI and the Future of Software",
-      "summary": "从编程 Agent 与 Agent Cloud 出发，解释软件不同层的成本如何下降，以及部署、状态、权限、系统记录和真实运行为什么仍然决定产品价值。",
+      "summary": "从氛围编程和 Software 2.0 出发，分析代码生成变便宜后为什么生产化、状态、权限、验证和商业入口反而更稀缺，以及软件与云如何为 Agent 重新设计。",
       "speakers": [
         {
           "name": "Guillermo Rauch",
@@ -235,13 +235,13 @@
       ],
       "topics": [
         "coding-agents",
-        "agent-cloud",
-        "software-production",
-        "permissions",
-        "platform-strategy"
+        "agentic-infrastructure",
+        "software-2-0",
+        "agent-ready-software",
+        "machine-executable-authority"
       ],
-      "blockCount": 12,
-      "figureCount": 5
+      "blockCount": 6,
+      "figureCount": 3
     },
     {
       "id": "lecture-09",
@@ -251,7 +251,7 @@
       "date": "2026-05-29",
       "title": "应用：生命科学中的 AI",
       "titleEn": "Applications, AI in Life Sciences",
-      "summary": "以分子设计与通用科研 Agent 为两条路线，解释 AI 在药物研发中已经改变了什么、现实实验和临床为何仍然重要，以及工具公司与药物资产之间的价值边界。",
+      "summary": "对比通用科学 Agent 与专用分子设计模型，沿药物发现—实验—临床链条分析 AI 能加速什么、瓶颈会迁移到哪里，以及真实世界反馈如何成为生命科学的关键基础设施。",
       "speakers": [
         {
           "name": "Eric Kauderer-Abrams",
@@ -271,12 +271,12 @@
       "topics": [
         "ai-for-science",
         "drug-discovery",
-        "wet-lab",
-        "agent-services",
-        "value-capture"
+        "protein-design",
+        "scientific-agents",
+        "wet-lab-feedback"
       ],
-      "blockCount": 12,
-      "figureCount": 4
+      "blockCount": 3,
+      "figureCount": 1
     }
   ]
 }

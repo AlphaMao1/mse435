@@ -364,11 +364,24 @@ code {
   overflow-wrap: anywhere;
 }
 
-pre code {
-  display: block;
-  padding: 14px 16px;
+/* fenced blocks carry causal chains, hierarchy diagrams and formulas — they are
+   part of the argument, not developer code: a quiet framed reasoning pane */
+.prose pre,
+.ms-insight pre,
+.fig-caption pre {
+  margin: 0.7em 0;
+  border: 1px solid var(--mse-hairline);
+  border-radius: var(--mse-radius);
   background: var(--mse-note);
   overflow-x: auto;
+}
+.prose pre code,
+.ms-insight pre code,
+.fig-caption pre code {
+  display: block;
+  padding: 14px 16px;
+  background: none;
+  overflow: visible;
   line-height: 1.6;
 }
 
@@ -390,6 +403,28 @@ table {
   line-height: 1.6;
   min-width: 420px;
   width: 100%;
+}
+/* canonical markdown tables in prose / notes / figure captions scroll in
+   place — never widen the page; cells and headers all stay in the DOM */
+.prose table,
+.ms-insight table,
+.fig-caption table {
+  display: block;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+/* on phones the in-place pane scrolls instead of compressing columns into
+   one-character towers; every column keeps a readable minimum */
+@media (max-width: 640px) {
+  .prose table th,
+  .prose table td,
+  .ms-insight table th,
+  .ms-insight table td,
+  .fig-caption table th,
+  .fig-caption table td {
+    min-width: 7em;
+  }
 }
 th,
 td {
@@ -991,27 +1026,49 @@ figcaption em,
   flex-wrap: wrap;
   gap: 12px 22px;
   align-items: center;
+  min-height: 42px;
 }
 .ident-chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 9px;
 }
 .ident-face {
+  flex: none; /* a squeezed avatar reads as a deformed oval */
   width: 42px;
   height: 42px;
   border-radius: 50%;
   object-fit: cover;
   background: var(--mse-surface);
-  box-shadow: 0 0 0 1px var(--mse-border);
+  /* the ring must read on both photos and light monogram discs */
+  box-shadow:
+    0 0 0 1px var(--mse-border),
+    inset 0 0 0 1px rgba(246, 242, 235, 0.9);
+}
+/* name stamp for speakers without a confirmed portrait */
+.ident-face--mono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e7dfd2; /* same disc tone as the retired monogram SVGs */
+  color: var(--mse-course);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  user-select: none;
+  box-shadow:
+    inset 0 0 0 1px var(--mse-hairline),
+    0 0 0 1px var(--mse-border);
 }
 .ident-org {
+  position: absolute;
+  left: 27px;
+  bottom: -3px; /* badge sits on the avatar rim, not floating below */
   width: 15px;
   height: 15px;
   object-fit: contain;
-  margin-left: -26px;
-  align-self: flex-end;
-  transform: translateY(6px);
   background: #fff;
   border-radius: 3px;
   padding: 1px;

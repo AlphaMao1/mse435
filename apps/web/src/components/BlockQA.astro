@@ -1,6 +1,7 @@
 ---
 import type { BlockSegment } from "@mse435/content-schema";
 import { sourceById } from "../lib/content";
+import { sitePath } from "../lib/paths";
 
 interface Props {
   node: BlockSegment;
@@ -30,7 +31,7 @@ const srcRec = meta.sourceId ? sourceById(meta.sourceId) : undefined;
           </>
         )}
         {srcRec && (
-          <a class="src-detail-link source-hook" href={`/source/${srcRec.id}/`} data-source-id={srcRec.id} aria-haspopup="dialog">
+          <a class="src-detail-link source-hook" href={sitePath(`/source/${srcRec.id}/`)} data-source-id={srcRec.id} aria-haspopup="dialog">
             查看来源 ↗
           </a>
         )}

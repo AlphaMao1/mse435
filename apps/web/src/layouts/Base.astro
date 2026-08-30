@@ -2,6 +2,7 @@
 import "../styles/tokens.css";
 import "../styles/fonts.css";
 import "../styles/global.css";
+import { sitePath } from "../lib/paths";
 
 interface Props {
   title: string;
@@ -19,17 +20,17 @@ const { title, description, current } = Astro.props;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={sitePath("/favicon.svg")} type="image/svg+xml" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="site-header" data-pagefind-ignore>
       <div class="wrap-ctx site-header-inner">
-        <a class="wordmark" href="/">MS&E 435｜AI 超级周期经济学</a>
+        <a class="wordmark" href={sitePath("/")}>MS&E 435｜AI 超级周期经济学</a>
         <nav class="site-nav" aria-label="站内导航">
-          <a href="/" aria-current={current === "home" ? "page" : undefined}>课程</a>
-          <a href="/search/" aria-current={current === "search" ? "page" : undefined}>索引 / 搜索</a>
-          <a href="/about/">关于</a>
+          <a href={sitePath("/")} aria-current={current === "home" ? "page" : undefined}>课程</a>
+          <a href={sitePath("/search/")} aria-current={current === "search" ? "page" : undefined}>索引 / 搜索</a>
+          <a href={sitePath("/about/")}>关于</a>
         </nav>
       </div>
     </header>
@@ -39,9 +40,9 @@ const { title, description, current } = Astro.props;
     <footer class="site-footer" data-pagefind-ignore>
       <div class="wrap-read">
         <p>
-          本站是 Stanford MS&E 435《Economics of the AI Supercycle》（Spring 2026）的中文课程编校版，用于公开学习交流。课程内容归 Stanford 与各讲者所有；标注「Alpha Mao 观点」的段落是学习者的独立判断；「延伸研究」附完整来源；两者均非课堂内容。
+          Stanford MS&E 435《Economics of the AI Supercycle》（Spring 2026）中文课程编校版。课堂内容、Alpha Mao笔记与延伸研究分别标注，关键来源可从正文下钻。
         </p>
-        <p><a class="src-detail-link" href="/search/">按主题浏览九课</a></p>
+        <p><a class="src-detail-link" href={sitePath("/search/")}>按主题浏览九课</a></p>
       </div>
     </footer>
   </body>

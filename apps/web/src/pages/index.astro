@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { orderedArticles, course } from "../lib/content";
 import { orgMark } from "../lib/identities";
+import { sitePath } from "../lib/paths";
 ---
 
 <Base title="MS&E 435｜AI 超级周期经济学 · 中文课程编校版" description={course.lectures[0]?.summary} current="home">
@@ -12,9 +13,9 @@ import { orgMark } from "../lib/identities";
       九节课，把生成式 AI 的钱、芯片、电力、企业落地和生命科学串成一条可以核验的阅读路径。这里不是视频的文字摘要：每课保留了完整的论证过程、关键数字与课堂案例，学习者的独立思考单独标注，所有关键来源都可以继续下钻。
     </p>
     <div class="lecture-meta meta-line hairline-top">
-      <span>{course.lectures.length} 课 · 已完成编校</span>
-      <span>整理自官方录像与指定阅读</span>
-      <span><a href="/about/" class="src-detail-link">编排说明</a></span>
+      <span>{course.lectures.length} 课</span>
+      <span>基于官方录像与指定阅读</span>
+      <span><a href={sitePath("/about/")} class="src-detail-link">关于本站</a></span>
     </div>
   </section>
 
@@ -24,7 +25,7 @@ import { orgMark } from "../lib/identities";
       {
         orderedArticles().map(({ index }) => (
           <li class="toc-row">
-            <a href={`/lecture/${index.slug}/`} class="toc-link">
+            <a href={sitePath(`/lecture/${index.slug}/`)} class="toc-link">
               <span class="toc-num">{String(index.lectureNumber).padStart(2, "0")}</span>
               <span class="toc-body">
                 <span class="toc-title">{index.title}</span>

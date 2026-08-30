@@ -17,292 +17,320 @@ speakers:
     role: moderator
 language: zh-CN
 status: canonical
-summary: 从编程 Agent 与 Agent Cloud 出发，解释软件不同层的成本如何下降，以及部署、状态、权限、系统记录和真实运行为什么仍然决定产品价值。
+summary: 从氛围编程和 Software 2.0 出发，分析代码生成变便宜后为什么生产化、状态、权限、验证和商业入口反而更稀缺，以及软件与云如何为 Agent 重新设计。
 topics:
   - coding-agents
-  - agent-cloud
-  - software-production
-  - permissions
-  - platform-strategy
+  - agentic-infrastructure
+  - software-2-0
+  - agent-ready-software
+  - machine-executable-authority
 reading_ids:
   - w08_m01
   - w08_m02
   - w08_m03
 source_manifest: ../sources/manifest.json
-updated: 2026-08-27
+updated: 2026-08-29
 ---
 
 # Guillermo Rauch：应用、AI 编程与软件的未来
 
-> 当写代码变得很便宜，软件真正稀缺的部分是什么？这节课从 vibe coding、部署和 Agent Cloud 出发，说明第一版代码只是一种原材料；真实状态、系统集成、权限、治理和长期运行仍然决定软件能否成为产品。
+> 当不会编程的人也能用自然语言生成应用，软件的数量会急剧增加。但“能生成代码”与“能运行一个可靠产品”之间仍有很长距离。第八课讨论的核心，不是程序员是否消失，而是软件生产的稀缺环节如何从写代码转向部署、状态、权限、验证和持续运营。
 
-## 人物与公司：Vercel 为什么从部署看 AI 编程
+Vercel 创始人 Guillermo Rauch 从网页开发、AI 编程和云基础设施切入。Karpathy 提出的“氛围编程”（vibe coding）描述一种新的控制方式：人主要表达意图、观察结果、继续修正，而不再逐行理解全部代码；更早的 Software 2.0 则指出，越来越多行为不再由人直接写规则，而由数据和训练目标塑造。课堂把这两条线推进到能够分步调用工具和执行工作的智能体（Agent）时代：**软件会从给人操作的固定路径，变成可由机器发现、组合、执行和验证的能力网络。**[^lecture][^vibe][^software20][^rauch]
 
-**Guillermo Rauch** 是 Vercel 创始人兼 CEO，也是 Next.js 等开发者生态的重要推动者。Vercel 的核心位置不是训练基础模型，而是把代码变成可访问、可扩张的线上产品：构建、部署、网络、运行时和开发者体验。[^lecture][^stripe]
+## 氛围编程改变的是人的控制接口
 
-因此，Guillermo 对 AI 编程的核心判断不是“代码会不会自动生成”，而是：**新想法怎样进入真实用户和真实反馈。** 官方课程页日期为 5 月 22 日，开场画面写的是 May 21, 2026——两处不一致照实保留，本站采用课程页日期。
+传统编程要求开发者在代码层精确控制系统。氛围编程把一部分控制上移到意图和可观察结果：
 
-## 本课在回答什么
+```text
+传统编程：需求 → 人写代码 → 人理解实现 → 运行与调试
+氛围编程：意图 → Agent 生成与修改 → 人观察结果 → 继续修正
+```
 
-1. 编程 Agent 会把软件创作者扩大到什么范围？
-2. 为什么部署和真实用户反馈仍然重要？
-3. Agent workload 与传统网页服务有什么不同？
-4. 哪些软件可以快速生成和丢弃，哪些状态与治理会保留？
-5. Agent 为什么更容易选择某些软件模块？
-6. Vercel 向 Gateway、Sandbox 和 Agent 基础设施扩张，能否形成长期优势？
+这会显著扩大软件生产者范围。创业者、设计师、运营人员和个人用户都能生成内部工具、网页和自动化流程。Guillermo 将这种变化视为 Vercel 市场空间的扩大：过去只有专业开发团队会部署应用，未来任何有想法的人都可能成为软件生产者。
 
-## 写代码的人正在扩大，代码本身不再是完整产品
+但控制接口上移也改变了错误形态。人不再理解全部实现时，必须依赖测试、预览、权限和回滚来控制结果。低风险原型可以“看起来能用”就继续迭代；涉及支付、客户数据和生产系统时，视觉正确远远不够。
 
-Guillermo 把软件创建者从 JavaScript 开发者逐步扩展到业务用户，再扩展到自主 Agent。Karpathy 的“vibe coding”描述了这种现象：用户主要通过自然语言表达意图，接受模型生成的大量代码，而不逐行理解。[^vibe]
+## Software 2.0：行为开始分布在多种载体中
 
-这个现象确实降低了第一版软件的成本，但不能直接推出“一句话就能生成可靠产品”。Vercel 的课堂数据强调，编程 Agent 推动了部署次数增长；只有代码部署到真实用户面前，团队才能看到性能、错误、使用和商业反馈。
+Karpathy 在 Software 2.0 中对比两种软件：传统程序由人直接写指令，神经网络程序则由数据和优化目标训练出权重。
 
 <!-- mse435:block
-id: l08-code-to-product
-type: user-insight
-origin: user
--->
-
-> **生成软件的成本不等于投入生产的成本。**
->
-> 第一版代码、界面和演示可以极快生成；状态迁移、系统集成、权限、验证、部署、维护和现实执行仍然存在。写出代码只是生产链的一段。
-
-## 从网页云到 Agent 云
-
-传统网页服务通常在毫秒内处理请求并返回页面或 API 结果；Agent 任务可能持续几秒、几分钟甚至数小时，并反复调用模型、工具与执行环境。
-
-<!-- mse435:block
-id: l08-traditional-agent-cloud
+id: l08-fig-software-2-0
 type: figure
-origin: course
-asset: ../assets/l08/traditional-agent-cloud.png
-source: https://www.youtube.com/watch?v=HA7lZd7zk3M
-provenance: secondary-reconstruction-from-official-video
-alt: 传统云与 Agent Cloud 的运行方式比较
+origin: assigned-reading
+asset: ../assets/l08/software-2-0.png
+alt: Software 1.0 与 Software 2.0 的差异
 -->
 
-![传统云与 Agent Cloud 的运行方式比较](../assets/l08/traditional-agent-cloud.png)
+![Software 1.0 与 Software 2.0 的差异](../assets/l08/software-2-0.png)
 
-*图 1：课堂画面的二次恢复。Agent Cloud 的差异不只是请求更长，而是需要持续状态、工具调用、执行与失败处理。*
+*图 1：Karpathy 对传统代码与神经网络程序的对照。*
 
-Agent workload 带来新的基础设施要求：
+进入 Agent 时代后，系统行为不只在代码或权重中，而是分散在多个层次：
 
-- 长时间运行和恢复；
-- 持续保存中间状态；
-- 访问文件、网络、数据库和外部工具；
-- 安全地运行不可信代码；
-- 控制并发、速率与预算；
-- 当任务失败或偏离时接管。
+```text
+模型权重
++ 系统指令与上下文
++ 工具和 API
++ 长期记忆与业务状态
++ 技能与工作流
++ 评价器、测试与权限
++ 传统确定性代码
+```
 
-Guillermo 将 Vercel 的机会概括为三类：给编程 Agent 提供基础设施、帮助开发者构建 Agent，以及让 Agent 自动操作基础设施。
+因此，“软件 2.0 替代软件 1.0”不够准确。现实系统会混合两者：模型负责理解模糊意图和生成方案，确定性软件负责保存状态、执行交易和验证关键约束。
 
-<!-- mse435:block
-id: l08-agentic-infrastructure
-type: figure
-origin: course
-asset: ../assets/l08/agentic-infrastructure.png
-source: https://www.youtube.com/watch?v=HA7lZd7zk3M
-provenance: secondary-reconstruction-from-official-video
-alt: Agentic Infrastructure 的三角结构
--->
+## 代码生成成本下降后，生产化成为主要成本
 
-![Agentic Infrastructure 的三角结构](../assets/l08/agentic-infrastructure.png)
-
-*图 2：这是 Vercel 对自身战略的公司框架，不等于 Agent 基础设施最终只有一个平台层。*
-
-## Gateway、Sandbox 和真实执行权限
-
-AI Gateway 负责模型路由、故障切换、缓存和观察；Sandbox 允许 Agent 安装依赖、运行代码和测试结果。两者解决的是模型输出怎样进入可控运行环境。
-
-但 Agent 一旦获得文件、网络、凭证和工具，问题就不再只是“模型会不会做”。生产系统还必须决定：
-
-- 这个 Agent 是谁；
-- 可以读取和修改什么；
-- 一次最多花多少钱、运行多久；
-- 哪些高影响动作必须审批；
-- 失败后怎样撤销；
-- 谁能审计并承担责任。
-
-现实企业平台已经开始使用独立 Agent 身份、最小权限、时间限制、审批、审计和回滚。权限不是所有任务的唯一瓶颈，却是一项独立的生产条件。[^agent-identity]
+生成一个演示应用已经很便宜，但让它长期运行需要处理大量不在截图中的问题：数据迁移、身份、并发、故障、监控、升级、合规和维护。
 
 <!-- mse435:block
-id: l08-permission
+id: l08-production-cost
 type: user-insight
 origin: user+external
 -->
 
-> **模型会做，不等于组织允许它做。**
+> **Alpha Mao笔记｜软件生成变便宜后，生产化和组织适配会成为主要成本**
 >
-> 企业必须把读取、操作、预算、对外承诺和例外处理权编码进系统，Agent 才能真正执行。能力与授权属于不同层。
+> AI 可以在几分钟内生成一个演示或小工具，但软件真正进入生产，还要接入数据、迁移状态、配置权限、验证结果、部署、维护，并让组织愿意改变原有流程。
+>
+> `软件总成本 = 生成 + 集成 + 状态迁移 + 权限 + 验证 + 部署 + 维护 + 组织适配`
+>
+> | 软件类型 | AI 最容易降低的成本 | 仍然昂贵的部分 |
+> |---|---|---|
+> | 一次性原型 | 生成与展示 | 很少需要长期维护 |
+> | 个人工具 | 编码与定制 | 个人验证和数据接入 |
+> | 团队工作流 | 界面与部分流程 | 协作、状态和权限 |
+> | 生产系统 | 局部功能开发 | 可靠性、迁移、责任和维护 |
+>
+> 因此，软件数量会大量增加，但一次性 demo 的增长不能直接代表成熟软件公司价值同比下降。长期稀缺的部分会从“写出功能”转向“让功能稳定进入真实业务”。
 
-## 软件各层的成本正在以不同速度下降
+## 从请求—响应云转向 Agent 云
 
-课堂用两个案例对照软件边界：一次销售沟通的定制演示可以在需求变化后直接丢弃；Salesforce 的展示层可以重做，但数据库、流程和系统记录继续保留。
-
-<!-- mse435:block
-id: l08-software-layers
-type: figure-spec
-status: design-required
-origin: editor
--->
-
-| 软件层 | 当前生成速度 | 仍然困难的部分 |
-|---|---:|---|
-| 展示、表单、短期演示 | 很快 | 用户研究、可靠交互、品牌一致性 |
-| 常规后端、数据表、工作流 | 快速进入生成范围 | 正确业务规则、异常处理 |
-| 历史数据与跨系统集成 | 可大量辅助 | 既有状态、迁移和责任边界 |
-| 身份、权限、安全、审计 | 可生成配置 | 授权、风险、合规和问责 |
-| 长期运行与系统记录 | 部分自动化 | 真实性、可恢复性、持续维护 |
-
-这一区分比“SaaS 会不会消失”更有解释力。不同软件类别会出现不同结果：一次性内部工具可能接近按需生成；交易、财务、医疗或大型企业系统则继续依赖可信数据和治理。
-
-## Software 2.0 与今天的编程 Agent 有什么不同
-
-Karpathy 2017 年的《Software 2.0》讨论一部分软件如何从人工编写规则，转向由数据训练得到的神经网络参数。[^software20]
+传统云围绕短请求设计：用户点击，服务器运行一段代码，返回结果。Agent 可能持续数分钟或数小时，在多个系统之间保持状态、等待外部反馈并反复重试。
 
 <!-- mse435:block
-id: l08-software-2-0
+id: l08-fig-traditional-agent-cloud
 type: figure
-origin: assigned-reading
-asset: ../assets/l08/software-2-0.png
-source: https://karpathy.medium.com/software-2-0-a64152b37c35
-provenance: publisher-original-via-author-rss
-alt: Software 2.0 文章中的模型训练示意图
--->
-
-![Software 2.0 文章中的模型训练示意图](../assets/l08/software-2-0.png)
-
-今天的 Agent 又增加一层：模型不仅成为程序的一部分，还会直接生成和修改 Software 1.0 代码、调用工具并操作基础设施。两者共同降低软件生产成本，但生产可靠性仍需要外部系统。
-
-## Agent 为什么会选择某些软件模块
-
-Guillermo 用 Vercel、Next.js、Tailwind 与 shadcn 说明，Agent 可能更偏好自己“熟悉”和容易使用的技术。这个现象可以拆成四条可观察路径：
-
-1. **训练先验**：模型训练数据中出现得多；
-2. **实时召回**：搜索和文档容易找到；
-3. **理解成本**：接口、局部代码和示例容易读懂；
-4. **运行验证**：生成以后容易测试并判断质量。
-
-<!-- mse435:block
-id: l08-module-selection
-type: figure-spec
-status: design-required
-origin: editor
--->
-
-`训练中熟悉 → 搜索可见 → 接口可理解 → 结果可验证 → 更高复用概率`
-
-不应把所有机制都叫“AI SEO”。真正的竞争发生在文档、接口设计、可组合性、运行质量和既有生态共同形成的选择概率。
-
-## Vercel 为什么向相邻层扩张
-
-AI Gateway 可以复用 Vercel 已有网络、流量管理和计算能力；Sandbox 可以复用部署环境里的虚拟化与运行时经验。表面上公司同时进入模型路由、Agent 执行和自动化基础设施，实际新增资本和能力并不相同。
-
-| 新能力 | 主要复用 | 真正新增 |
-|---|---|---|
-| AI Gateway | 网络、路由、观察、客户入口 | 多模型策略和提供商故障处理 |
-| Sandbox | 构建/部署环境、虚拟化 | 长任务隔离、安全策略、Agent 工具 |
-| Self-driving cloud | 运维数据、部署动作 | 授权、自动决策、异常责任 |
-
-这可以解释 Vercel 为什么扩张，却不能单独证明它拥有不可替代的平台位置。公司长期优势还取决于客户入口、状态、数据、分发和替代性。
-
-## 有用的智能要经过很厚的产品层
-
-模型输出需要部署、域名、安全、治理、状态和真实工作流，才能成为用户愿意付费的产品。这里的“产品层”不是简单包装，而是把通用能力变成可重复结果。
-
-L4 将软件理解为预先封装的任务路径；L8 又显示，AI 可以快速生成更多路径，但现实系统仍需要记录状态、限制权限、处理例外并维护服务。软件价值从固定代码向任务组织与可信运行迁移。
-
-## Agent 正在打破按人类速度设定的系统参数
-
-部署频率、并发、速率限制、审批吞吐量和预算上限，过去大多按人类团队速度设计。Agent 可以同时运行大量任务，使旧参数失效。
-
-同一个任务的模型调用、工具使用和失败重试差异很大，因此基础设施需要：
-
-- 总预算池与单任务上限；
-- 并发与速率控制；
-- 异常成本提醒；
-- 高影响动作审批；
-- 重试、停止和人工接管。
-
-这与 L5 的成本尾部相连：Agent Cloud 不只要提高吞吐，也要防止失控的资源消耗和操作范围。
-
-## 中美企业基础不同，会怎样影响 Agent 采用
-
-课程后的专项研究提出一个重要边界：AI 可以降低“软异质性”——界面、表单、定制脚本和部分流程的开发成本；它不会自动消除“硬基础”——系统记录、数据质量、身份权限、交易状态和跨系统集成。
-
-当企业软件标准化程度较低、数据分散时，Agent 可能更容易先从轻量工具、人工协同和局部流程切入；但要进入高价值自动化，仍需要补齐数据与权限基础。强本地模型和开放权重可以降低对统一闭源云栈的依赖，却不替代企业内部工程。
-
-## 精选课堂问答
-
-<!-- mse435:block
-id: l08-qa-saas
-type: qa
 origin: course
-time: 00:24:07-00:28:29
+asset: ../assets/l08/traditional-agent-cloud.png
+alt: 传统云与 Agent 云的工作方式对比
 -->
 
-### SaaS 会被按需生成的软件取代吗？
+![传统云与 Agent 云的工作方式对比](../assets/l08/traditional-agent-cloud.png)
 
-展示、短期演示和部分工作流会更容易生成；系统记录、历史数据、权限和长期运行仍可能保留。不同软件层不会同步变化。
+*图 2：课堂对传统请求—响应云和长时间 Agent 云的对照。*
+
+Agent 基础设施至少需要三类能力：
+
+1. **为编码 Agent 服务**：仓库、预览、测试、部署和回滚；
+2. **为各种 Agent 提供运行环境**：长期任务、沙盒、浏览器、身份、状态和工具；
+3. **由 Agent 自动运营云**：监控、诊断、修改、部署和测量形成闭环。
 
 <!-- mse435:block
-id: l08-qa-disposable
-type: qa
+id: l08-fig-agentic-infrastructure
+type: figure
 origin: course
-time: 00:28:29-00:32:09
+asset: ../assets/l08/agentic-infrastructure.png
+alt: Agent 基础设施同时服务编码、运行和云自动化
 -->
 
-### 什么软件可以生成后直接丢弃？
+![Agent 基础设施同时服务编码、运行和云自动化](../assets/l08/agentic-infrastructure.png)
 
-一次性演示和短期内部工具更适合；承担持续业务状态、交易和责任的系统需要长期维护。
+*图 3：课堂对 Agent 基础设施三类方向的概括。*
+
+这会改变云平台的基本对象。过去管理的是服务器、函数和请求；未来还要管理任务、预算、权限、记忆、工具调用和最终结果。
+
+## 长时间 Agent 为什么需要外部状态
+
+人脑是一个持续变化的物理系统，过去经历会改变当前状态。标准大模型调用则是离散的：每次请求读取权重和给定上下文，生成输出后，本次内部激活通常不会自动成为下一次永久记忆。
+
+长期 Agent 因此必须把状态外部化：
+
+```text
+任务计划
++ 已完成步骤
++ 当前环境状态
++ 文件和数据库
++ 工具返回结果
++ 长期记忆
++ 预算与权限
+```
+
+这不是简单把所有历史都塞进更长上下文。系统要选择什么值得保留、什么可以压缩、什么必须以可靠系统记录为准。状态设计会成为 Agent 产品的重要差异。
+
+## Agent 友好的软件不只是“模型听说过”
+
+课堂讨论了为什么某些开发工具更容易被编码 Agent 选择。公开代码、文档和大量使用会让模型更熟悉一个工具，但熟悉度只是第一层。未来 Agent 也可以搜索、试用和评价陌生工具。
 
 <!-- mse435:block
-id: l08-qa-selection
-type: qa
-origin: course
-time: 00:32:09-00:36:41
+id: l08-agent-discoverability
+type: user-insight
+origin: user+external
 -->
 
-### Agent 为什么更容易使用某些框架和组件？
+> **Alpha Mao笔记｜Agent 更偏好容易发现、组合和验证的软件**
+>
+> 一个工具即使用得不多，只要 Agent 能搜索到、快速理解、直接调用并验证结果，也可能被采用。未来软件竞争不只是在训练数据里出现得多，还要让机器能够低成本试用和判断好坏。
+>
+> `被 Agent 采用的概率 ∝ 可发现性 × 可验证性 ÷ 集成成本`
+>
+> ```text
+> 搜索到工具
+>    ↓
+> 读懂接口和示例
+>    ↓
+> 局部调用
+>    ↓
+> 用测试或结果验证
+>    ↓
+> 决定是否继续使用
+> ```
+>
+> 模块化会降低验证成本。一个独立组件可以用有限测试确认效果；功能藏在巨大、隐式耦合的系统里，即使 Agent 能读完，也很难判断修改会不会破坏其他部分。
+>
+> 这比单纯追求“让模型在训练时见过我”更可靠。软件要为 Agent 提供清晰文档、稳定 API、命令行、类型信息、示例和可重复测试。
 
-训练先验、可检索文档、低理解成本和容易验证的结果共同影响选择，而不只是品牌曝光。
+## 软件会从界面中心转向能力中心
+
+固定图形界面为人提供可见路径。Agent 更适合直接调用 API、命令行和机器协议。未来软件可能同时提供两套表面：人看到可解释的界面，Agent 看到结构化能力、权限和结果。
+
+```text
+人类入口：界面、解释、审批、异常处理
+机器入口：API、工具描述、身份、预算、结构化反馈
+共同底座：状态、交易、权限、审计
+```
+
+Guillermo 所说“重写 Salesforce”，更合理的理解不是几天内复制整个 Salesforce，而是 Agent 可以基于底层客户数据和业务能力，动态生成更适合当前任务的界面与流程。持久客户状态、权限、交易和审计仍需要可靠底座。
+
+因此，传统 SaaS 可能被拆成：
+
+- 可快速生成的界面与工作流；
+- 难以随意生成的系统记录、身份与交易；
+- 面向 Agent 的 API、命令和工具；
+- 面向人的审批、解释与责任界面。
+
+## AI 会怎样改写中国企业软件的旧约束
+
+传统 SaaS 的规模经济建立在高固定研发成本和低单客户边际成本上。客户接受相对标准的产品，供应商就能用同一套软件服务更多公司。
+
+中国企业软件长期面临一个结构性难题：最容易标准化的中小客户付费能力较弱，预算充足的大客户又经常要求私有部署、定制流程和大量集成。成本从：
+
+McKinsey 的调查显示，2020 年中国 SaaS 市场约为 52 亿美元，美国约为 1200 亿美元；受访中国企业中，只有 17% 把获得 SaaS 作为迁云的主要原因。现实差异与高定制、私有部署和迁移难度相互强化。[^china-cloud]
+
+`固定研发成本 F + 很低的边际成本 c`
+
+变成：
+
+`F + Σ 每个客户的定制与交付成本 Cᵢ`
+
+这会形成项目制循环：定制增加实施人员，实施挤压产品研发，标准产品覆盖更差，下一批客户又更依赖定制。
 
 <!-- mse435:block
-id: l08-qa-value-layer
-type: qa
-origin: course
-time: 00:36:41-00:43:57
+id: l08-china-organization
+type: user-insight
+origin: user+external
 -->
 
-### 模型之上的价值在哪里？
+> **Alpha Mao笔记｜中美企业 AI 采用率的差异，可能取决于组织愿意交出多少权限**
+>
+> 美国 SaaS 更常见的路径是软件先定义标准流程，组织围绕系统运行；中国大型企业则往往由人决定流程，再让软件逐项定制。这会影响 Agent 能够直接继承多少现有权限。
+>
+> AI 会让界面、报表、接口转换和部分定制流程更容易生成，因此中国企业过去高昂的软件定制成本可能下降。但 Agent 真正执行工作，还需要访问数据、调用工具、使用预算、通过审批并处理例外。
+>
+> ```text
+> 美国：标准软件流程较多
+>       → 权限已经部分写进系统
+>       → Agent 更容易接入并执行
+>
+> 中国：流程更多依赖人和定制
+>       → AI 降低生成与定制成本
+>       → 但权限、审批和责任仍需重新交出
+> ```
+>
+> 因此，AI 可能同时缩小和扩大差异：它让中国企业更容易生成适合自己的软件，却也会暴露大量依赖人手工协调的权限和责任关系。企业 AI 的采用速度，最终可能更多取决于组织愿意把多少真实决策权和预算变成机器可以执行的规则。[^least-privilege][^entra]
 
-部署、网络、隔离执行、安全、状态和真实工作流把模型能力转成产品；公司优势仍取决于这些能力能否复用并形成客户控制。
+## 权限比能力更早成为瓶颈
 
-<!-- mse435:block
-id: l08-qa-human-parameters
-type: qa
-origin: course
-time: 00:43:57-00:47:00
--->
+一个 Agent 可能有能力写邮件、修改代码和发起付款，但“能做到”与“被允许做到”不同。企业必须把人的授权关系转成机器可执行权限。
 
-### 为什么原有速率限制和计费参数会失效？
+机器权限至少包含六个维度：
 
-它们按人类交互频率设计；Agent 可以长时间、多并发运行，需要新的预算、审批和异常控制。
+| 权限维度 | 例子 |
+|---|---|
+| 信息权限 | 能读哪些客户、文件和财务数据 |
+| 操作权限 | 能修改、删除或部署什么 |
+| 决策权限 | 哪些判断可自动完成，哪些必须审批 |
+| 资源权限 | 可使用多少预算、算力和外部服务 |
+| 承诺权限 | 能否签约、报价、付款或对外发送 |
+| 例外权限 | 何时必须停止并升级给人 |
 
-## 课前材料怎样进入这节课
+## 面向 Agent 的商业入口必须机器可执行
 
-Karpathy 的 vibe coding 帖子只用于定义自然语言驱动软件生成的现象；《Software 2.0》提供从手写规则到训练模型的历史背景；Stripe 与 Guillermo 的访谈补充开发者体验、开源分发和平台战略。三份材料共同解释软件生产变化，但都不替代生产可靠性的现实检验。[^vibe][^software20][^stripe]
+Agent 不只需要技术 API，还需要完整商业关系。一个人可以阅读定价页、申请试用、填写信用卡、处理限额并与销售沟通；机器要自动采购服务，需要这些环节结构化。
 
-## 小结
+```text
+发现服务
+→ 读取能力与价格
+→ 注册身份
+→ 获得授权
+→ 设定预算
+→ 调用与计费
+→ 处理限额和异常
+→ 取消或迁移
+```
 
-AI 正在把软件生成的低成本从界面扩展到数据模型、后端和工作流，但真实状态、系统集成、权限、安全和长期运行仍然决定产品是否成立。Agent Cloud 需要更长运行、隔离环境、预算控制和故障恢复，它不是传统网页云的简单加速版。
+这使即时注册、透明定价、可编程授权和机器账单成为产品能力。面向 Agent 的市场不只是“提供工具协议或 API”，而是让一项服务可以被机器安全购买和持续使用。
 
-软件行业更可能按层次重新组合，而不是整体消失或原样保留。第一次代码生成越便宜，企业越需要区分哪些能力可以随时重做，哪些数据、责任和运行系统必须长期可信。
+## 人类尺度的限制会被 Agent 打破
+
+许多软件默认用户是人：每天登录几次、几分钟完成操作、不会在一秒内发起上千请求。Agent 可以持续运行并高速尝试，传统速率限制、按席位收费和人工审批设计可能失效。
+
+成本控制也必须从平均值扩展到尾部风险。一项 Agent 任务可能在错误循环中反复调用昂贵模型和工具。
+
+`风险调整后的任务预算 = 预期完成成本 + 波动缓冲 + 极端尾部预留`
+
+平台需要：
+
+- 每任务和每阶段预算；
+- 最大重试次数；
+- 模型与工具价格路由；
+- 异常成本检测；
+- 人工批准阈值；
+- 订阅或承诺额度加超额计费。
+
+纯按量收费把单个任务的尾部成本全部交给用户，但用户只知道想完成什么，并不知道 Agent 会走多少步、调用多少模型和工具。固定订阅或承诺额度因此还提供了一层保险：供应商用大量轻度任务分摊少量极重任务的成本。
+
+更可能长期存在的结构是：`订阅或承诺预算 + 包含额度 + 超额使用时再次确认`。这不只是计费方式，也是在用户无法预估推理轨迹时控制风险。
+
+真正适合 Agent 的云，不只是吞吐高，还必须让成本和权限可预测。
+
+## 应用公司最终要控制什么
+
+模型和代码生成越来越普及时，应用公司的价值不会来自“拥有一段别人写不出的代码”。更稳固的控制点包括：
+
+- 持久业务状态；
+- 机器可执行权限；
+- 真实交易与最终结果；
+- 用户分发和信任；
+- 生产部署与异常处理；
+- 独特的经验反馈闭环。
+
+纵向一体化并非总是优势。模型公司向应用、云平台向工具、应用向基础设施延伸，都可能复用已有能力，也可能进入资本密集、竞争不同的新层级。判断一体化是否合理，要看新层是否增强原有控制点，而不是只看收入池是否更大。
+
+## 本课留下的判断
+
+AI 编程会让软件生成和个性化成本大幅下降，带来大量一次性工具、个人软件和动态界面。但长期生产系统的稀缺性会转向状态、集成、权限、验证、部署和组织适配。
+
+Agent 还会重写软件的接口和云的基本对象：机器需要发现、购买、调用和评价能力，需要长期状态、沙盒、身份和预算。软件不会消失，而会从固定界面中心转向能力、状态和责任中心。能否把真实决策权变成机器可执行授权，可能比模型是否再提高几个百分点更早决定企业 Agent 的上限。
 
 ## 来源
 
-[^lecture]: Stanford Online, *Guillermo Rauch (Vercel): Applications, Coding AI and the Future of Software*, official course date 2026-05-22, https://www.youtube.com/watch?v=HA7lZd7zk3M
-[^vibe]: Andrej Karpathy, *vibe coding* post, 2025-02-02, https://x.com/karpathy/status/1886192184808149383
-[^software20]: Andrej Karpathy, *Software 2.0*, 2017-11-11, https://karpathy.medium.com/software-2-0-a64152b37c35
-[^stripe]: Stripe, *A conversation with Vercel's Guillermo Rauch*, 2025-12-10, https://www.youtube.com/watch?v=faaRYgijQ-w
-[^agent-identity]: Microsoft, *Least privilege for AI agents* and *Microsoft Entra Agent ID*, https://learn.microsoft.com/en-us/security/zero-trust/sfi/least-privilege-for-ai-agents ; https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra
+[^lecture]: Stanford Online, *Stanford MS&E435 Economics of the AI Supercycle | Spring 2026 | Guillermo Rauch — Applications, Coding AI and the Future of Software*, 2026-05-22。本文使用 Guillermo Rauch 对 Vercel、AI 编程、Agent 云、软件市场扩张和面向机器基础设施的讲解，以及课堂关于软件替代、云架构和商业模式的问答。https://www.youtube.com/watch?v=HA7lZd7zk3M
+[^vibe]: Andrej Karpathy, the post that coined *vibe coding*, 2025。本文使用其以自然语言和结果反馈替代逐行控制的编程方式描述。https://x.com/karpathy/status/1886192184808149383
+[^software20]: Andrej Karpathy, *Software 2.0*。本文使用由数据和优化目标塑造程序行为、并与传统代码共同组成系统的框架及原图。https://karpathy.medium.com/software-2-0-a64152b37c35
+[^rauch]: *A Conversation with Vercel’s Guillermo Rauch*。本文使用 Vercel 产品、开发者体验、部署平台和 AI 对软件生产者范围影响的补充讨论。https://www.youtube.com/watch?v=faaRYgijQ-w
+[^least-privilege]: Microsoft Learn, *Least Privilege for AI Agents*。本文使用 Agent 最小权限、独立身份、授权边界与审计的安全框架。https://learn.microsoft.com/en-us/security/zero-trust/sfi/least-privilege-for-ai-agents
+[^entra]: Microsoft Learn, *What Is Microsoft Entra?*。本文用于说明企业身份、访问控制和机器身份基础。https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra
+[^china-cloud]: McKinsey, *Cloud in China: The Outlook for 2025*。本文使用中国与美国 SaaS 市场规模，以及中国企业迁云动机的调查数据。https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/cloud-in-china-the-outlook-for-2025

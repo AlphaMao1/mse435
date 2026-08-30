@@ -1,3 +1,6 @@
+export {};
+import { sitePath } from "../lib/paths";
+
 /* MSE435 progressive enhancement
    - adds .js flag (controls revealed only when JS runs)
    - SourceQuick popover (desktop) / bottom sheet (mobile)
@@ -32,7 +35,7 @@ const TYPE_ZH: Record<string, string> = {
 
 function getSources(): Promise<Map<string, SLite>> {
   if (!sourcesPromise) {
-    sourcesPromise = fetch("/data/source-registry.json")
+    sourcesPromise = fetch(sitePath("/data/source-registry.json"))
       .then((r) => r.json())
       .then((j: { sources: SLite[] }) => new Map(j.sources.map((s) => [s.id, s])));
   }
@@ -99,10 +102,13 @@ function showSource(trigger: HTMLElement): void {
     panel.innerHTML =
       `<p class="sq-type">${t}</p>` +
       `<p class="sq-title">${escapeHtml(s.title ?? s.url)}</p>` +
-      `<p class="sq-meta">${[s.publisher, s.publishedDate].filter(Boolean).map(escapeHtml).join(" · ")}${
+      `<p class="sq-meta">${[s.publisher, s.publishedDate]
+        .filter((value): value is string => Boolean(value))
+        .map(escapeHtml)
+        .join(" · ")}${
         s.timeRanges.length ? "<br/>课堂时间：" + escapeHtml(s.timeRanges.join("、")) : ""
       }</p>` +
-      `<p class="sq-actions"><a href="/source/${s.id}/">查看完整来源页 ↗</a>${
+      `<p class="sq-actions"><a href="${sitePath(`/source/${s.id}/`)}">查看完整来源页 ↗</a>${
         s.url ? `<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener noreferrer">原始链接 ↗</a>` : ""
       }</p>`;
     positionPanel(lastTrigger ?? trigger);
@@ -177,7 +183,8 @@ const FN_MAP: Record<string, string[]> = (() => {
   try {
     const el = document.getElementById("mse-fnmap");
     return el ? (JSON.parse(el.textContent ?? "{}") as Record<string, string[]>) : {};
-  } catch {
+  } catch (error) {
+    console.warn("Footnote source map is invalid; native footnote links remain active.", error);
     return {};
   }
 })();
@@ -267,6 +274,7 @@ for (const rootEl of document.querySelectorAll<HTMLElement>(".wl-explainer")) {
 /* ------------------------------------------------------------------ */
 
 let lb: HTMLDialogElement | null = null;
+let lbTrigger: HTMLElement | null = null;
 
 function ensureLightbox(): HTMLDialogElement {
   if (lb) return lb;
@@ -280,12 +288,18 @@ function ensureLightbox(): HTMLDialogElement {
     "</div>" +
     '<div class="lb-scroll"><img alt="" draggable="false" /></div>';
   document.body.appendChild(lb);
-  const close = () => lb?.close();
+  const close = () => {
+    if (lb?.open) lb.close();
+    lbTrigger?.focus();
+  };
   lb.querySelector(".lb-close")!.addEventListener("click", close);
   lb.addEventListener("click", (e) => {
     if ((e.target as HTMLElement).classList.contains("lb-scroll")) close();
   });
-  lb.addEventListener("cancel", (e) => e.preventDefault());
+  lb.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    close();
+  });
   // wheel-free drag pan
   const sc = lb.querySelector<HTMLElement>(".lb-scroll")!;
   let down = false;
@@ -312,6 +326,7 @@ document.addEventListener("click", (e) => {
   if (!src) return;
   e.preventDefault();
   const box = ensureLightbox();
+  lbTrigger = btn;
   const figureEl = btn.closest("figure");
   const cap = figureEl?.querySelector(".fig-caption, figcaption")?.textContent?.trim() ?? "";
   const alt = figureEl?.querySelector("img")?.getAttribute("alt") ?? "";
@@ -327,10 +342,23 @@ document.addEventListener("click", (e) => {
 /* 5. Visible affordance for horizontally clipped panes                 */
 /* ------------------------------------------------------------------ */
 
+/* panes that scroll in place: generated .table-scroll / .spec-body plus
+   canonical markdown tables and reasoning panes that scroll themselves */
+const SCROLL_IN_PLACE =
+  ".spec-body, .table-scroll, .prose table, .ms-insight table, .fig-caption table, .prose pre, .ms-insight pre, .fig-caption pre";
+
 const markScrollables = () => {
-  document.querySelectorAll<HTMLElement>(".spec-body, .table-scroll").forEach((el) => {
-    el.classList.toggle("is-scrollable", el.scrollWidth > el.clientWidth + 8 && !el.closest("details"));
+  /* axe counts even 1px of real scroll; keep the threshold at parity */
+  document.querySelectorAll<HTMLElement>(SCROLL_IN_PLACE).forEach((el) => {
+    const clipped = el.scrollWidth > el.clientWidth + 1 && !el.closest("details");
+    el.classList.toggle("is-scrollable", clipped);
+    /* keyboard users get the scroll too; only set while actually clipped */
+    if (clipped && !el.hasAttribute("tabindex")) el.tabIndex = 0;
+    if (!clipped) el.removeAttribute("tabindex");
   });
 };
 markScrollables();
 window.addEventListener("resize", markScrollables, { passive: true });
+/* font/image reflow can clip panes after first paint — rescan then too */
+window.addEventListener("load", markScrollables);
+if (document.fonts?.ready) void document.fonts.ready.then(markScrollables);

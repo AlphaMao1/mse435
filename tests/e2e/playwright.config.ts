@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./specs",
+  snapshotPathTemplate: "../../screenshots/{arg}{ext}",
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,

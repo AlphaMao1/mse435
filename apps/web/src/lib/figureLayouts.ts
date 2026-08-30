@@ -16,23 +16,25 @@ const MODES: Record<string, FigureMode> = {
   "l01-value-stack-2026": "reading",
   "l01-gross-profit-share": "reading",
   // L3 — engineering system course; give the physical/evidence figures room
-  "l03-ai-factory-components": "reading", // 640×360 源图：避免放大发糊
-  "l03-electrons-to-intelligence": "reading",
-  "l03-cost-build-up": "reading", // 640×360
+  "l03-fig-ai-factory-components": "reading", // 640×360 源图：避免放大发糊
+  "l03-fig-electrons-to-intelligence": "reading",
+  "l03-fig-cost-build-up": "reading", // 640×360
   "l03-workload-location": "stage",
-  "l03-iaas-economics": "reading", // 640×360
-  "l03-managed-ai-economics": "reading",
+  "l03-fig-revenue-iaas": "reading", // 640×360
+  "l03-fig-revenue-managed-ai": "reading", // 640×360
   // L4–L9
-  "l04-value-stack": "reading",
-  "l05-five-layer-cake": "wide",
-  "l07-request-lifecycle": "wide",
-  "l08-traditional-agent-cloud": "reading",
-  "l08-agentic-infrastructure": "reading",
+  "l04-fig-cloud-ai-value-stack": "reading",
+  "l05-fig-ai-five-layer-cake": "wide",
+  "l07-fig-inference-lifecycle": "wide",
+  "l07-fig-baseten-platform": "reading",
+  "l08-fig-software-2-0": "reading",
+  "l08-fig-traditional-agent-cloud": "reading",
+  "l08-fig-agentic-infrastructure": "reading",
   "l06-bottlenecks": "wide",
-  "l06-jagged-intelligence": "reading",
-  "l06-pretraining-posttraining": "reading",
-  "l06-data-boundary": "reading",
-  "l09-claude-scrna-qc": "reading",
+  "l06-fig-jagged-intelligence": "reading",
+  "l06-fig-pretraining-posttraining": "reading",
+  "l06-fig-data-boundary": "reading",
+  "l09-fig-claude-scrna-qc": "reading",
 
   // figure-spec implementations (formal visuals drawn for production)
   "l02-token-data-path": "reading",

@@ -1,7 +1,11 @@
 import { defineConfig } from "astro/config";
 
+const base = process.env.PAGES_BASE_PATH || "/";
+const site = process.env.SITE_URL || "https://example.org";
+
 export default defineConfig({
-  site: "https://example.org",
+  site,
+  base,
   output: "static",
   trailingSlash: "ignore",
   build: {

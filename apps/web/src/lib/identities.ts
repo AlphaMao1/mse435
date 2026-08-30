@@ -1,4 +1,5 @@
 import raw from "./identities.generated.json";
+import { sitePath } from "./paths";
 
 export interface IdentityEntry {
   file: string;
@@ -42,7 +43,7 @@ const ORG_ALIASES = new Map<string, string[]>([
   ["chai-discovery", ["Chai Discovery"]],
 ]);
 
-const src = (file: string) => `/identities/${file}`;
+const src = (file: string) => sitePath(`/identities/${file}`);
 
 export function personAvatar(name: string): { src: string; isMonogram: boolean } | undefined {
   const id = PEOPLE_BY_NAME.get(name);
@@ -66,20 +67,31 @@ export function orgMark(org?: string): { src: string; label: string } | undefine
 export interface SpeakerIdentity {
   name: string;
   organization?: string;
+  /** photo file; undefined when only a name stamp is available */
   avatarSrc?: string;
-  avatarIsMonogram: boolean;
+  /** up-to-two-letter name stamp rendered as a CSS circle when no photo exists */
+  monogram?: string;
   orgSrc?: string;
+}
+
+/* "Eric Kauderer-Abrams" → "EK"; single-word names keep one letter */
+function initialsOf(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const first = parts[0]?.[0];
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : undefined;
+  return ((first ?? "•") + (last ?? "")).toUpperCase();
 }
 
 export function speakerIdentities(model: { speakers: { name: string; organization?: string }[] }): SpeakerIdentity[] {
   return model.speakers.map((s) => {
     const av = personAvatar(s.name);
     const om = orgMark(s.organization);
+    const hasPhoto = Boolean(av && !av.isMonogram);
     return {
       name: s.name,
       organization: s.organization,
-      avatarSrc: av?.src,
-      avatarIsMonogram: av?.isMonogram ?? true,
+      avatarSrc: hasPhoto ? av?.src : undefined,
+      monogram: hasPhoto ? undefined : initialsOf(s.name),
       orgSrc: om?.src,
     };
   });

@@ -8,7 +8,7 @@
       "number": 1,
       "title": "生成式 AI 经济学导论",
       "titleEn": "Intro to the Economics of Generative AI",
-      "summary": "从“AI 的钱现在流向哪里”出发，解释基础设施先行、持续推理成本与跨层公司边界如何共同塑造生成式 AI 的收入和利润分布。",
+      "summary": "从 AI 收入的“倒三角”出发，理解资本开支周期、持续推理成本、模型层与消费 AI 商业化如何共同决定价值和利润的分布。",
       "speakers": [
         "Apoorv Agrawal"
       ],
@@ -26,18 +26,18 @@
       "number": 2,
       "title": "芯片：GPU 经济学",
       "titleEn": "Silicon — The GPU Economy",
-      "summary": "从一枚 token 的计算与数据移动出发，解释推理市场、异构硬件、单位成本下降与总算力增长，以及 NVIDIA、自研芯片和独立芯片公司的不同竞争条件。",
+      "summary": "从 token 的生产函数出发，理解推理为何成为独立工作负载、GPU 与专用推理芯片如何取舍，以及效率提升、需求反弹和平台迁移成本怎样共同决定芯片层的价值。",
       "speakers": [
         "Brad Gerstner",
         "Sunny Madra",
         "Apoorv Agrawal"
       ],
       "topics": [
-        "gpu-economy",
-        "inference",
-        "accelerators",
-        "heterogeneous-compute",
-        "custom-silicon"
+        "inference-economics",
+        "gpu",
+        "specialized-accelerators",
+        "cuda-ecosystem",
+        "rebound-effect"
       ]
     },
     {
@@ -47,17 +47,17 @@
       "number": 3,
       "title": "基础设施：建设吉瓦级 AI 工厂",
       "titleEn": "Infrastructure, Building AI Factories at Gigawatt Scale",
-      "summary": "把 AI 资本开支还原成电力、建筑、冷却、网络和计算设备，并解释成本、上线时间、任务位置与人的稀缺性如何共同决定 AI 工厂的经济性。",
+      "summary": "把 AI 数据中心理解为从能源、机电和网络到 token 与数字劳动的转换链，分析吉瓦级园区的成本、收入、负载特征、选址逻辑与资本—劳动边界。",
       "speakers": [
         "Chase Lochmiller",
         "Apoorv Agrawal"
       ],
       "topics": [
         "ai-factory",
-        "energy",
-        "data-centers",
-        "bottlenecks",
-        "digital-labor"
+        "data-center-economics",
+        "power",
+        "digital-labor",
+        "site-selection"
       ]
     },
     {
@@ -67,17 +67,17 @@
       "number": 4,
       "title": "Ali Ghodsi：基础设施、企业 AI 与服务软件化",
       "titleEn": "Ali Ghodsi (Databricks), Infrastructure, Enterprise AI, and Service As a Software",
-      "summary": "从模型能力与企业生产率的断层出发，解释企业语境、流程重构和软件各层壁垒，并讨论应用价值、开放权重与公司竞争优势如何重新分布。",
+      "summary": "从“模型已经很强，企业为什么没有被重写”出发，分析上下文、隐性规则、组织改造和责任边界，进而重新定义软件、应用层壁垒与服务软件化。",
       "speakers": [
         "Ali Ghodsi",
         "Apoorv Agrawal"
       ],
       "topics": [
         "enterprise-ai",
-        "organizational-context",
-        "workflow-redesign",
-        "software-economics",
-        "competitive-advantage"
+        "context-engineering",
+        "service-as-software",
+        "switching-costs",
+        "organizational-change"
       ]
     },
     {
@@ -87,17 +87,17 @@
       "number": 5,
       "title": "Sachin Katti：基础设施与综合案例",
       "titleEn": "Sachin Katti (OpenAI), Infrastructure & Capstone Case",
-      "summary": "从“纸面算力”到可用智能，解释 Agent 任务图、完整任务成本、异构算力与集中式推理，并区分当前基础设施稀缺和长期价值迁移。",
+      "summary": "把 Agent 任务还原成异构计算任务图，分析全栈协同设计、自研芯片、内存与网络，以及为什么 AI 工厂真正稀缺的控制点可能是跨层编排。",
       "speakers": [
         "Sachin Katti",
         "Apoorv Agrawal"
       ],
       "topics": [
-        "usable-compute",
-        "agent-economics",
-        "heterogeneous-compute",
-        "inference-location",
-        "open-weights"
+        "agent-compute",
+        "heterogeneous-systems",
+        "custom-silicon",
+        "orchestration",
+        "ai-infrastructure"
       ]
     },
     {
@@ -106,18 +106,18 @@
       "url": "/lecture/enterprise-internal-knowledge/",
       "number": 6,
       "title": "Yash Patil：智能——解锁企业内部知识",
-      "titleEn": "Yash Patil (Applied Intelligence), Intelligence, Unlocking Enterprise Internal Knowledge",
-      "summary": "从 AI 突破的一系列瓶颈出发，解释训练后优化、企业评价、专门化和经验数据，并说明真正持续学习为什么仍未解决。",
+      "titleEn": "Yash Patil (Applied Compute), Intelligence, Unlocking Enterprise Internal Knowledge",
+      "summary": "从企业知识进一步进入“经验”问题：Agent 如何在真实环境中行动、观察结果并形成学习闭环，以及数据优势、专用模型和持续学习的边界在哪里。",
       "speakers": [
         "Yash Patil",
         "Apoorv Agrawal"
       ],
       "topics": [
-        "posttraining",
-        "enterprise-evaluation",
-        "specialization",
-        "experience-data",
-        "continual-learning"
+        "enterprise-knowledge",
+        "era-of-experience",
+        "agent-data",
+        "continual-learning",
+        "post-training"
       ]
     },
     {
@@ -127,17 +127,17 @@
       "number": 7,
       "title": "Tuhin Srivastava：推理——构建推理云",
       "titleEn": "Tuhin Srivastava (Baseten), Inference, Building the Inference Cloud",
-      "summary": "从一次线上请求的完整路径出发，解释模型如何变成稳定推理服务，以及独立推理平台、开放模型、多云容量与自持 GPU 的长期边界。",
+      "summary": "从一次推理请求的完整生命周期出发，理解缓存、批处理、路由和异构硬件怎样决定成本，并检验独立推理平台能否从计算加价走向生产—评价—再配置闭环。",
       "speakers": [
         "Tuhin Srivastava",
         "Apoorv Agrawal"
       ],
       "topics": [
-        "inference-serving",
-        "posttraining",
-        "multi-cloud",
-        "model-deployment",
-        "platform-boundary"
+        "inference-cloud",
+        "model-serving",
+        "scheduling",
+        "open-models",
+        "platform-economics"
       ]
     },
     {
@@ -147,17 +147,17 @@
       "number": 8,
       "title": "Guillermo Rauch：应用、AI 编程与软件的未来",
       "titleEn": "Guillermo Rauch (Vercel), Applications, Coding AI and the Future of Software",
-      "summary": "从编程 Agent 与 Agent Cloud 出发，解释软件不同层的成本如何下降，以及部署、状态、权限、系统记录和真实运行为什么仍然决定产品价值。",
+      "summary": "从氛围编程和 Software 2.0 出发，分析代码生成变便宜后为什么生产化、状态、权限、验证和商业入口反而更稀缺，以及软件与云如何为 Agent 重新设计。",
       "speakers": [
         "Guillermo Rauch",
         "Apoorv Agrawal"
       ],
       "topics": [
         "coding-agents",
-        "agent-cloud",
-        "software-production",
-        "permissions",
-        "platform-strategy"
+        "agentic-infrastructure",
+        "software-2-0",
+        "agent-ready-software",
+        "machine-executable-authority"
       ]
     },
     {
@@ -167,7 +167,7 @@
       "number": 9,
       "title": "应用：生命科学中的 AI",
       "titleEn": "Applications, AI in Life Sciences",
-      "summary": "以分子设计与通用科研 Agent 为两条路线，解释 AI 在药物研发中已经改变了什么、现实实验和临床为何仍然重要，以及工具公司与药物资产之间的价值边界。",
+      "summary": "对比通用科学 Agent 与专用分子设计模型，沿药物发现—实验—临床链条分析 AI 能加速什么、瓶颈会迁移到哪里，以及真实世界反馈如何成为生命科学的关键基础设施。",
       "speakers": [
         "Eric Kauderer-Abrams",
         "Josh Meier",
@@ -176,89 +176,95 @@
       "topics": [
         "ai-for-science",
         "drug-discovery",
-        "wet-lab",
-        "agent-services",
-        "value-capture"
+        "protein-design",
+        "scientific-agents",
+        "wet-lab-feedback"
       ]
     }
   ],
   "sections": [
     {
       "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#讲者与课程视角",
-      "title": "讲者与课程视角",
+      "url": "/lecture/economics-of-generative-ai/#一张图先把问题摆出来",
+      "title": "一张图先把问题摆出来",
       "level": 2
     },
     {
       "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#本课在回答什么",
-      "title": "本课在回答什么",
+      "url": "/lecture/economics-of-generative-ai/#为什么钱先流到底层",
+      "title": "为什么钱先流到底层",
       "level": 2
     },
     {
       "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#一张倒三角收入图",
-      "title": "一张“倒三角”收入图",
+      "url": "/lecture/economics-of-generative-ai/#容量先建收入后长",
+      "title": "容量先建，收入后长",
+      "level": 3
+    },
+    {
+      "lectureId": "lecture-01",
+      "url": "/lecture/economics-of-generative-ai/#ai-每次工作都要继续付钱",
+      "title": "AI 每次工作都要继续付钱",
+      "level": 3
+    },
+    {
+      "lectureId": "lecture-01",
+      "url": "/lecture/economics-of-generative-ai/#计算需求又被集中到-nvidia",
+      "title": "计算需求又被集中到 NVIDIA",
+      "level": 3
+    },
+    {
+      "lectureId": "lecture-01",
+      "url": "/lecture/economics-of-generative-ai/#倒三角怎样才会翻转",
+      "title": "倒三角怎样才会翻转",
       "level": 2
     },
     {
       "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#基础设施收入为什么会先于应用出现",
-      "title": "基础设施收入为什么会先于应用出现",
+      "url": "/lecture/economics-of-generative-ai/#应用要把使用变成可收费的价值",
+      "title": "应用要把使用变成可收费的价值",
+      "level": 3
+    },
+    {
+      "lectureId": "lecture-01",
+      "url": "/lecture/economics-of-generative-ai/#custom-silicon-可能压低计算租金",
+      "title": "Custom silicon 可能压低计算租金",
+      "level": 3
+    },
+    {
+      "lectureId": "lecture-01",
+      "url": "/lecture/economics-of-generative-ai/#产业层级不是公司分类",
+      "title": "产业层级不是公司分类",
       "level": 2
     },
     {
       "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#这张图本身还有测量偏差",
-      "title": "这张图本身还有测量偏差",
+      "url": "/lecture/economics-of-generative-ai/#消费-ai从用户走到收入",
+      "title": "消费 AI：从用户走到收入",
       "level": 2
     },
     {
       "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#ai-的新增用户不是免费的",
-      "title": "AI 的新增用户不是免费的",
-      "level": 2
+      "url": "/lecture/economics-of-generative-ai/#reachchatgpt-已经进入消费互联网的比较范围",
+      "title": "Reach：ChatGPT 已经进入消费互联网的比较范围",
+      "level": 3
     },
     {
       "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#收入分布和利润分布不是一回事",
-      "title": "收入分布和利润分布不是一回事",
-      "level": 2
+      "url": "/lecture/economics-of-generative-ai/#habit用户是否把它变成固定工具",
+      "title": "Habit：用户是否把它变成固定工具",
+      "level": 3
     },
     {
       "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#产业层级和公司边界并不重合",
-      "title": "产业层级和公司边界并不重合",
-      "level": 2
+      "url": "/lecture/economics-of-generative-ai/#monetization时间和意图怎样变成钱",
+      "title": "Monetization：时间和意图怎样变成钱",
+      "level": 3
     },
     {
       "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#模型公司为什么应单独看",
-      "title": "模型公司为什么应单独看",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#用户规模已经出现商业化仍在形成",
-      "title": "用户规模已经出现，商业化仍在形成",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#精选课堂问答",
-      "title": "精选课堂问答",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#课前材料怎样进入这节课",
-      "title": "课前材料怎样进入这节课",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-01",
-      "url": "/lecture/economics-of-generative-ai/#小结",
-      "title": "小结",
+      "url": "/lecture/economics-of-generative-ai/#本课留下的判断",
+      "title": "本课留下的判断",
       "level": 2
     },
     {
@@ -269,92 +275,68 @@
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#人物与立场这是一堂带有强烈投资与公司视角的课",
-      "title": "人物与立场：这是一堂带有强烈投资与公司视角的课",
+      "url": "/lecture/gpu-economy/#token-为什么成为一个经济单位",
+      "title": "Token 为什么成为一个经济单位",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#本课在回答什么",
-      "title": "本课在回答什么",
+      "url": "/lecture/gpu-economy/#推理不是训练的缩小版",
+      "title": "推理不是训练的缩小版",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#推理为什么现在才成为独立市场",
-      "title": "推理为什么现在才成为独立市场",
+      "url": "/lecture/gpu-economy/#模型在芯片里究竟怎样流动",
+      "title": "模型在芯片里究竟怎样流动",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#ai-芯片既是计算机器也是数据搬运机器",
-      "title": "AI 芯片既是计算机器，也是数据搬运机器",
+      "url": "/lecture/gpu-economy/#gpu-为什么强它交付的是可变世界里的确定性",
+      "title": "GPU 为什么强：它交付的是可变世界里的确定性",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#输入处理和逐字生成为什么适合不同硬件",
-      "title": "输入处理和逐字生成为什么适合不同硬件",
+      "url": "/lecture/gpu-economy/#groq-的答案把调度提前到编译阶段",
+      "title": "Groq 的答案：把调度提前到编译阶段",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#降低成本不是只等摩尔定律",
-      "title": "降低成本不是只等摩尔定律",
+      "url": "/lecture/gpu-economy/#独立芯片公司和云厂商自研芯片不是同一种竞争者",
+      "title": "独立芯片公司和云厂商自研芯片不是同一种竞争者",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#单位成本下降为什么总资本开支仍会增长",
-      "title": "单位成本下降，为什么总资本开支仍会增长",
+      "url": "/lecture/gpu-economy/#专用化与通用性不是二选一",
+      "title": "专用化与通用性不是二选一",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#好芯片还需要软件供给和采用路径",
-      "title": "好芯片还需要软件、供给和采用路径",
+      "url": "/lecture/gpu-economy/#效率越高为什么总算力还可能越大",
+      "title": "效率越高，为什么总算力还可能越大",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#nvidia自研芯片和独立公司的三种经济模式",
-      "title": "NVIDIA、自研芯片和独立公司的三种经济模式",
+      "url": "/lecture/gpu-economy/#资本开支是泡沫还是提前建设生产能力",
+      "title": "资本开支是泡沫，还是提前建设生产能力",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#nvidia出售整个平台",
-      "title": "NVIDIA：出售整个平台",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#云厂商自研芯片依靠内部需求成功",
-      "title": "云厂商自研芯片：依靠内部需求成功",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#独立芯片公司必须覆盖平台整合优势",
-      "title": "独立芯片公司：必须覆盖平台整合优势",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#精选课堂问答",
-      "title": "精选课堂问答",
+      "url": "/lecture/gpu-economy/#nvidia-的租金来自系统不只来自芯片",
+      "title": "NVIDIA 的租金来自系统，不只来自芯片",
       "level": 2
     },
     {
       "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#课前材料怎样进入这节课",
-      "title": "课前材料怎样进入这节课",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-02",
-      "url": "/lecture/gpu-economy/#小结",
-      "title": "小结",
+      "url": "/lecture/gpu-economy/#本课留下的判断",
+      "title": "本课留下的判断",
       "level": 2
     },
     {
@@ -365,104 +347,68 @@
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#人物与公司为什么这堂课由-crusoe-来讲",
-      "title": "人物与公司：为什么这堂课由 Crusoe 来讲",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#ai-工厂生产的不是算力而是可用智能",
+      "title": "AI 工厂生产的不是算力，而是可用智能",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#本课在回答什么",
-      "title": "本课在回答什么",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#为什么规模突然来到吉瓦级",
+      "title": "为什么规模突然来到吉瓦级",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#数千亿美元资本开支capex最后会变成什么",
-      "title": "数千亿美元资本开支（Capex）最后会变成什么",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#瓶颈会迁移而不是消失",
+      "title": "瓶颈会迁移，而不是消失",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#从电力到-token",
-      "title": "从电力到 token",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#为什么有风光电还要自建燃气电厂",
+      "title": "为什么有风光电，还要自建燃气电厂",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#四条最值得保留的基础链",
-      "title": "四条最值得保留的基础链",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#为什么把计算搬到能源旁边",
-      "title": "为什么把计算搬到能源旁边",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#一兆瓦-ai-工厂要花多少钱",
+      "title": "一兆瓦 AI 工厂要花多少钱",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#quanah数据中心也可以变成电力系统的一部分",
-      "title": "Quanah：数据中心也可以变成电力系统的一部分",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#一兆瓦-ai-工厂到底有多贵",
-      "title": "一兆瓦 AI 工厂到底有多贵",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#同一兆瓦卖什么决定收入强度",
+      "title": "同一兆瓦，卖什么决定收入强度",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#中美设施成本先把我们已经算出的数量级写出来",
-      "title": "中美设施成本：先把我们已经算出的数量级写出来",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#瓶颈会不断迁移",
-      "title": "瓶颈会不断迁移",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#旧-gpu-什么时候才真正过时",
+      "title": "旧 GPU 什么时候才真正“过时”",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#ai-工厂不能只比较造价",
-      "title": "AI 工厂不能只比较造价",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#选址是在搬电子搬比特和搬光子之间做选择",
+      "title": "选址是在搬电子、搬比特和搬光子之间做选择",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#从出租-gpu-到出售模型服务",
-      "title": "从出租 GPU 到出售模型服务",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#数字劳动真正改变的是什么",
+      "title": "数字劳动真正改变的是什么",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#延伸研究当资本可以复制认知能力",
-      "title": "延伸研究：当资本可以复制认知能力",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#速度本身也是一种基础设施优势",
+      "title": "速度本身也是一种基础设施优势",
       "level": 2
     },
     {
       "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#瓶颈迁移与人的稀缺性",
-      "title": "瓶颈迁移与人的稀缺性",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#精选课堂问答",
-      "title": "精选课堂问答",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#课前材料怎样进入这节课",
-      "title": "课前材料怎样进入这节课",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-03",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#小结",
-      "title": "小结",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#本课留下的判断",
+      "title": "本课留下的判断",
       "level": 2
     },
     {
@@ -473,98 +419,74 @@
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#人物与公司为什么-databricks-会这样看企业-ai",
-      "title": "人物与公司：为什么 Databricks 会这样看企业 AI",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#模型知道很多却不知道此刻企业里发生了什么",
+      "title": "模型知道很多，却不知道此刻企业里发生了什么",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#本课在回答什么",
-      "title": "本课在回答什么",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#隐性知识不是再多建一个知识库",
+      "title": "隐性知识不是“再多建一个知识库”",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#模型能力与企业价值之间的断层",
-      "title": "模型能力与企业价值之间的断层",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#软件并没有消失而是在重新分层",
+      "title": "软件并没有消失，而是在重新分层",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#企业语境不是一堆文档",
-      "title": "企业语境不是一堆文档",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#ai-降低了哪些切换成本又创造了哪些新切换成本",
+      "title": "AI 降低了哪些切换成本，又创造了哪些新切换成本",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#单个任务变快不等于公司生产率提高",
-      "title": "单个任务变快，不等于公司生产率提高",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#客服-agent-为什么总在最难的案例上被评价",
+      "title": "客服 Agent 为什么总在最难的案例上被评价",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#连接器案例两天原型为什么不能直接上线",
-      "title": "连接器案例：两天原型为什么不能直接上线",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#局部生产率不等于组织生产率",
+      "title": "局部生产率不等于组织生产率",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#软件各层的成本下降速度不同",
-      "title": "软件各层的成本下降速度不同",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#一个连接器案例ai-如何降低团队的隐性约束",
+      "title": "一个连接器案例：AI 如何降低团队的隐性约束",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#竞争优势怎样被重新检查",
-      "title": "竞争优势怎样被重新检查",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#应用层会变大但不代表现有应用公司自动获胜",
+      "title": "应用层会变大，但不代表现有应用公司自动获胜",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#1-切换成本表面变轻深层仍重",
-      "title": "1. 切换成本：表面变轻，深层仍重",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#2-反向定位真正难复制的是商业模式",
-      "title": "2. 反向定位：真正难复制的是商业模式",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#3-数据经验网络效应日志多还不够",
-      "title": "3. 数据/经验网络效应：日志多还不够",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#价值向应用移动由谁获得",
-      "title": "价值向应用移动，由谁获得",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#服务软件化改变的是交付单位",
+      "title": "“服务软件化”改变的是交付单位",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#开放权重会把模型业务变成低利润-token-工厂吗",
-      "title": "开放权重会把模型业务变成低利润 Token 工厂吗",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#医疗和教育为什么不能只用软件替代判断",
+      "title": "医疗和教育为什么不能只用“软件替代”判断",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#精选课堂问答",
-      "title": "精选课堂问答",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#开放权重会压低模型租金但不会让模型层消失",
+      "title": "开放权重会压低模型租金，但不会让模型层消失",
       "level": 2
     },
     {
       "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#课前材料怎样进入这节课",
-      "title": "课前材料怎样进入这节课",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-04",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#小结",
-      "title": "小结",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#本课留下的判断",
+      "title": "本课留下的判断",
       "level": 2
     },
     {
@@ -575,80 +497,68 @@
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#人物与视角从无线系统到-openai-基础设施",
-      "title": "人物与视角：从无线系统到 OpenAI 基础设施",
+      "url": "/lecture/infrastructure-and-capstone-case/#agent-把一次推理变成任务图",
+      "title": "Agent 把一次推理变成任务图",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#本课在回答什么",
-      "title": "本课在回答什么",
+      "url": "/lecture/infrastructure-and-capstone-case/#算力与收入为什么会一起增长",
+      "title": "算力与收入为什么会一起增长",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#算力容量与收入同步增长说明了什么",
-      "title": "算力容量与收入同步增长说明了什么",
+      "url": "/lecture/infrastructure-and-capstone-case/#token-需求由四个乘数决定",
+      "title": "Token 需求由四个乘数决定",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#签下合同只是开始什么叫可用算力",
-      "title": "签下合同只是开始：什么叫“可用算力”",
+      "url": "/lecture/infrastructure-and-capstone-case/#自研芯片的价值来自全栈协同而不是拥有一座晶圆厂",
+      "title": "自研芯片的价值来自全栈协同，而不是“拥有一座晶圆厂”",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#agent-把一次模型调用变成任务图",
-      "title": "Agent 把一次模型调用变成任务图",
+      "url": "/lecture/infrastructure-and-capstone-case/#开放系统不等于所有部件都通用",
+      "title": "开放系统不等于所有部件都通用",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#从每个-token-的成本到完成任务的成本",
-      "title": "从每个 token 的成本到完成任务的成本",
+      "url": "/lecture/infrastructure-and-capstone-case/#推理为什么仍然倾向集中化",
+      "title": "推理为什么仍然倾向集中化",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#异构算力出现以后谁把任务放到正确资源上",
-      "title": "异构算力出现以后，谁把任务放到正确资源上",
+      "url": "/lecture/infrastructure-and-capstone-case/#内存可能比计算单元更快成为瓶颈",
+      "title": "内存可能比计算单元更快成为瓶颈",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#为什么推理目前仍集中在大型数据中心",
-      "title": "为什么推理目前仍集中在大型数据中心",
+      "url": "/lecture/infrastructure-and-capstone-case/#真正的控制点可能是跨层编排",
+      "title": "真正的控制点可能是跨层编排",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#内存层级芯片周期与下一轮瓶颈",
-      "title": "内存层级、芯片周期与下一轮瓶颈",
+      "url": "/lecture/infrastructure-and-capstone-case/#可用容量是一条同步供应链",
+      "title": "可用容量是一条同步供应链",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#当前看好基础设施长期价值仍可能向上移动",
-      "title": "当前看好基础设施，长期价值仍可能向上移动",
+      "url": "/lecture/infrastructure-and-capstone-case/#价值会怎样在五层蛋糕中移动",
+      "title": "价值会怎样在五层“蛋糕”中移动",
       "level": 2
     },
     {
       "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#精选课堂问答",
-      "title": "精选课堂问答",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#课前材料怎样进入这节课",
-      "title": "课前材料怎样进入这节课",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-05",
-      "url": "/lecture/infrastructure-and-capstone-case/#小结",
-      "title": "小结",
+      "url": "/lecture/infrastructure-and-capstone-case/#本课留下的判断",
+      "title": "本课留下的判断",
       "level": 2
     },
     {
@@ -659,92 +569,80 @@
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#人物与来源口径",
-      "title": "人物与来源口径",
+      "url": "/lecture/enterprise-internal-knowledge/#模型能力为什么呈现锯齿状",
+      "title": "模型能力为什么呈现锯齿状",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#本课在回答什么",
-      "title": "本课在回答什么",
+      "url": "/lecture/enterprise-internal-knowledge/#预训练把世界压进模型后训练把能力组织成行为",
+      "title": "预训练把世界压进模型，后训练把能力组织成行为",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#ai-进步可以看成一系列瓶颈被解除",
-      "title": "AI 进步可以看成一系列瓶颈被解除",
+      "url": "/lecture/enterprise-internal-knowledge/#数据边界正在从人类语料移向机器经验",
+      "title": "数据边界正在从人类语料移向机器经验",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#为什么代码成为强化学习的第一前沿",
-      "title": "为什么代码成为强化学习的第一前沿",
+      "url": "/lecture/enterprise-internal-knowledge/#什么是经验时代",
+      "title": "什么是“经验时代”",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#预训练获得广泛知识训练后优化定义行为",
-      "title": "预训练获得广泛知识，训练后优化定义行为",
+      "url": "/lecture/enterprise-internal-knowledge/#状态上下文记忆和权重不是同一层",
+      "title": "状态、上下文、记忆和权重不是同一层",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#数据不足以后模型怎样继续学习",
-      "title": "数据不足以后，模型怎样继续学习",
+      "url": "/lecture/enterprise-internal-knowledge/#企业知识的真正价值来自完整闭环",
+      "title": "企业知识的真正价值来自完整闭环",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#企业首先要定义自己的好",
-      "title": "企业首先要定义自己的“好”",
+      "url": "/lecture/enterprise-internal-knowledge/#agent-数据为什么可能产生新的网络效应",
+      "title": "Agent 数据为什么可能产生新的网络效应",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#什么数据真的会变成经验优势",
-      "title": "什么数据真的会变成经验优势",
+      "url": "/lecture/enterprise-internal-knowledge/#谁拥有经验模型公司应用公司还是企业",
+      "title": "谁拥有经验：模型公司、应用公司还是企业",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#专门化不只发生在模型参数里",
-      "title": "专门化不只发生在模型参数里",
+      "url": "/lecture/enterprise-internal-knowledge/#苦涩的教训不是拒绝所有结构",
+      "title": "“苦涩的教训”不是拒绝所有结构",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#真正的持续学习仍然很远",
-      "title": "真正的持续学习仍然很远",
+      "url": "/lecture/enterprise-internal-knowledge/#瓶颈从数据规模迁移到反馈与行动",
+      "title": "瓶颈从数据规模迁移到反馈与行动",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#新架构为什么很难替代-transformer",
-      "title": "新架构为什么很难替代 Transformer",
+      "url": "/lecture/enterprise-internal-knowledge/#计算机成为通用执行器",
+      "title": "计算机成为通用执行器",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#人在环中的角色需要拆开",
-      "title": "人在环中的角色需要拆开",
+      "url": "/lecture/enterprise-internal-knowledge/#专用模型会不会被通用模型吞掉",
+      "title": "专用模型会不会被通用模型吞掉",
       "level": 2
     },
     {
       "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#精选课堂问答",
-      "title": "精选课堂问答",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#课前材料怎样进入这节课",
-      "title": "课前材料怎样进入这节课",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-06",
-      "url": "/lecture/enterprise-internal-knowledge/#小结",
-      "title": "小结",
+      "url": "/lecture/enterprise-internal-knowledge/#本课留下的判断",
+      "title": "本课留下的判断",
       "level": 2
     },
     {
@@ -755,92 +653,74 @@
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#人物与公司baseten-位于模型和云之间",
-      "title": "人物与公司：Baseten 位于模型和云之间",
+      "url": "/lecture/building-the-inference-cloud/#一次推理请求经历了什么",
+      "title": "一次推理请求经历了什么",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#本课在回答什么",
-      "title": "本课在回答什么",
+      "url": "/lecture/building-the-inference-cloud/#prefill-和-decode-为什么越来越需要分开",
+      "title": "Prefill 和 Decode 为什么越来越需要分开",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#一个-ai-产品背后可能同时运行多个模型",
-      "title": "一个 AI 产品背后可能同时运行多个模型",
+      "url": "/lecture/building-the-inference-cloud/#批处理kv-cache-和前缀缓存怎样降低成本",
+      "title": "批处理、KV Cache 和前缀缓存怎样降低成本",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#从请求到返回生产推理的完整路径",
-      "title": "从请求到返回：生产推理的完整路径",
+      "url": "/lecture/building-the-inference-cloud/#推理优化最终要回到完成任务",
+      "title": "推理优化最终要回到“完成任务”",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#为什么可能出现独立推理层",
-      "title": "为什么可能出现独立推理层",
+      "url": "/lecture/building-the-inference-cloud/#baseten-实际在卖什么",
+      "title": "Baseten 实际在卖什么",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#snowflake-databricks-类比能说明什么",
-      "title": "Snowflake / Databricks 类比能说明什么",
+      "url": "/lecture/building-the-inference-cloud/#从计算加价到-token-定价",
+      "title": "从计算加价到 token 定价",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#什么时候从前沿接口转向开放或定制模型",
-      "title": "什么时候从前沿接口转向开放或定制模型",
+      "url": "/lecture/building-the-inference-cloud/#开放模型为什么扩大推理平台市场",
+      "title": "开放模型为什么扩大推理平台市场",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#训练后优化和推理为什么会连在一起",
-      "title": "训练后优化和推理为什么会连在一起",
+      "url": "/lecture/building-the-inference-cloud/#调度器本身是不是护城河",
+      "title": "调度器本身是不是护城河",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#硬件效率还要经过模型适配与软件生态",
-      "title": "硬件效率还要经过模型适配与软件生态",
+      "url": "/lecture/building-the-inference-cloud/#cuda-的壁垒是新工作负载进入生产的速度",
+      "title": "CUDA 的壁垒是新工作负载进入生产的速度",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#多云容量不是把远距离-gpu-拼成一台机器",
-      "title": "多云容量不是把远距离 GPU 拼成一台机器",
+      "url": "/lecture/building-the-inference-cloud/#独立推理层能否成为下一家-snowflake",
+      "title": "独立推理层能否成为下一家 Snowflake",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#软件公司为什么开始考虑持有-gpu",
-      "title": "软件公司为什么开始考虑持有 GPU",
+      "url": "/lecture/building-the-inference-cloud/#真正可能形成规模经济的是跨任务优化经验",
+      "title": "真正可能形成规模经济的是跨任务优化经验",
       "level": 2
     },
     {
       "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#推理市场会长期保留多种交付方式",
-      "title": "推理市场会长期保留多种交付方式",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#精选课堂问答",
-      "title": "精选课堂问答",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#课前材料怎样进入这节课",
-      "title": "课前材料怎样进入这节课",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-07",
-      "url": "/lecture/building-the-inference-cloud/#小结",
-      "title": "小结",
+      "url": "/lecture/building-the-inference-cloud/#本课留下的判断",
+      "title": "本课留下的判断",
       "level": 2
     },
     {
@@ -851,92 +731,80 @@
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#人物与公司vercel-为什么从部署看-ai-编程",
-      "title": "人物与公司：Vercel 为什么从部署看 AI 编程",
+      "url": "/lecture/coding-ai-and-future-of-software/#氛围编程改变的是人的控制接口",
+      "title": "氛围编程改变的是人的控制接口",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#本课在回答什么",
-      "title": "本课在回答什么",
+      "url": "/lecture/coding-ai-and-future-of-software/#software-20行为开始分布在多种载体中",
+      "title": "Software 2.0：行为开始分布在多种载体中",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#写代码的人正在扩大代码本身不再是完整产品",
-      "title": "写代码的人正在扩大，代码本身不再是完整产品",
+      "url": "/lecture/coding-ai-and-future-of-software/#代码生成成本下降后生产化成为主要成本",
+      "title": "代码生成成本下降后，生产化成为主要成本",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#从网页云到-agent-云",
-      "title": "从网页云到 Agent 云",
+      "url": "/lecture/coding-ai-and-future-of-software/#从请求响应云转向-agent-云",
+      "title": "从请求—响应云转向 Agent 云",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#gatewaysandbox-和真实执行权限",
-      "title": "Gateway、Sandbox 和真实执行权限",
+      "url": "/lecture/coding-ai-and-future-of-software/#长时间-agent-为什么需要外部状态",
+      "title": "长时间 Agent 为什么需要外部状态",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#软件各层的成本正在以不同速度下降",
-      "title": "软件各层的成本正在以不同速度下降",
+      "url": "/lecture/coding-ai-and-future-of-software/#agent-友好的软件不只是模型听说过",
+      "title": "Agent 友好的软件不只是“模型听说过”",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#software-20-与今天的编程-agent-有什么不同",
-      "title": "Software 2.0 与今天的编程 Agent 有什么不同",
+      "url": "/lecture/coding-ai-and-future-of-software/#软件会从界面中心转向能力中心",
+      "title": "软件会从界面中心转向能力中心",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#agent-为什么会选择某些软件模块",
-      "title": "Agent 为什么会选择某些软件模块",
+      "url": "/lecture/coding-ai-and-future-of-software/#ai-会怎样改写中国企业软件的旧约束",
+      "title": "AI 会怎样改写中国企业软件的旧约束",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#vercel-为什么向相邻层扩张",
-      "title": "Vercel 为什么向相邻层扩张",
+      "url": "/lecture/coding-ai-and-future-of-software/#权限比能力更早成为瓶颈",
+      "title": "权限比能力更早成为瓶颈",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#有用的智能要经过很厚的产品层",
-      "title": "有用的智能要经过很厚的产品层",
+      "url": "/lecture/coding-ai-and-future-of-software/#面向-agent-的商业入口必须机器可执行",
+      "title": "面向 Agent 的商业入口必须机器可执行",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#agent-正在打破按人类速度设定的系统参数",
-      "title": "Agent 正在打破按人类速度设定的系统参数",
+      "url": "/lecture/coding-ai-and-future-of-software/#人类尺度的限制会被-agent-打破",
+      "title": "人类尺度的限制会被 Agent 打破",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#中美企业基础不同会怎样影响-agent-采用",
-      "title": "中美企业基础不同，会怎样影响 Agent 采用",
+      "url": "/lecture/coding-ai-and-future-of-software/#应用公司最终要控制什么",
+      "title": "应用公司最终要控制什么",
       "level": 2
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#精选课堂问答",
-      "title": "精选课堂问答",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#课前材料怎样进入这节课",
-      "title": "课前材料怎样进入这节课",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#小结",
-      "title": "小结",
+      "url": "/lecture/coding-ai-and-future-of-software/#本课留下的判断",
+      "title": "本课留下的判断",
       "level": 2
     },
     {
@@ -947,104 +815,104 @@
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#人物与公司两种不同的-ai-科研路线",
-      "title": "人物与公司：两种不同的 AI 科研路线",
+      "url": "/lecture/ai-in-life-sciences/#先把药物开发链条讲清楚",
+      "title": "先把药物开发链条讲清楚",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#先建立一条人话版的新药研发链",
-      "title": "先建立一条人话版的新药研发链",
+      "url": "/lecture/ai-in-life-sciences/#两种科学-ai通用研究-agent-与专用设计模型",
+      "title": "两种科学 AI：通用研究 Agent 与专用设计模型",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#两条路线直接设计分子或组织完整科研工作",
-      "title": "两条路线：直接设计分子，或组织完整科研工作",
+      "url": "/lecture/ai-in-life-sciences/#anthropic-的路径模型连接器与可复用技能",
+      "title": "Anthropic 的路径：模型、连接器与可复用技能",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#从看见结构到创造分子",
-      "title": "从“看见结构”到“创造分子”",
+      "url": "/lecture/ai-in-life-sciences/#chai-的路径从预测结构走向生成分子",
+      "title": "Chai 的路径：从预测结构走向生成分子",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#chai-2-的结果究竟证明了什么",
-      "title": "Chai-2 的结果究竟证明了什么",
+      "url": "/lecture/ai-in-life-sciences/#靶点分子和药物是三种不同的不确定性",
+      "title": "靶点、分子和药物是三种不同的不确定性",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#能结合目标距离真正药物还有多远",
-      "title": "能结合目标，距离真正药物还有多远",
+      "url": "/lecture/ai-in-life-sciences/#时间为什么不会按模型速度同比缩短",
+      "title": "时间为什么不会按模型速度同比缩短",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#更好的药能不能让临床也更快",
-      "title": "更好的药，能不能让临床也更快",
+      "url": "/lecture/ai-in-life-sciences/#生命科学真正需要的是数字物理反馈闭环",
+      "title": "生命科学真正需要的是数字—物理反馈闭环",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#设计能力提高以后哪些科学问题仍然没有解决",
-      "title": "设计能力提高以后，哪些科学问题仍然没有解决",
+      "url": "/lecture/ai-in-life-sciences/#ai-可能增加实验需求而不是减少实验",
+      "title": "AI 可能增加实验需求，而不是减少实验",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#ai-越强现实实验可能越多",
-      "title": "AI 越强，现实实验可能越多",
+      "url": "/lecture/ai-in-life-sciences/#怎样把线下实验变成-agent-可以调用的服务",
+      "title": "怎样把线下实验变成 Agent 可以调用的服务",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#把现实服务做成-agent-可以调用的接口",
-      "title": "把现实服务做成 Agent 可以调用的接口",
+      "url": "/lecture/ai-in-life-sciences/#反馈质量比实验数量更重要",
+      "title": "反馈质量比实验数量更重要",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#pipeline-in-a-person最小有效研发组织会不会缩小",
-      "title": "Pipeline in a person：最小有效研发组织会不会缩小",
-      "level": 3
-    },
-    {
-      "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#通用科研-agent-怎样连接专业流程",
-      "title": "通用科研 Agent 怎样连接专业流程",
+      "url": "/lecture/ai-in-life-sciences/#通用模型会不会吞掉专用科学模型",
+      "title": "通用模型会不会吞掉专用科学模型",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#横向工具还是自己拥有药物资产",
-      "title": "横向工具，还是自己拥有药物资产",
+      "url": "/lecture/ai-in-life-sciences/#科学中的长链推理为什么尤其需要怀疑",
+      "title": "科学中的长链推理为什么尤其需要怀疑",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#一个值得保留的反例生物系统是多层深栈一次设计会不会过度乐观",
-      "title": "一个值得保留的反例：生物系统是多层深栈，一次设计会不会过度乐观",
+      "url": "/lecture/ai-in-life-sciences/#ai-会把瓶颈推向临床开发",
+      "title": "AI 会把瓶颈推向临床开发",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#精选课堂问答",
-      "title": "精选课堂问答",
+      "url": "/lecture/ai-in-life-sciences/#工具平台还是自己做药",
+      "title": "工具平台还是自己做药",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#课前材料怎样进入这节课",
-      "title": "课前材料怎样进入这节课",
+      "url": "/lecture/ai-in-life-sciences/#ai-可能同时强化大药企和小团队",
+      "title": "AI 可能同时强化大药企和小团队",
       "level": 2
     },
     {
       "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#小结",
-      "title": "小结",
+      "url": "/lecture/ai-in-life-sciences/#仍未解决的技术前沿",
+      "title": "仍未解决的技术前沿",
+      "level": 2
+    },
+    {
+      "lectureId": "lecture-09",
+      "url": "/lecture/ai-in-life-sciences/#本课留下的判断",
+      "title": "本课留下的判断",
       "level": 2
     },
     {
@@ -1061,7 +929,7 @@
       "lectureId": "lecture-01",
       "type": "figure",
       "origin": "assigned-reading",
-      "excerpt": "图 1：Apoorv Agrawal / Altimeter 对 2024 年收入池的估算。它用于显示数量级和结构，不是官方行业统计。"
+      "excerpt": "图 1：Apoorv 对 2024 年云计算和生成式 AI 各层收入的估算。 他将成熟云计算与生成式 AI 对照：云计算越接近客户的软件，收入池越大；生成式 AI 正好相反，半导体远大于基础设施和应用。Apoorv 将其解释为平台周期的早期形态，并预计应用会在本十年结束前成为最大的价值池。 两年后的更新沿用同一框架重新"
     },
     {
       "id": "l01-value-stack-2026",
@@ -1069,15 +937,7 @@
       "lectureId": "lecture-01",
       "type": "figure",
       "origin": "assigned-reading",
-      "excerpt": "图 2：同一套估算在两年后的更新。应用增速最快，但半导体仍然贡献了最大的绝对增量。 这张图至少同时包含三种力量。 第一，产业确实还早。模型和应用要增长，底层容量必须先建出来。第二，NVIDIA 在先进 AI 计算中拥有极强的定价与平台能力。第三，AI 的新增使用并不像传统软件分发那样接近零成本：每一次调用仍然要运行模型"
-    },
-    {
-      "id": "l01-capex-timing",
-      "url": "/lecture/economics-of-generative-ai/#l01-capex-timing",
-      "lectureId": "lecture-01",
-      "type": "course-claim",
-      "origin": "course",
-      "excerpt": "这意味着当前半导体和基础设施收入中，有一部分不是服务今天的应用，而是在为未来几年的需求预建供给。即使最终应用成为更大的价值池，早期资本开支仍会先反映在底层公司的收入中。 但“先建后用”不能解释全部结构。传统云计算也经历过大规模建设，最后仍形成了软件收入更大的金字塔。AI 还多了一项更持久的差异：使用本身要持续消耗计算。"
+      "excerpt": "图 2：Apoorv 在 2026 年更新的收入估算。 应用层增长最快，从 50 亿美元增至 600 亿美元；半导体却从更大的基数继续增加了 2250 亿美元。三层合计新增约 3450 亿美元，其中约 65% 落在半导体。 两次估算显示了 Apoorv 对速度判断的变化：2024 年，他预计价值会较快地向应用迁移；到 "
     },
     {
       "id": "l01-recurring-compute-cost",
@@ -1085,7 +945,15 @@
       "lectureId": "lecture-01",
       "type": "course-claim",
       "origin": "course",
-      "excerpt": "Apoorv 在课堂上把这一点概括为：传统软件“写一次、分发无数次”，AI 则必须为新增使用继续烧 GPU。单位 token 的成本会下降，但总成本由多个变量共同决定： 用户数 × 每用户任务数 × 每任务 token 数 × 每 token 计算量 ÷ 系统效率 其中任何一个需求变量快速上升，都可能抵消单位效率改善。"
+      "excerpt": "推理成本会随四个量一起变化：用户数量、每个用户发起的任务数、每项任务消耗的 token，以及完成每个 token 所需的计算。芯片和系统效率可以降低单位成本，但更复杂的推理和更多 Agent 调用也会扩大总需求。 这使 AI 与成熟 SaaS 出现了结构性差异。应用越成功，推理需求也可能越大；收入向应用增长，并不要求芯"
+    },
+    {
+      "id": "l01-cycle-vs-structure",
+      "url": "/lecture/economics-of-generative-ai/#l01-cycle-vs-structure",
+      "lectureId": "lecture-01",
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜决定倒三角形状的核心变量 AI 当前的倒三角既包含建设周期，也包含持续推理的成本结构。芯片和数据中心提前建设，使底层收入先出现；应用增长以后，每一次新增使用又会继续产生计算需求。 应用价值迁移强度 ∝ 可收费任务价值 ÷ 完成任务所需的计算成本 可收费任务价值增长得更快，收入和利润就会逐渐向应用"
     },
     {
       "id": "l01-gross-profit-share",
@@ -1093,279 +961,119 @@
       "lectureId": "lecture-01",
       "type": "figure",
       "origin": "assigned-reading",
-      "excerpt": "图 3：毛利润口径比收入口径更集中在半导体。应用公司的真实利润还会受到折旧、算力合同、免费用户和收入确认方式影响。 这也是为什么产业讨论不能只问“哪一层收入最大”。更重要的是：这一层需要投入多少资本、承担什么风险，以及公司有没有能力长期保留毛利。 这里还有一个会改变利润分布的变量： 超大规模云厂商（hyperscale"
-    },
-    {
-      "id": "l01-value-vs-firm-migration",
-      "url": "/lecture/economics-of-generative-ai/#l01-value-vs-firm-migration",
-      "lectureId": "lecture-01",
-      "type": "user-insight",
-      "origin": "user",
-      "excerpt": "Alpha Mao 观点｜价值迁移不等于公司迁移 应用和具体任务创造的价值增加，不等于今天的独立应用公司会自动成为赢家。模型公司、云厂商和基础设施平台都可以向上扩张，通过分发、客户关系、支付入口或纵向一体化获取应用价值。产业层级回答“价值在哪里产生”，公司分析还要回答“谁控制了获取这部分价值的路径”。 这也是后面多节课"
-    },
-    {
-      "id": "l01-open-weights",
-      "url": "/lecture/economics-of-generative-ai/#l01-open-weights",
-      "lectureId": "lecture-01",
-      "type": "user-insight",
-      "origin": "user+external",
-      "excerpt": "Alpha Mao 观点｜开放权重不会把价值单向推到某一层 开放模型增加替代供给，压低已经成熟的模型能力价格，也让第三方更容易部署、继续训练和专门化；与此同时，它扩大了推理基础设施和下游应用的市场。对算力有限的模型公司，开放还可以让云厂商和企业承担一部分推理资本开支。价值因此会在前沿模型、托管推理、企业专门化和最终产品"
+      "excerpt": "图 3：Apoorv 对 2026 年生成式 AI 各层毛利润的估算。 半导体约占总收入的 70%，却占总毛利润的 79%。应用要改变产业结构，既要扩大收入，也要提高收入扣除推理成本后留下的毛利。"
     },
     {
       "id": "l01-billable-task",
       "url": "/lecture/economics-of-generative-ai/#l01-billable-task",
       "lectureId": "lecture-01",
       "type": "user-insight",
-      "origin": "user",
-      "excerpt": "应用价值不必等到“完整替代一个人”才成立。 更实际的判断单位，是产品能否稳定完成一项可计价任务：节省足够多时间、提高成功率、带来收入，或直接承担原本需要购买的服务。用户很多但任务价值低，商业化仍然困难；用户较少但任务价值高，也可能形成可观业务。 因此，消费 AI 的用户增长证明应用需求已经形成，却没有单独回答谁能收费、"
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜AI 应用商业化的最小闭环是可计价任务 AI 应用能否形成规模，取决于它能否稳定完成具有经济价值的任务，并让价格覆盖完成任务所需的成本。 任务价值可以来自节省时间、提高成功率、增加收入或替代外部服务支出。对应的单位经济是： 单任务毛利 = 单任务收入 − 推理成本 − 其他交付成本 。 用户数量"
     },
     {
-      "id": "l01-qa-incremental-user",
-      "url": "/lecture/economics-of-generative-ai/#l01-qa-incremental-user",
+      "id": "l01-model-layer",
+      "url": "/lecture/economics-of-generative-ai/#l01-model-layer",
       "lectureId": "lecture-01",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "新增一个 AI 用户，为什么不像新增一个传统软件用户那么便宜？ Apoorv 认为，传统软件可以在开发完成后以很低的边际成本分发；AI 每次使用都需要运行模型。产业仍处早期、NVIDIA 占据强势位置和推理的物理成本，三者共同解释了当前倒三角。"
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜原课程把模型层和应用层混在了一起 课程使用的 Semis → Infra → Apps 三层结构，把 Foundation Models 和 End-user Apps 合并进了 Apps。模型层销售通用能力，应用层则围绕具体任务组织产品、工作流和用户体验。两者的客户、成本、分发方式和竞争结构并"
     },
     {
-      "id": "l01-qa-capex-timing",
-      "url": "/lecture/economics-of-generative-ai/#l01-qa-capex-timing",
+      "id": "l01-retention-smile",
+      "url": "/lecture/economics-of-generative-ai/#l01-retention-smile",
       "lectureId": "lecture-01",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "底层收入是否在为未来应用提前购买容量？ 是。芯片和数据中心按多年周期建设，应用收入却按当前产品进展逐步形成。这个时间错位使早期产业收入更偏向资本开支层。"
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜AI 产品可能更容易出现留存微笑曲线 AI-native 产品中，留存微笑曲线可能不只是少数产品的偶然现象。它可能来自模型和 Agent 能力持续提升，使产品跨过新的任务可用门槛，并重新吸引此前离开的用户。 Codex 是一个直观案例。早期版本在 Windows 上的体验和任务完成能力都不成熟；"
     },
     {
-      "id": "l01-qa-stable-equilibrium",
-      "url": "/lecture/economics-of-generative-ai/#l01-qa-stable-equilibrium",
-      "lectureId": "lecture-01",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "这张倒三角最终一定会翻过来吗？ Apoorv 的判断是，它可能比云计算时代维持得更久，因为 AI 的底层系统更难建设，而且新增使用持续消耗计算。课程结束后的更完整答案是：应用侧价值会增长，但最终形状还取决于单位计算成本、任务复杂度、公司跨层扩张和利润归属。"
-    },
-    {
-      "id": "l01-qa-vertical-integration",
-      "url": "/lecture/economics-of-generative-ai/#l01-qa-vertical-integration",
-      "lectureId": "lecture-01",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "历次技术周期的最大赢家为什么常常纵向一体化？ 课堂列举 Google、Apple 和 Meta，讨论它们如何控制技术栈中的多个关键环节。这个历史并不证明纵向一体化必胜，却提醒我们：分析产业层级时，不能忽略公司跨层获取价值的能力。"
-    },
-    {
-      "id": "l02-token-demand",
-      "url": "/lecture/gpu-economy/#l02-token-demand",
-      "lectureId": "lecture-02",
-      "type": "calculation",
-      "origin": "course+editor",
-      "excerpt": "一项任务的总需求可以先写成： 总 token 需求 = 用户数 × 每用户任务数 × 每任务 token 数 Reasoning 和 Agent 首先改变的是最后一项。即使用户数不变，一个任务也可能从一次模型调用变成几十次、几百次调用。推理市场因此不能只按“有多少人在聊天”来估计。"
-    },
-    {
-      "id": "l02-token-data-path",
-      "url": "/lecture/gpu-economy/#l02-token-data-path",
-      "lectureId": "lecture-02",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "高带宽内存 → 芯片缓存/寄存器 → 计算单元 → 芯片间互联 → 下一层计算 GPU 的优势不只在 Tensor Core。高带宽内存（HBM）、NVLink/NVSwitch、CUDA、编译器、通信库和调度系统共同决定大模型能否高效运行。Cerebras 通过晶圆级芯片减少跨封装通信；TPU 和其他 ASIC 把更"
-    },
-    {
-      "id": "l02-prefill-decode",
-      "url": "/lecture/gpu-economy/#l02-prefill-decode",
-      "lectureId": "lecture-02",
-      "type": "course-claim",
-      "origin": "course",
-      "excerpt": "同一次请求内部，prefill 与 decode 也不一定由同一种处理器完成得最好。这就是 GPU + 专用处理器、不同内存体系和异构调度的现实动机。 Groq 的价值主张是：编译器在运行前就把操作、内存读取和芯片间通信排成确定时序，硬件按计划执行，减少动态调度和缓存不确定性。Sunny 在课堂上称，特定 GPU + "
-    },
-    {
-      "id": "l02-jevvons-boundary",
-      "url": "/lecture/gpu-economy/#l02-jevvons-boundary",
+      "id": "l02-independent-chip-consolidation",
+      "url": "/lecture/gpu-economy/#l02-independent-chip-consolidation",
       "lectureId": "lecture-02",
       "type": "user-insight",
-      "origin": "user",
-      "excerpt": "效率反弹不是必然定律。 更低成本会打开新任务，也会增加 reasoning 和 Agent 的调用深度；但是否出现总需求上升，取决于新增任务价值、价格弹性和效率提升的相对速度。不能把“Jevons effect”写成所有 AI 任务的必然结果。 课堂从“answers”转向“actions”的说法提供了另一种观察方式。"
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜Groq 的整合说明，分发优势通常强于单点架构优势 Groq 证明了独立公司可以做出明显不同的推理架构，也证明了这种架构可以被 NVIDIA 这样的大平台吸收。平台不必从零复制全部技术，只要通过合作、许可、团队吸收或收购，把有效架构接进自己的客户、软件和算力体系。 这使多数推理芯片创业公司的机会"
     },
     {
-      "id": "l02-optionality",
-      "url": "/lecture/gpu-economy/#l02-optionality",
+      "id": "l02-efficiency-demand",
+      "url": "/lecture/gpu-economy/#l02-efficiency-demand",
       "lectureId": "lecture-02",
       "type": "user-insight",
-      "origin": "user",
-      "excerpt": "支持下一代模型的速度具有选择权价值。 专用架构在当前任务上效率很高，仍可能因为模型原语、稀疏性、动态路由或内存模式变化而失去优势。通用平台看似浪费一部分效率，却为未知的下一代 workload 购买了适配选择权。"
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜效率提升会打开新的任务空间，并继续推高算力需求 芯片、模型和推理系统变得更高效后，同一任务所需的计算会下降；但原本太贵、太慢或成功率太低的任务也会变得可行。效率提高不仅节省旧需求，还会创造新需求。 总算力需求 = 任务数量 × 单任务计算量 ÷ 系统效率 所以 cost per token 大幅"
     },
     {
-      "id": "l02-startup-threshold",
-      "url": "/lecture/gpu-economy/#l02-startup-threshold",
-      "lectureId": "lecture-02",
-      "type": "user-insight",
-      "origin": "user",
-      "excerpt": "“平台很强”不能提前排除新架构。 如果某个快速增长的关键任务上存在难以复制的数量级优势，独立平台仍可能成立。真正需要比较的不是一颗芯片与另一颗芯片，而是产品优势是否足以覆盖整个生态与迁移成本。 Groq 与 NVIDIA 的非独家授权正好说明竞争边界可以重组：专用架构被现有平台吸收，核心人才进入大公司，同时独立推理服务"
-    },
-    {
-      "id": "l02-qa-market-arrival",
-      "url": "/lecture/gpu-economy/#l02-qa-market-arrival",
-      "lectureId": "lecture-02",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "为什么推理技术很早就存在，商业市场却很晚才形成？ 早期开发者沿用训练平台做推理，独立硬件需要采购、迁移和验证。模型 API 与 GroqCloud 降低了采用摩擦，reasoning 和 Agent 又显著提高每项任务的 token 需求，专用效率才获得足够经济价值。"
-    },
-    {
-      "id": "l02-qa-heterogeneous",
-      "url": "/lecture/gpu-economy/#l02-qa-heterogeneous",
-      "lectureId": "lecture-02",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "输入处理和逐字生成为什么可能由不同机器承担？ 输入处理并行度高，更依赖计算吞吐；逐字生成串行且频繁读取权重与历史状态，更依赖内存带宽和低延迟。同一请求天然可能适合异构系统。"
-    },
-    {
-      "id": "l02-qa-cost-capex",
-      "url": "/lecture/gpu-economy/#l02-qa-cost-capex",
-      "lectureId": "lecture-02",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "每个 token 越来越便宜，为什么 GPU 和资本开支还在增长？ 总支出由单位价格与数量共同决定。效率降低单位成本，但新任务、长推理和 Agent 循环增加数量；两者谁更快，决定总需求方向。"
-    },
-    {
-      "id": "l02-qa-nvidia",
-      "url": "/lecture/gpu-economy/#l02-qa-nvidia",
-      "lectureId": "lecture-02",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "NVIDIA 长期怎样平衡份额与利润率？ 课堂判断是 NVIDIA 的竞争单位已从单颗 GPU 移到系统与平台。它必须在高毛利、扩大市场和应对自研芯片之间动态选择，而不是依靠一个固定价格策略。"
-    },
-    {
-      "id": "l03-ai-factory-components",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-ai-factory-components",
+      "id": "l03-fig-ai-factory-components",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-fig-ai-factory-components",
       "lectureId": "lecture-03",
       "type": "figure",
       "origin": "course",
-      "excerpt": "图 1：课堂画面的二次恢复。它提醒读者，模型能力依赖一整套共同运行的物理和软件系统。"
+      "excerpt": "图 1：课堂对 AI 工厂构成的概括。 这条生产链可以写成： 电力进入 GPU 之前，还要经过一条容易被“有多少兆瓦”掩盖的工程路径： 每一级都有容量上限、转换损耗和交付周期。发电能力已经建成，并不代表变压器、开关柜、母线和机柜可以同步把电送到芯片；这也是“有能源”与“可用算力”之间经常出现数年落差的原因。 因此，兆瓦"
     },
     {
-      "id": "l03-electrons-to-intelligence",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-electrons-to-intelligence",
+      "id": "l03-fig-electrons-to-intelligence",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-fig-electrons-to-intelligence",
       "lectureId": "lecture-03",
       "type": "figure",
       "origin": "course",
-      "excerpt": "图 2：Crusoe 用“从电子到智能”描述自己从能源、数据中心、云到模型服务的扩张路径。 这种拆解有一个直接的经济含义：所谓“算力短缺”很少只等于“GPU 不够”。GPU 到货以后，还要等待变压器、开关设备、冷却系统、网络、许可、施工和并网。一个新的环节被解决，瓶颈就会向下一个最慢环节移动。"
+      "excerpt": "图 2：课堂用“电子到智能”展示基础设施各层的传导关系。"
     },
     {
-      "id": "l03-workload-location",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-workload-location",
+      "id": "l03-fig-cost-build-up",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-fig-cost-build-up",
       "lectureId": "lecture-03",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "任务类型 对位置的容忍度 主要原因 大规模训练 中等 数据可提前搬运，但单个训练任务需要紧密同步，不能任意跨远距离站点拆分 批处理、评测、后台任务 较高 对实时响应不敏感，可以错峰或靠近廉价能源 在线推理 较低 用户延迟、排队与容量共同影响体验 频繁调用数据库和工具的 Agent 更低 任务持续读取动态状态，位置更受数"
+      "type": "figure",
+      "origin": "course",
+      "excerpt": "图 3：课堂对电力与建筑部分约 2000 万美元/MW 的估算。 最大的单项不是 GPU，而是现场施工人工。对一个 1 GW 园区， 4.7M 美元/MW 对应约 47 亿美元建设期人工。这解释了 Crusoe 为什么推动模块化预制：把更多施工从现场转到工厂，以重复制造替代昂贵且难协调的现场作业。 加入 IT 设备后，"
+    },
+    {
+      "id": "l03-cost-reversal",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-cost-reversal",
+      "lectureId": "lecture-03",
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜中国 AI 数据中心的成本劣势可能在卡供给缓解后反转 中国的机房建设明显更便宜。润泽佛山 B-1 AIDC 约为 2230 万元/MW ，可比项目约为 1908–2480 万元/MW ，折合约 280–370 万美元/MW ；课堂中的美国项目仅电力和建筑就约为 1920 万美元/MW 。 但 I"
+    },
+    {
+      "id": "l03-fig-revenue-iaas",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-fig-revenue-iaas",
+      "lectureId": "lecture-03",
+      "type": "figure",
+      "origin": "course",
+      "excerpt": "图 4：课堂对基础 GPU 租赁收入强度的估算。 如果公司进一步托管模型、管理推理、提供 API 并直接按 token 收费，Chase 估计每年还可增加约 5M—15M 美元/MW ，最乐观时达到约 30M 美元/MW 。"
+    },
+    {
+      "id": "l03-fig-revenue-managed-ai",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-fig-revenue-managed-ai",
+      "lectureId": "lecture-03",
+      "type": "figure",
+      "origin": "course",
+      "excerpt": "图 5：从 GPU 租赁向托管模型与 token 服务延伸后的收入估算。 这两张图不是严格的投资回报模型，但很好地显示了纵向一体化的诱惑： 越接近最终任务，公司越有机会提高每兆瓦收入；同时也要承担模型选择、软件开发、客户成功、需求波动和与客户竞争的风险。中立基础设施和垂直服务并不存在统一最优解，它们对应不同资本结构和组"
     },
     {
       "id": "l03-electrons-bits-photons",
       "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-electrons-bits-photons",
       "lectureId": "lecture-03",
       "type": "user-insight",
-      "origin": "user",
-      "excerpt": "搬电子、搬比特，还是搬光子 AI 基础设施的地理选择，可以理解成三种移动成本的比较：把电力送到计算中心，把数据和任务搬到能源侧，或者用高速光互联扩大一个计算域。不同任务对延迟、同步和状态的要求不同，因此没有一种移动方式在所有场景下最优。 这个抽象比“数据中心应该建在哪里”更一般。它把能源、网络和任务结构放到同一个经济选"
-    },
-    {
-      "id": "l03-cost-build-up",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-cost-build-up",
-      "lectureId": "lecture-03",
-      "type": "figure",
-      "origin": "course",
-      "excerpt": "图 3：Chase 针对特定美国项目的课堂估算，不是全球行业均值。 IT 部分又需要约 4000 万美元/MW 。课堂的数量级拆分是： IT 项目 约成本（$M/MW） GPU 30 网络 4 CPU + Storage 3 部署 / 机房配套等 余项 IT 合计 约 40 因此完整 AI Factory 约 5900"
-    },
-    {
-      "id": "l03-bottleneck-migration",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-bottleneck-migration",
-      "lectureId": "lecture-03",
-      "type": "course-claim",
-      "origin": "course",
-      "excerpt": "这是一种很一般的经济规律：当系统必须同时具备多个互补投入时，产出由最慢的必要环节限制。解决一个瓶颈不会让约束消失，只会让下一项稀缺投入变得显眼。 模块化数据中心也是针对这一问题的回应。把更多工作从项目现场移到工厂制造，可以减少现场劳动力、缩短工期，并让原本难以开发的电力点位更快投入使用。 Crusoe 的 Spark "
-    },
-    {
-      "id": "l03-iaas-economics",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-iaas-economics",
-      "lectureId": "lecture-03",
-      "type": "figure",
-      "origin": "course",
-      "excerpt": "图 4：课堂中的 IaaS 路径。约四年“回收期”是收入除以资本开支的简化表达，不等同于完整投资回报。"
-    },
-    {
-      "id": "l03-managed-ai-economics",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-managed-ai-economics",
-      "lectureId": "lecture-03",
-      "type": "figure",
-      "origin": "course",
-      "excerpt": "图 5：向模型托管和 API 延伸后的课堂估算。收入提高的同时，公司也进入新的软件、销售、模型风险和客户关系。 这解释了基础设施公司为什么想向上扩张：同一兆瓦电力和芯片，如果能够承载更高价值的服务，收入和资本回报会明显提高。 但纵向扩张不是免费的。出租标准算力可以保持相对中立；经营模型和 API 则需要软件团队、客户支"
-    },
-    {
-      "id": "l03-digital-labor",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-digital-labor",
-      "lectureId": "lecture-03",
-      "type": "external-research",
       "origin": "user+external",
-      "excerpt": "人为什么是一种稀缺生产要素？ 劳动具有经济价值，一个根本原因是有些必要生产能力只能由人提供。工业机器、计算机和 AI 可以放在同一条自动化连续谱中理解：资本不断扩大自己能够完成的任务集合，每解决一组原本依赖人的任务，人的比较优势和经济瓶颈就向剩余任务迁移。 传统机械化不仅替代体力，也吸收了部分工匠知识；计算机进一步自动"
+      "excerpt": "Alpha Mao笔记｜数据中心选址是在电子、比特和光子之间分配搬运成本 搬电子 是把电送到计算所在地。它受输电容量、线路损耗、变电设施和审批速度限制；适合计算必须靠近用户、企业数据或实时系统的任务。 搬比特 是把计算放在电力便宜的地方，再传输输入、状态和结果。它受数据量、交互次数和同步频率限制；适合输入一次送入、结果"
     },
     {
-      "id": "l03-qa-bottleneck",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-qa-bottleneck",
+      "id": "l03-human-scarcity",
+      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-human-scarcity",
       "lectureId": "lecture-03",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "芯片之后，下一项瓶颈会是什么？ Chase 的回答是，瓶颈会在芯片、电力、土地、设备和劳动力之间移动。大规模系统需要所有投入同时就绪，最慢的一项决定实际交付速度。"
-    },
-    {
-      "id": "l03-qa-energy-first",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-qa-energy-first",
-      "lectureId": "lecture-03",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "为什么先找能源，再决定数据中心位置？ 因为吉瓦级电力难以快速输送，许多训练和后台任务却可以提前搬运数据。能源优先选址降低了电网约束，但对实时、强状态依赖的任务并不普遍适用。"
-    },
-    {
-      "id": "l03-qa-cost",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-qa-cost",
-      "lectureId": "lecture-03",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "一兆瓦的 6000 万美元花在了哪里？ 约三分之一进入建筑、供电、发电和冷却，约三分之二进入 GPU、网络、CPU、存储和机房设备。施工劳动力本身是重要成本与瓶颈。"
-    },
-    {
-      "id": "l03-qa-economics",
-      "url": "/lecture/ai-factories-at-gigawatt-scale/#l03-qa-economics",
-      "lectureId": "lecture-03",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "这怎样成为一门好生意？ 只出租 GPU 的收入上限较低，向模型托管和 API 延伸可以提高每 MW 收入。但简化“回收期”没有包含完整融资、折旧、软件团队和利用率风险，最终仍要看整个资产生命周期。"
-    },
-    {
-      "id": "l04-enterprise-gap",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-enterprise-gap",
-      "lectureId": "lecture-04",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "通用模型能力 → 企业语境 → 流程与工具 → 权限与责任 → 真实业务结果 如果只把第一项变强，后面几项不变，企业生产率就不会按模型 benchmark 同比例提高。"
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜多数人能分享技术增长，前提是人仍是必要的稀缺投入 历次自动化会替代一部分任务，但剩余生产环节仍需要人。机械化以后，人转向控制和组织；软件化以后，人转向判断和非例行工作。新的瓶颈继续需要劳动，人就能以稀缺投入的身份分享生产率增长。 AI 可能改变这条循环。它不仅复制部分认知劳动，还可能参与科研、工"
     },
     {
       "id": "l04-software-path",
       "url": "/lecture/enterprise-ai-and-service-as-software/#l04-software-path",
       "lectureId": "lecture-04",
       "type": "user-insight",
-      "origin": "user",
-      "excerpt": "软件可以理解为预先封装的一条任务路径。 它避免用户直接面对几乎无限的计算机操作空间。AI 能降低界面和固定流程的生成成本，但企业工作仍需要状态、系统集成、可靠性与现实执行；这些内容并不会因为“可以自然语言下指令”而自动消失。 所谓“屎山代码”只是语境难题的极端形式：历史补丁、客户例外、过时接口和组织决策都被固化在系统里"
-    },
-    {
-      "id": "l04-workflow-redesign",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-workflow-redesign",
-      "lectureId": "lecture-04",
-      "type": "course-claim",
-      "origin": "course",
-      "excerpt": "AI 也是如此。生成一段代码可能只需几分钟，但需求是否正确、测试环境是否可用、异常由谁处理、上线后谁负责，都可能继续按旧速度运行。企业生产率取决于 整条流程的互补环节 ，不是最快的单项工具。"
-    },
-    {
-      "id": "l04-connectors",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-connectors",
-      "lectureId": "lecture-04",
-      "type": "course-claim",
-      "origin": "course",
-      "excerpt": "这个案例的结论不是“AI 写代码快了 21 倍”。真正的跃升来自代码生成与需求、测试、协作和责任重构同时发生。它也为后面 L8 的问题提供了地基：生成软件和投入生产不是同一件事。"
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜软件的核心价值是替人缩小完成任务的搜索空间 人如果直接面对操作系统，需要自己理解文件、进程、权限、接口和无数种操作组合。软件把一条可行路径提前封装好，让人通过有限的按钮、表单和规则完成任务。 软件价值 = 缩小搜索空间 + 保存状态 + 可靠执行 Agent 可以临时生成界面和流程，但不能取消路"
     },
     {
       "id": "l04-seven-powers",
@@ -1373,455 +1081,191 @@
       "lectureId": "lecture-04",
       "type": "user-insight",
       "origin": "user+external",
-      "excerpt": "AI 不是让所有竞争优势消失，而是改变 Power 的来源。 开发固定成本下降，算力规模经济可能增强；高风险任务中的品牌与信任仍重要；独占数据、算力、分发和牌照仍可能成为 Cornered Resource；标准流程更容易复制，但异常处理、评价体系和组织学习仍可能形成 Process Power。"
+      "excerpt": "Alpha Mao笔记｜AI 如何改变 Seven Powers AI 降低了复制代码和显性流程的成本，却没有同等程度地降低获取稀缺资源、积累真实状态和改造组织的难度。Seven Powers 仍然成立，但每种 Power 的来源正在变化。 Power AI 带来的变化 规模经济 应用每次推理仍有成本，传统 SaaS "
     },
     {
-      "id": "l04-value-stack",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-value-stack",
+      "id": "l04-fig-cloud-ai-value-stack",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-fig-cloud-ai-value-stack",
       "lectureId": "lecture-04",
       "type": "figure",
       "origin": "course",
-      "excerpt": "图 1：课堂画面的二次恢复。它表达 Ali 对长期收入向应用移动的判断，不是统一审计口径。 这张图需要同时保留三个边界： 统计的是估算收入，不是完整社会价值； 应用层最终更大，不代表今天能事前识别独立应用赢家； 模型、云和平台公司也可以向上进入应用。"
+      "excerpt": "图 1：课堂用于讨论 AI 各层价值迁移与公司边界的价值栈。 但“应用层收入变大”与“今天的应用公司获得全部价值”是两件事。模型公司、云厂商和数据平台都可以向上进入工作流；现有 SaaS 也可以利用客户关系、数据状态和权限向下接入模型。 判断应用公司能否捕获价值，需要看它是否控制独立的瓶颈： 最终用户入口； 真实工作流"
     },
     {
-      "id": "l04-value-firm",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-value-firm",
+      "id": "l04-responsibility-loop",
+      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-responsibility-loop",
       "lectureId": "lecture-04",
       "type": "user-insight",
-      "origin": "user",
-      "excerpt": "应用层价值与公司价值捕获是两件事。 一项任务的价值更靠近应用和结果，并不意味着当前独立 App 公司自动获胜。模型公司、数据平台和云厂商都可能通过分发、客户关系、系统状态和纵向扩张获得这部分价值。"
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜AI 在严肃行业能拿到多少价值，取决于它能接管多少责任 医疗中的知识判断只是完整服务的一部分。患者状态、线下操作、伦理许可、支付和事故责任仍由医生与机构承担。AI 即使完成大量诊断和文书，只要不能独立行动并承担结果，价值就必须与医疗组织分享。 教育更接近模型公司的天然使用场景：聊天、提问、讲解和"
     },
     {
-      "id": "l04-qa-context",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-qa-context",
-      "lectureId": "lecture-04",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "通用模型为什么不能直接替代公司里的 John 或 Jane？ 因为他们掌握的不只是文档，而是当前状态、历史例外、权限与跨系统关系。企业价值需要模型进入这些动态语境。"
-    },
-    {
-      "id": "l04-qa-software-dead",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-qa-software-dead",
-      "lectureId": "lecture-04",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "软件会不会因为 AI 生成代码而消失？ 部分界面、常规代码和迁移成本会下降，但数据、品牌、信任、权限和系统依赖仍可能形成壁垒。不同软件层会出现不同结果。"
-    },
-    {
-      "id": "l04-qa-productivity",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-qa-productivity",
-      "lectureId": "lecture-04",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "为什么模型两天生成连接器，企业仍要重构流程？ 原型不等于生产系统。团队只有同时改变需求、测试、协作和责任分工，才把单点加速转成整体产出。"
-    },
-    {
-      "id": "l04-qa-value",
-      "url": "/lecture/enterprise-ai-and-service-as-software/#l04-qa-value",
-      "lectureId": "lecture-04",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "如果价值向应用移动，投资者应该直接押注应用公司吗？ 课堂长期看好应用价值，但也承认赢家难提前识别，平台公司能跨层扩张。产业层判断不能直接替代公司分析。"
-    },
-    {
-      "id": "l05-compute-arr",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-compute-arr",
-      "lectureId": "lecture-05",
-      "type": "figure-spec",
-      "origin": "course+editor",
-      "excerpt": "课堂展示过一张 OpenAI 历史算力容量与年化收入（ARR）同步增长的图；下面的重绘版沿用课堂的时间轴与结构，仅作示意，“同步变化”与“因果关系”需要分开读： 图里可以合理读出的结论是：当模型训练和产品都被供给约束时，更多可用算力能释放更多实验与服务能力。不能直接读出的则是固定的 收入 = 算力 × 常数 。利用率、"
-    },
-    {
-      "id": "l05-usable-compute",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-usable-compute",
-      "lectureId": "lecture-05",
-      "type": "course-claim",
-      "origin": "course",
-      "excerpt": "因此，大型基础设施项目的关键指标不只有“总共买了多少 GPU”，还包括： 何时通电并完成部署； 多少设备能同时进入同一网络与调度系统； 能否稳定达到设计功率和温度； 软件栈是否支持目标模型； 出现故障后能否快速恢复。 这也是 Stargate 讨论里“time to compute”比名义总量更重要的原因。Sachin"
-    },
-    {
-      "id": "l05-agent-task-graph",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-agent-task-graph",
-      "lectureId": "lecture-05",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "模型判断 → 搜索/数据库 → CPU 或虚拟机执行 → 读取结果 → 再次模型调用 → 工具/API → 验证或重试 这条链里不只有 GPU： CPU 负责 orchestration、代码运行、浏览器和沙箱； 存储保存文件、上下文与中间状态； 数据库与外部 API 提供动态信息； 网络决定工具调用和跨服务延迟； 不"
-    },
-    {
-      "id": "l05-task-cost-tail",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-task-cost-tail",
-      "lectureId": "lecture-05",
-      "type": "user-insight",
-      "origin": "user",
-      "excerpt": "Agent 经济性不能只看平均成本。 同一个名义任务可能一次完成，也可能反复搜索、调用工具、走错路径和重试。产品需要同时观察每任务成本分布、失败尾部、预算上限和异常接管，而不只是一个平均 cost / completed task 。 这会直接影响定价。按月订阅、按 token、按调用和按结果收费，对成本尾部的承担方式"
-    },
-    {
-      "id": "l05-layered-control",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-layered-control",
-      "lectureId": "lecture-05",
-      "type": "user-insight",
-      "origin": "user",
-      "excerpt": "异构 AI 工厂的控制权更可能分层。 硬件层知道怎样便宜地执行，应用层知道什么结果值得花钱。长期更可能出现分层接口和反馈，而不是一个统一控制平面掌握全部决策。 这也意味着价值不只取决于谁拥有 GPU，而取决于谁能把执行成本、模型质量和任务结果连起来。"
-    },
-    {
-      "id": "l05-ttft",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-ttft",
-      "lectureId": "lecture-05",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "网络往返 → 排队与路由 → 输入处理/prefill → 首 token → 逐字生成 Cerebras 等系统把生成速度显著提高以后，网络、输入处理、工具调用和前端渲染会变得更显眼。加速一个环节不会让延迟消失，而会暴露下一环节。 当前更可靠的分工是： 大型前沿模型、长上下文和高利用率任务继续集中； 小模型、隐私、本"
-    },
-    {
-      "id": "l05-five-layer-cake",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-five-layer-cake",
-      "lectureId": "lecture-05",
-      "type": "figure",
-      "origin": "course",
-      "excerpt": "图 1：课堂展示的 “AI 5-Layer Cake”。它用于说明当前基础设施层与长期应用层可以处于不同价值阶段，不代表五层边界永久固定。 Sachin 同时持有两项判断： 当前先进制造、电力、冷却、设备和可用容量仍然稀缺； 长期利润可能更多进入平台、应用和最终任务。 两者处在不同时间尺度，并不矛盾。基础设施在超级周期"
-    },
-    {
-      "id": "l05-open-weights",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-open-weights",
+      "id": "l05-algorithm-half-life",
+      "url": "/lecture/infrastructure-and-capstone-case/#l05-algorithm-half-life",
       "lectureId": "lecture-05",
       "type": "user-insight",
       "origin": "user+external",
-      "excerpt": "开放权重会把一部分资本开支分给生态。 第三方云、推理平台和企业可以承担部署、GPU、电力与运维，模型原厂不必独自供应全部推理容量。开放 checkpoint 还可以成为继续训练的起点，因此扩散的不只是廉价 API，也可能是模型研发能力。 开放模型与闭源前沿更像交替变化：成熟能力快速商品化，最新能力保留阶段性时间溢价。C"
+      "excerpt": "Alpha Mao笔记｜GPU 的通用性既给新架构留下机会，也让专用芯片承担更大的押注风险 GPU 最初并不是为大模型推理设计的。它要兼容训练、图形、多种模型和不断变化的算法，因此在特定任务上会浪费计算、内存和调度能力。Groq、Cerebras 等新架构的机会，就来自针对某类工作负载重新设计整个数据流。 但通用性也是"
     },
     {
-      "id": "l05-qa-industrial-compute",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-qa-industrial-compute",
+      "id": "l05-orchestration-control",
+      "url": "/lecture/infrastructure-and-capstone-case/#l05-orchestration-control",
       "lectureId": "lecture-05",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "什么叫工业规模的可用算力？ 不是采购清单上的 GPU，而是芯片、网络、电力、冷却、建筑和软件同时就绪，并能长期稳定运行的系统。"
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜编译器、调度器和 Agent 编排解决的是三种不同问题 编译器 把模型中的算子转换成芯片能够执行的指令，决定怎样使用计算单元和内存；这部分通常由芯片公司、框架和编译器团队完成。 集群调度器 把请求和模型实例分配到具体 GPU、区域和队列，处理批处理、缓存、扩缩容与故障；这部分主要由云厂商和推理平"
     },
     {
-      "id": "l05-qa-task-cost",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-qa-task-cost",
+      "id": "l05-fig-ai-five-layer-cake",
+      "url": "/lecture/infrastructure-and-capstone-case/#l05-fig-ai-five-layer-cake",
       "lectureId": "lecture-05",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "为什么 Agent 时代不能只优化每个 token 的价格？ 因为一次任务还包含 CPU、搜索、工具、状态、网络与失败重试。最终经济单位应当是成功完成任务的完整成本和价值。"
-    },
-    {
-      "id": "l05-qa-heterogeneous",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-qa-heterogeneous",
-      "lectureId": "lecture-05",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "为什么多种芯片会长期共存？ 不同阶段和模型适合不同资源，供应链也不宜集中于单一架构。问题从“最好的一颗芯片”转向谁能组织异构系统。"
-    },
-    {
-      "id": "l05-qa-edge",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-qa-edge",
-      "lectureId": "lecture-05",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "推理为什么不全部搬到用户附近？ 前沿模型和长上下文的输入处理、排队和利用率优势可能大于网络距离收益。小模型、隐私和本地状态构成例外。"
-    },
-    {
-      "id": "l05-qa-time-to-compute",
-      "url": "/lecture/infrastructure-and-capstone-case/#l05-qa-time-to-compute",
-      "lectureId": "lecture-05",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "Stargate 的核心是算力数量还是上线时间？ 名义容量只有按期通电、联网并进入生产才有价值。对供给受限阶段，time-to-compute 是重要经济变量。"
-    },
-    {
-      "id": "l06-bottlenecks",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-bottlenecks",
-      "lectureId": "lecture-06",
       "type": "figure",
       "origin": "course",
-      "excerpt": "图 1：课堂画面的二次恢复。这是 Yash 组织历史的方式，不意味着每次突破都由同一种机制驱动。 这条线的用途，是说明一个旧约束被解决后，系统会暴露新的最慢环节。今天模型是否“知道”很多内容已不再是唯一问题，如何评价它在真实任务中的行为、怎样从结果中获得经验，正在变得更重要。"
+      "excerpt": "图 1：课堂用五层“蛋糕”讨论 AI 价值与公司边界。 底层资本开支巨大，上层更接近客户和任务。价值迁移并不意味着底层缩小：应用和 Agent 增长会扩大推理需求，模型效率与竞争又会压低单位价格。不同层可能同时增长，只是利润率和控制点变化。 开放权重首先缩短了成熟能力的租金周期：新能力由前沿模型率先提供，开放模型在数月"
     },
     {
-      "id": "l06-jagged-intelligence",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-jagged-intelligence",
+      "id": "l05-open-model-rent-window",
+      "url": "/lecture/infrastructure-and-capstone-case/#l05-open-model-rent-window",
+      "lectureId": "lecture-05",
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜中国模型更倾向开放，是算力、生态和成本共同决定的 第一，算力约束。 模型公司没有足够的卡服务全部潜在用户时，开放权重可以把 GPU、机房、电力和推理优化的投入分散给云厂商、企业和开发者，用整个生态扩大实际使用规模。 第二，生态竞争。 更多人部署同一模型，会带来运行时、内核、工具、硬件适配和下游模"
+    },
+    {
+      "id": "l06-fig-jagged-intelligence",
+      "url": "/lecture/enterprise-internal-knowledge/#l06-fig-jagged-intelligence",
       "lectureId": "lecture-06",
       "type": "figure",
       "origin": "assigned-reading",
-      "excerpt": "企业决策、科研和现实工作通常没有如此干净的判定器。目标可能相互冲突，结果延迟几个月，环境状态不完整，成功还会受人和外部系统影响。代码经验可以建立方向，却不能直接外推到所有工作。"
+      "excerpt": "图 1：Karpathy 对大模型“锯齿状智能”的示意。 这意味着企业不能只用一张通用排行榜决定部署。某个模型在公开考试中领先，不代表它能正确处理公司的例外、工具和责任边界。更可靠的做法是围绕真实任务建立评价集： “模型平均更强”与“系统在本公司稳定可用”是两个不同问题。"
     },
     {
-      "id": "l06-pretraining-posttraining",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-pretraining-posttraining",
+      "id": "l06-fig-pretraining-posttraining",
+      "url": "/lecture/enterprise-internal-knowledge/#l06-fig-pretraining-posttraining",
       "lectureId": "lecture-06",
       "type": "figure",
       "origin": "course",
-      "excerpt": "图 2：课堂画面的二次恢复。企业专门化通常不需要从零重做基础预训练，而是围绕任务分布、评价和行为进行训练后优化。 这一区分对企业很重要。企业通常没有互联网规模的数据和资本，也不需要重新教模型全部通用知识。它需要的是让模型理解自身任务、错误类型和质量标准。"
+      "excerpt": "图 2：课堂对预训练与后训练关系的整理。 可以把两者简化为： 阶段 主要输入 主要作用 典型限制 预训练 人类已产生的大规模语料 建立广泛世界先验和基础能力 高质量公开数据有限，更新慢 后训练 偏好、任务、可验证奖励、轨迹 塑造行为、推理方式和专用能力 反馈质量、任务覆盖与过拟合 “基于可验证奖励的强化学习”尤其重要："
     },
     {
-      "id": "l06-data-boundary",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-data-boundary",
+      "id": "l06-fig-data-boundary",
+      "url": "/lecture/enterprise-internal-knowledge/#l06-fig-data-boundary",
       "lectureId": "lecture-06",
       "type": "figure",
       "origin": "course",
-      "excerpt": "图 3：课堂以“是否会用尽数据”为入口。真正稀缺的往往不是任意文本，而是难生成、难验证、来自现实世界的高判断数据。 Silver 与 Sutton 的《Welcome to the Era of Experience》提出更长期的路线：Agent 持续行动、观察结果并从环境经验中学习。 这在游戏和代码中比较清楚；在企业"
+      "excerpt": "图 3：课堂用于说明数据边界扩展的示意。 这些数据不是同一种东西： 人类生成数据 ：论文、代码、文档、对话和历史记录； 模型合成数据 ：模型生成问题、答案、推理步骤或训练样本； Agent 经验数据 ：系统在真实或模拟环境中行动后形成的状态、动作、结果与反馈。 合成数据可以快速扩大规模，但若缺少真实锚点，模型可能重复自"
     },
     {
-      "id": "l06-enterprise-eval",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-enterprise-eval",
-      "lectureId": "lecture-06",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "企业任务 → 评价样本 → 错误类型 → 专门化/工具改进 → 重新部署 → 新结果"
-    },
-    {
-      "id": "l06-experience-advantage",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-experience-advantage",
+      "id": "l06-enterprise-data-chain",
+      "url": "/lecture/enterprise-internal-knowledge/#l06-enterprise-data-chain",
       "lectureId": "lecture-06",
       "type": "user-insight",
       "origin": "user+external",
-      "excerpt": "经验要形成长期优势，至少需要六个条件： 高频任务、结果可观测、评价可靠、能够归因、具有合法使用权，并且经验能及时回到产品。如果经验还能跨用户复用，而竞争对手拿不到同类信号，才可能形成更强的数据/经验网络效应。 不同层掌握不同片段：推理平台更接近运行和故障，应用更接近任务与客户，系统记录平台掌握数据、身份和权限，最终业务"
+      "excerpt": "Alpha Mao笔记｜企业数据只有形成“决策—结果”链条，才会变成训练优势 企业拥有大量文档和日志，并不代表它拥有可学习的数据。系统必须知道当时面对什么目标和状态、采取了什么行动、最终结果怎样，才能判断哪一步真正有效。 只有输入和输出，没有最终结果，系统不知道答案是否创造价值；只有结果，没有决策时的信息，系统又无法解"
     },
     {
-      "id": "l06-specialization-placement",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-specialization-placement",
+      "id": "l06-distribution-data-advantage",
+      "url": "/lecture/enterprise-internal-knowledge/#l06-distribution-data-advantage",
       "lectureId": "lecture-06",
       "type": "user-insight",
-      "origin": "user",
-      "excerpt": "Weights / Context / Skill / Memory / Verifier / Runtime 的长期分配不能按 2026 年工程快照固化。 前沿模型持续变强会把一部分能力重新吸收到基础模型；隐私、延迟、更新频率和任务稳定性又会把另一部分能力留在外部系统。长期更可能动态分配，而不是由单一层永久占有。 Y"
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜Agent 的分发优势只有在反馈能够回流时才会变成数据优势 传统模型主要消费已经存在的文本、代码和图片。Agent 进入真实工作后，会产生新的数据：它面对什么状态、尝试了哪些动作、哪里失败、谁进行了修正，以及任务最后是否成功。 这条循环需要平台看得到最终结果，也有权把经验用于改进。只记录对话和调"
     },
     {
-      "id": "l06-qa-code-rl",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-qa-code-rl",
+      "id": "l06-fig-bottlenecks",
+      "url": "/lecture/enterprise-internal-knowledge/#l06-fig-bottlenecks",
       "lectureId": "lecture-06",
-      "type": "qa",
+      "type": "figure",
       "origin": "course",
-      "excerpt": "为什么代码最早从强化学习中获得明显收益？ 因为代码既有大量训练材料，又有编译器、测试和运行结果提供自动反馈。企业与现实世界通常缺少如此干净的判定器。"
+      "excerpt": "图 4：课堂对不同阶段主要瓶颈的整理。 可以把过去几次变化写成： 阶段 被解决的主要约束 新瓶颈 深度学习早期 手工特征 数据与算力 Transformer 与规模化 架构和训练可扩展性 高质量数据、成本 偏好对齐 通用行为可用性 复杂推理与可靠性 可验证强化学习 数学、代码等可自动评价任务 开放世界反馈 Agent "
     },
     {
-      "id": "l06-qa-posttraining",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-qa-posttraining",
+      "id": "l06-specialized-model",
+      "url": "/lecture/enterprise-internal-knowledge/#l06-specialized-model",
       "lectureId": "lecture-06",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "企业为什么不直接重新训练一个基础模型？ 预训练负责广泛知识，训练后优化负责行为和任务分布。企业更需要自己的评价、数据和流程，而不是复制整个预训练工程。"
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜专用模型只有在通用模型长期覆盖不到的任务上才值得训练 专用模型需要训练、部署和持续维护，但通用模型每隔几个月就会升级。今天通过专门训练获得的优势，可能在下一轮基础模型更新后直接消失。 专用模型价值 = 特定任务优势持续时间 × 使用规模 − 训练与维护成本 很多过去需要微调的需求，现在已经可以由"
     },
     {
-      "id": "l06-qa-doordash",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-qa-doordash",
-      "lectureId": "lecture-06",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "DoorDash 的人工修正怎样变成改进信号？ 修正记录了真实错误与正确结果；系统可以按错误类型建立评价集，再决定提示、工具、数据或训练后优化怎样改变。"
-    },
-    {
-      "id": "l06-qa-continuous",
-      "url": "/lecture/enterprise-internal-knowledge/#l06-qa-continuous",
-      "lectureId": "lecture-06",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "生产系统里的持续学习现在有多“持续”？ 通常仍是日或周级批量更新，而不是每项经验即时写入参数。外部记忆、评价和版本化部署承担了很多更快适应。"
-    },
-    {
-      "id": "l07-request-lifecycle",
-      "url": "/lecture/building-the-inference-cloud/#l07-request-lifecycle",
+      "id": "l07-fig-inference-lifecycle",
+      "url": "/lecture/building-the-inference-cloud/#l07-fig-inference-lifecycle",
       "lectureId": "lecture-07",
       "type": "figure",
       "origin": "assigned-reading",
-      "excerpt": "图 1：请求进入以后，还要经过路由、模型服务、运行环境、硬件和运维系统。 可以把它进一步概括为： 请求进入 → 路由与排队 → 选择模型/实例 → 加载运行环境 → 硬件执行 → 监控与故障切换 → 返回结果 同一个模型在不同 batching、量化、硬件、编译器和运行环境下，会产生不同的吞吐量、首 token 延迟和"
+      "excerpt": "图 1：Baseten 对推理请求生命周期的说明。 可以把关键路径压缩成： 每一步都影响用户体验和成本。推理平台要同时优化的指标包括： 首 token 时延 ：用户多久看到第一个结果； 每 token 时延 ：后续生成是否流畅； 吞吐量 ：单位时间能服务多少请求或 token； 利用率 ：昂贵加速器有多少时间真正工作；"
     },
     {
-      "id": "l07-platform-position",
-      "url": "/lecture/building-the-inference-cloud/#l07-platform-position",
+      "id": "l07-fig-baseten-platform",
+      "url": "/lecture/building-the-inference-cloud/#l07-fig-baseten-platform",
       "lectureId": "lecture-07",
       "type": "figure",
       "origin": "course",
-      "excerpt": "图 2：课堂画面的二次恢复。它显示 Baseten 自己对产品边界的定义，不能单独证明该层长期独立。 企业可以自己搭建这些能力，也可以使用 hyperscaler 的相邻产品。独立平台的理由不是“云厂商做不到”，而是专项公司可能更彻底地围绕新架构重做产品，并把多个云的容量包装成一致体验。"
+      "excerpt": "图 2：课堂对 Baseten 平台层级的展示。 一次请求可以根据以下条件被路由： 数据区域和合规要求； 哪个集群已加载所需模型； 队列长度和预计时延； GPU 型号与价格； 前缀或 KV Cache 是否存在； 请求优先级和客户预算； 某个云或区域是否故障。 这里的“跨云”不是把一次紧耦合推理横跨多个广域集群。更常见"
     },
     {
-      "id": "l07-platform-durability",
-      "url": "/lecture/building-the-inference-cloud/#l07-platform-durability",
+      "id": "l07-outsourcing-transaction-cost",
+      "url": "/lecture/building-the-inference-cloud/#l07-outsourcing-transaction-cost",
       "lectureId": "lecture-07",
       "type": "user-insight",
       "origin": "user+external",
-      "excerpt": "独立推理平台的核心问题不是今天比云厂商快多少。 真正需要判断的是：它提供的性能、可靠性、模型管理、容量聚合和开发体验，能否跨越多轮模型、硬件与服务架构变化继续存在。一次架构领先不自动形成十年平台。"
+      "excerpt": "Alpha Mao笔记｜云时代能长出 Snowflake 和 Databricks，AI 时代未必照搬同一结构 云厂商技术上可以做数据仓库和数据平台，但 Snowflake、Databricks 仍然成长起来。它们提供了云厂商当时没有优先完成的架构和产品：Snowflake 把存储与计算分开，Databricks 围绕"
     },
     {
-      "id": "l07-eval-posttrain-deploy",
-      "url": "/lecture/building-the-inference-cloud/#l07-eval-posttrain-deploy",
-      "lectureId": "lecture-07",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "客户任务与评价 → 数据/错误样本 → 训练后优化 → 部署 → 线上结果 → 新评价 这里的信任边界很重要。数据可以留在客户私有环境，第三方仍可能参与运行和优化；但谁能看到输入、结果和最终业务 outcome，决定它能积累什么经验。"
-    },
-    {
-      "id": "l07-multicloud",
-      "url": "/lecture/building-the-inference-cloud/#l07-multicloud",
-      "lectureId": "lecture-07",
-      "type": "course-claim",
-      "origin": "course",
-      "excerpt": "多云的价值主要在： 某个云缺货时切换； 按地区或客户要求选择环境； 在不同价格和硬件之间路由； 聚合多个客户的峰谷需求，提高整体利用率。 全球需求聚合可以平滑部分峰值，但不能消除所有同时爆发的需求，也不能把不同模型和硬件视为完全可替代。"
-    },
-    {
-      "id": "l07-supply-prediction",
-      "url": "/lecture/building-the-inference-cloud/#l07-supply-prediction",
-      "lectureId": "lecture-07",
-      "type": "speaker-prediction",
-      "origin": "course",
-      "excerpt": "讲者预测｜推理需求会长期处于供给受限状态 Tuhin 判断 reasoning、Agent 和新应用会使推理需求持续超过供给。这是平台经营者的方向判断；效率提升、需求弹性和资本开支回落都可能改变均衡，因此不把它当作已经落地的结论。"
-    },
-    {
-      "id": "l07-qa-independent-layer",
-      "url": "/lecture/building-the-inference-cloud/#l07-qa-independent-layer",
-      "lectureId": "lecture-07",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "应用公司为什么需要独立推理平台？ 一个产品常运行多个模型，还需要路由、监控、扩缩容、故障切换和多云容量。独立平台把这些能力包装成服务，但客户也可以自建或购买云厂商方案。"
-    },
-    {
-      "id": "l07-qa-custom-model",
-      "url": "/lecture/building-the-inference-cloud/#l07-qa-custom-model",
-      "lectureId": "lecture-07",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "前沿模型持续变强，企业为什么还要开放或定制模型？ 探索期优先能力；任务稳定、规模扩大后，成本、延迟、合规和可控性会推动部分 workload 专门化。"
-    },
-    {
-      "id": "l07-qa-posttraining",
-      "url": "/lecture/building-the-inference-cloud/#l07-qa-posttraining",
-      "lectureId": "lecture-07",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "训练后优化和推理平台的控制边界在哪里？ 客户定义任务与评价，平台连接训练、部署和运行。数据可留在私有环境，但第三方仍需要足够观察能力完成优化。"
-    },
-    {
-      "id": "l07-qa-capacity",
-      "url": "/lecture/building-the-inference-cloud/#l07-qa-capacity",
-      "lectureId": "lecture-07",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "多云和自持 GPU 分别解决什么问题？ 多云提高容量可替换性与故障恢复；自持 GPU 提高供给保证和毛利，但增加资本、折旧和利用率风险。"
-    },
-    {
-      "id": "l08-code-to-product",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-code-to-product",
-      "lectureId": "lecture-08",
-      "type": "user-insight",
-      "origin": "user",
-      "excerpt": "生成软件的成本不等于投入生产的成本。 第一版代码、界面和演示可以极快生成；状态迁移、系统集成、权限、验证、部署、维护和现实执行仍然存在。写出代码只是生产链的一段。"
-    },
-    {
-      "id": "l08-traditional-agent-cloud",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-traditional-agent-cloud",
-      "lectureId": "lecture-08",
-      "type": "figure",
-      "origin": "course",
-      "excerpt": "图 1：课堂画面的二次恢复。Agent Cloud 的差异不只是请求更长，而是需要持续状态、工具调用、执行与失败处理。 Agent workload 带来新的基础设施要求： 长时间运行和恢复； 持续保存中间状态； 访问文件、网络、数据库和外部工具； 安全地运行不可信代码； 控制并发、速率与预算； 当任务失败或偏离时接管"
-    },
-    {
-      "id": "l08-agentic-infrastructure",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-agentic-infrastructure",
-      "lectureId": "lecture-08",
-      "type": "figure",
-      "origin": "course",
-      "excerpt": "图 2：这是 Vercel 对自身战略的公司框架，不等于 Agent 基础设施最终只有一个平台层。"
-    },
-    {
-      "id": "l08-permission",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-permission",
-      "lectureId": "lecture-08",
-      "type": "user-insight",
-      "origin": "user+external",
-      "excerpt": "模型会做，不等于组织允许它做。 企业必须把读取、操作、预算、对外承诺和例外处理权编码进系统，Agent 才能真正执行。能力与授权属于不同层。"
-    },
-    {
-      "id": "l08-software-layers",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-software-layers",
-      "lectureId": "lecture-08",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "软件层 当前生成速度 仍然困难的部分 展示、表单、短期演示 很快 用户研究、可靠交互、品牌一致性 常规后端、数据表、工作流 快速进入生成范围 正确业务规则、异常处理 历史数据与跨系统集成 可大量辅助 既有状态、迁移和责任边界 身份、权限、安全、审计 可生成配置 授权、风险、合规和问责 长期运行与系统记录 部分自动化 真"
-    },
-    {
-      "id": "l08-software-2-0",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-software-2-0",
+      "id": "l08-fig-software-2-0",
+      "url": "/lecture/coding-ai-and-future-of-software/#l08-fig-software-2-0",
       "lectureId": "lecture-08",
       "type": "figure",
       "origin": "assigned-reading",
-      "excerpt": "今天的 Agent 又增加一层：模型不仅成为程序的一部分，还会直接生成和修改 Software 1.0 代码、调用工具并操作基础设施。两者共同降低软件生产成本，但生产可靠性仍需要外部系统。"
+      "excerpt": "图 1：Karpathy 对传统代码与神经网络程序的对照。 进入 Agent 时代后，系统行为不只在代码或权重中，而是分散在多个层次： 因此，“软件 2.0 替代软件 1.0”不够准确。现实系统会混合两者：模型负责理解模糊意图和生成方案，确定性软件负责保存状态、执行交易和验证关键约束。"
     },
     {
-      "id": "l08-module-selection",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-module-selection",
+      "id": "l08-production-cost",
+      "url": "/lecture/coding-ai-and-future-of-software/#l08-production-cost",
       "lectureId": "lecture-08",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "训练中熟悉 → 搜索可见 → 接口可理解 → 结果可验证 → 更高复用概率 不应把所有机制都叫“AI SEO”。真正的竞争发生在文档、接口设计、可组合性、运行质量和既有生态共同形成的选择概率。"
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜软件生成变便宜后，生产化和组织适配会成为主要成本 AI 可以在几分钟内生成一个演示或小工具，但软件真正进入生产，还要接入数据、迁移状态、配置权限、验证结果、部署、维护，并让组织愿意改变原有流程。 软件总成本 = 生成 + 集成 + 状态迁移 + 权限 + 验证 + 部署 + 维护 + 组织适配 "
     },
     {
-      "id": "l08-qa-saas",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-qa-saas",
+      "id": "l08-fig-traditional-agent-cloud",
+      "url": "/lecture/coding-ai-and-future-of-software/#l08-fig-traditional-agent-cloud",
       "lectureId": "lecture-08",
-      "type": "qa",
+      "type": "figure",
       "origin": "course",
-      "excerpt": "SaaS 会被按需生成的软件取代吗？ 展示、短期演示和部分工作流会更容易生成；系统记录、历史数据、权限和长期运行仍可能保留。不同软件层不会同步变化。"
+      "excerpt": "图 2：课堂对传统请求—响应云和长时间 Agent 云的对照。 Agent 基础设施至少需要三类能力： 为编码 Agent 服务 ：仓库、预览、测试、部署和回滚； 为各种 Agent 提供运行环境 ：长期任务、沙盒、浏览器、身份、状态和工具； 由 Agent 自动运营云 ：监控、诊断、修改、部署和测量形成闭环。"
     },
     {
-      "id": "l08-qa-disposable",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-qa-disposable",
+      "id": "l08-fig-agentic-infrastructure",
+      "url": "/lecture/coding-ai-and-future-of-software/#l08-fig-agentic-infrastructure",
       "lectureId": "lecture-08",
-      "type": "qa",
+      "type": "figure",
       "origin": "course",
-      "excerpt": "什么软件可以生成后直接丢弃？ 一次性演示和短期内部工具更适合；承担持续业务状态、交易和责任的系统需要长期维护。"
+      "excerpt": "图 3：课堂对 Agent 基础设施三类方向的概括。 这会改变云平台的基本对象。过去管理的是服务器、函数和请求；未来还要管理任务、预算、权限、记忆、工具调用和最终结果。"
     },
     {
-      "id": "l08-qa-selection",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-qa-selection",
+      "id": "l08-agent-discoverability",
+      "url": "/lecture/coding-ai-and-future-of-software/#l08-agent-discoverability",
       "lectureId": "lecture-08",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "Agent 为什么更容易使用某些框架和组件？ 训练先验、可检索文档、低理解成本和容易验证的结果共同影响选择，而不只是品牌曝光。"
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜Agent 更偏好容易发现、组合和验证的软件 一个工具即使用得不多，只要 Agent 能搜索到、快速理解、直接调用并验证结果，也可能被采用。未来软件竞争不只是在训练数据里出现得多，还要让机器能够低成本试用和判断好坏。 被 Agent 采用的概率 ∝ 可发现性 × 可验证性 ÷ 集成成本 模块化会"
     },
     {
-      "id": "l08-qa-value-layer",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-qa-value-layer",
+      "id": "l08-china-organization",
+      "url": "/lecture/coding-ai-and-future-of-software/#l08-china-organization",
       "lectureId": "lecture-08",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "模型之上的价值在哪里？ 部署、网络、隔离执行、安全、状态和真实工作流把模型能力转成产品；公司优势仍取决于这些能力能否复用并形成客户控制。"
+      "type": "user-insight",
+      "origin": "user+external",
+      "excerpt": "Alpha Mao笔记｜中美企业 AI 采用率的差异，可能取决于组织愿意交出多少权限 美国 SaaS 更常见的路径是软件先定义标准流程，组织围绕系统运行；中国大型企业则往往由人决定流程，再让软件逐项定制。这会影响 Agent 能够直接继承多少现有权限。 AI 会让界面、报表、接口转换和部分定制流程更容易生成，因此中国企"
     },
     {
-      "id": "l08-qa-human-parameters",
-      "url": "/lecture/coding-ai-and-future-of-software/#l08-qa-human-parameters",
-      "lectureId": "lecture-08",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "为什么原有速率限制和计费参数会失效？ 它们按人类交互频率设计；Agent 可以长时间、多并发运行，需要新的预算、审批和异常控制。"
-    },
-    {
-      "id": "l09-drug-development-chain",
-      "url": "/lecture/ai-in-life-sciences/#l09-drug-development-chain",
+      "id": "l09-fig-claude-scrna-qc",
+      "url": "/lecture/ai-in-life-sciences/#l09-fig-claude-scrna-qc",
       "lectureId": "lecture-09",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "理解疾病 → 选择靶点 → 选择药物类型 → 设计分子 → 实验优化 → 候选药 → 非临床开发 → 人体试验 → 监管审批与生产 课堂给出的传统数量级是：从想法到获批药物往往需要 10–15 年 。这个漫长周期并不由单一瓶颈造成，而是多段实验、开发、临床和监管过程串联的结果。 理解疾病 ：弄清疾病由什么机制引起； 选"
-    },
-    {
-      "id": "l09-two-routes",
-      "url": "/lecture/ai-in-life-sciences/#l09-two-routes",
-      "lectureId": "lecture-09",
-      "type": "figure-spec",
-      "origin": "editor",
-      "excerpt": "路线 输入 AI 主要作用 输出 Chai：专业分子设计 靶点结构、表位和分子约束 直接生成候选分子 少量待实验验证的分子 Anthropic：通用科研 Agent 科研问题、论文、数据、工具和流程 组织完整研究工作并调用专业模型 分析、实验方案和下一步行动 两条路线并不互斥。通用 Agent 可以在外层理解问题、调用"
-    },
-    {
-      "id": "l09-chai2-evidence",
-      "url": "/lecture/ai-in-life-sciences/#l09-chai2-evidence",
-      "lectureId": "lecture-09",
-      "type": "figure-spec",
-      "origin": "external",
-      "excerpt": "Chai-2 抗体实验 结果 目标数量 52 每目标/格式测试候选 不超过 20 至少获得一个结合分子的目标 26 / 52 所有抗体设计的平均结合命中率 15.5% VHH（纳米抗体格式）命中率 20.0% scFv（单链抗体片段格式）命中率 13.7% 设计到湿实验结果 少于两周 这里有两个容易混淆的分母： 26 "
-    },
-    {
-      "id": "l09-under-five-years",
-      "url": "/lecture/ai-in-life-sciences/#l09-under-five-years",
-      "lectureId": "lecture-09",
-      "type": "speaker-prediction",
-      "origin": "course",
-      "excerpt": "讲者预测 如果模型能力、实验设计、早期指标和临床运营同时进步，Eric 认为一部分药物项目未来可能在五年以内完成完整研发。课堂同时承认，安全、患者和生物过程仍有自己的时间尺度。"
+      "type": "figure",
+      "origin": "assigned-reading",
+      "excerpt": "图 1：Anthropic 展示的单细胞 RNA 测序质量控制工作流。 这类系统的价值来自减少科学家在工具之间搬运信息的成本。研究工作经常需要：查文献、写脚本、清理数据、选择统计方法、生成图表、记录步骤和修改假设。通用 Agent 可以把这些数字环节组织起来。 但它不能只靠语言流畅度保证科学正确。可靠科学 Agent "
     },
     {
       "id": "l09-agent-callable-services",
@@ -1829,63 +1273,15 @@
       "lectureId": "lecture-09",
       "type": "user-insight",
       "origin": "user+external",
-      "excerpt": "Alpha Mao 观点｜现实服务开始成为 Agent 可以购买的能力 过去依赖电话、邮件、报价和人工协调的服务，可以被重做成一条标准交易接口：发现服务、提交数字输入、获得价格、创建订单、追踪状态、读取结构化结果，再根据结果发起下一轮任务。 2026 年，Adaptyv Bio 发布了面向人和 AI Agent 的湿实"
+      "excerpt": "Alpha Mao笔记｜线下服务会像 API 一样成为 Agent 可以直接购买和调用的能力 Agent 不一定要亲自操作实验仪器。只要实验服务能够被机器发现、报价、下单、跟踪并返回结构化结果，现实中的人和设备就可以成为 Agent 工作流的一部分。 第一阶段可以仍由人完成线下工作，关键是服务目录、交易状态和结果对 A"
     },
     {
-      "id": "l09-claude-scrna-qc",
-      "url": "/lecture/ai-in-life-sciences/#l09-claude-scrna-qc",
-      "lectureId": "lecture-09",
-      "type": "figure",
-      "origin": "assigned-reading",
-      "excerpt": "图 1：Anthropic 指定材料中的示例。它说明通用 Agent 如何调用专业分析流程，不证明所有生命科学任务都已达到人类专家水平。 这也帮助理解 Chai 与 Anthropic 的关系：专业模型可以持续变强，通用 Agent 则负责理解问题、连接系统、保存上下文和决定何时调用哪个模型。真正的产品往往由多种能力组"
-    },
-    {
-      "id": "l09-tool-vs-asset",
-      "url": "/lecture/ai-in-life-sciences/#l09-tool-vs-asset",
+      "id": "l09-tools-vs-assets",
+      "url": "/lecture/ai-in-life-sciences/#l09-tools-vs-assets",
       "lectureId": "lecture-09",
       "type": "user-insight",
       "origin": "user+external",
-      "excerpt": "科学价值创造不等于公司价值捕获。 一个模型对药物成功贡献很大，不代表工具公司天然拥有药物资产的上行；反过来，直接做药可以获得更大收益，也意味着公司必须承担靶点、实验、临床、监管和融资风险。最优边界取决于能力能否跨项目复用，以及下游风险是否值得内部化。 课堂没有替两种路线选出唯一赢家，这种不确定性应当保留。"
-    },
-    {
-      "id": "l09-qa-two-routes",
-      "url": "/lecture/ai-in-life-sciences/#l09-qa-two-routes",
-      "lectureId": "lecture-09",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "Chai 与 Anthropic 分别在做什么？ Chai 把靶点和约束直接转成候选分子；Anthropic 希望用通用模型、产品和工具贯穿科研、药物开发、临床和监管。一个更接近专业 CAD，一个更接近科研操作系统。"
-    },
-    {
-      "id": "l09-qa-drug-chain",
-      "url": "/lecture/ai-in-life-sciences/#l09-qa-drug-chain",
-      "lectureId": "lecture-09",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "为什么设计出 binder 仍然离药物很远？ 因为结合只是分子的一项性质。靶点、功能、稳定性、安全、制造和人体疗效都必须分别验证。AI 可以缩小搜索空间，不能跳过这些问题。"
-    },
-    {
-      "id": "l09-qa-clinical",
-      "url": "/lecture/ai-in-life-sciences/#l09-qa-clinical",
-      "lectureId": "lecture-09",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "分子设计变好，会不会让临床试验也更短？ 可能。更大的真实疗效、更早的可靠指标和更高效的临床运营，都能降低验证难度。但安全和疾病自然过程仍然需要时间。"
-    },
-    {
-      "id": "l09-qa-experiments",
-      "url": "/lecture/ai-in-life-sciences/#l09-qa-experiments",
-      "lectureId": "lecture-09",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "AI 进步以后，实验室的工作会减少吗？ 未必。更高质量的设计提高每次实验的预期价值，也可能让团队愿意测试更多候选。实验的角色从盲目筛选转向高价值验证，数量和重要性都可能上升。"
-    },
-    {
-      "id": "l09-qa-business-boundary",
-      "url": "/lecture/ai-in-life-sciences/#l09-qa-business-boundary",
-      "lectureId": "lecture-09",
-      "type": "qa",
-      "origin": "course",
-      "excerpt": "AI 公司应该卖工具，还是自己做药？ Josh 强调横向复用和分散临床风险，Eric 强调拥有最终资产的上行。现实公司通常在软件、合作和自有管线之间组合，没有一个对所有团队都成立的答案。"
+      "excerpt": "Alpha Mao笔记｜AI 提高研发效率，不等于工具公司能拿到药物资产的价值 分子设计模型可以显著提高整个行业的研发效率，但药物的最终价值还取决于靶点选择、实验、知识产权、临床资本、监管和患者渠道。工具公司只控制其中一部分。 路径 能获得什么 主要代价 向多家药企提供工具和合作 更多项目、反馈和较早收入 大部分成功药"
     }
   ],
   "people": [
@@ -1940,7 +1336,7 @@
     },
     {
       "name": "Yash Patil",
-      "organization": "Applied Intelligence",
+      "organization": "Applied Compute",
       "lectures": [
         "lecture-06"
       ]
@@ -1975,47 +1371,48 @@
     }
   ],
   "topics": [
-    "accelerators",
-    "agent-cloud",
-    "agent-economics",
-    "agent-services",
+    "agent-compute",
+    "agent-data",
+    "agent-ready-software",
+    "agentic-infrastructure",
     "ai-factory",
     "ai-for-science",
-    "bottlenecks",
+    "ai-infrastructure",
     "coding-agents",
-    "competitive-advantage",
     "consumer-ai",
+    "context-engineering",
     "continual-learning",
+    "cuda-ecosystem",
     "custom-silicon",
-    "data-centers",
+    "data-center-economics",
     "digital-labor",
     "drug-discovery",
-    "energy",
     "enterprise-ai",
-    "enterprise-evaluation",
-    "experience-data",
-    "gpu-economy",
-    "heterogeneous-compute",
-    "inference",
+    "enterprise-knowledge",
+    "era-of-experience",
+    "gpu",
+    "heterogeneous-systems",
+    "inference-cloud",
     "inference-economics",
-    "inference-location",
-    "inference-serving",
-    "model-deployment",
-    "multi-cloud",
-    "open-weights",
-    "organizational-context",
-    "permissions",
-    "platform-boundary",
-    "platform-strategy",
-    "posttraining",
-    "software-economics",
-    "software-production",
-    "specialization",
-    "usable-compute",
-    "value-capture",
+    "machine-executable-authority",
+    "model-serving",
+    "open-models",
+    "orchestration",
+    "organizational-change",
+    "platform-economics",
+    "post-training",
+    "power",
+    "protein-design",
+    "rebound-effect",
+    "scheduling",
+    "scientific-agents",
+    "service-as-software",
+    "site-selection",
+    "software-2-0",
+    "specialized-accelerators",
+    "switching-costs",
     "value-stack",
     "vertical-integration",
-    "wet-lab",
-    "workflow-redesign"
+    "wet-lab-feedback"
   ]
 }

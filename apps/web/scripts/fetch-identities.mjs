@@ -34,7 +34,7 @@ const PEOPLE = [
   { id: "eric-kaudererer-abrams", name: "Eric Kauderer-Abrams", lecture: "lecture-09",
     cands: [] },
   { id: "josh-meier", name: "Josh Meier", lecture: "lecture-09",
-    cands: ["https://unavatar.io/github/joshmeier"] },
+    cands: [] },
 ];
 
 const ORGS = [

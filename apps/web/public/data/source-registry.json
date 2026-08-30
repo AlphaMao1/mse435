@@ -232,20 +232,8 @@
       "relatedLectures": [
         "lecture-03"
       ],
-      "relatedBlocks": [
-        "l03-ai-factory-components",
-        "l03-electrons-to-intelligence",
-        "l03-cost-build-up",
-        "l03-iaas-economics",
-        "l03-managed-ai-economics"
-      ],
-      "relatedFigures": [
-        "l03-ai-factory-components",
-        "l03-electrons-to-intelligence",
-        "l03-cost-build-up",
-        "l03-iaas-economics",
-        "l03-managed-ai-economics"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -406,12 +394,8 @@
       "relatedLectures": [
         "lecture-04"
       ],
-      "relatedBlocks": [
-        "l04-value-stack"
-      ],
-      "relatedFigures": [
-        "l04-value-stack"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -461,12 +445,8 @@
       "relatedLectures": [
         "lecture-05"
       ],
-      "relatedBlocks": [
-        "l05-five-layer-cake"
-      ],
-      "relatedFigures": [
-        "l05-five-layer-cake"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -550,16 +530,8 @@
       "relatedLectures": [
         "lecture-06"
       ],
-      "relatedBlocks": [
-        "l06-bottlenecks",
-        "l06-pretraining-posttraining",
-        "l06-data-boundary"
-      ],
-      "relatedFigures": [
-        "l06-bottlenecks",
-        "l06-pretraining-posttraining",
-        "l06-data-boundary"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -570,12 +542,8 @@
       "relatedLectures": [
         "lecture-06"
       ],
-      "relatedBlocks": [
-        "l06-jagged-intelligence"
-      ],
-      "relatedFigures": [
-        "l06-jagged-intelligence"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -677,12 +645,8 @@
       "relatedLectures": [
         "lecture-07"
       ],
-      "relatedBlocks": [
-        "l07-platform-position"
-      ],
-      "relatedFigures": [
-        "l07-platform-position"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -705,12 +669,8 @@
       "relatedLectures": [
         "lecture-07"
       ],
-      "relatedBlocks": [
-        "l07-request-lifecycle"
-      ],
-      "relatedFigures": [
-        "l07-request-lifecycle"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -750,14 +710,8 @@
       "relatedLectures": [
         "lecture-08"
       ],
-      "relatedBlocks": [
-        "l08-traditional-agent-cloud",
-        "l08-agentic-infrastructure"
-      ],
-      "relatedFigures": [
-        "l08-traditional-agent-cloud",
-        "l08-agentic-infrastructure"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -780,12 +734,8 @@
       "relatedLectures": [
         "lecture-08"
       ],
-      "relatedBlocks": [
-        "l08-software-2-0"
-      ],
-      "relatedFigures": [
-        "l08-software-2-0"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -885,12 +835,8 @@
       "relatedLectures": [
         "lecture-09"
       ],
-      "relatedBlocks": [
-        "l09-claude-scrna-qc"
-      ],
-      "relatedFigures": [
-        "l09-claude-scrna-qc"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -912,12 +858,8 @@
       "relatedLectures": [
         "lecture-09"
       ],
-      "relatedBlocks": [
-        "l09-chai2-evidence"
-      ],
-      "relatedFigures": [
-        "l09-chai2-evidence"
-      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
       "timeRanges": []
     },
     {
@@ -1013,10 +955,32 @@
     },
     {
       "id": "s76",
-      "url": "https://nanda.media.mit.edu/ai_report_2025.pdf",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/08/18/coreweave-crwv-q2-2026-earnings-call-transcript/",
       "sourceType": "footnote-source",
       "relatedLectures": [
-        "lecture-04"
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s77",
+      "url": "https://finance.sina.com.cn/stock/companyt/2026-07-23/doc-iniiufvk4580366.shtml",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-05"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s78",
+      "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/cloud-in-china-the-outlook-for-2025",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-08"
       ],
       "relatedBlocks": [],
       "relatedFigures": [],

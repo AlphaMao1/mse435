@@ -234,6 +234,6 @@ it("frontmatter schema accepts the real canonical example", () => {
     join(process.cwd(), "../../content/lectures/lecture-01.md"),
     "utf8",
   );
-  const fm = raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
   expect(() => FrontmatterSchema.parse(require("yaml").parse(fm))).not.toThrow();
 });

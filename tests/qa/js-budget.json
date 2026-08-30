@@ -2,104 +2,172 @@
   "schema": "mse435-qa/js-budget/v1",
   "rule": "ordinary page interactive JS target <10 KB gzip; framework runtime must be absent",
   "frameworkRuntimeShipped": [],
-  "pagesMeasured": 88,
+  "pagesMeasured": 90,
   "worstPages": [
     {
-      "url": "/",
-      "jsGzipBytes": 2558,
-      "cssGzipBytes": 3785,
+      "url": "search\\",
+      "jsGzipBytes": 4861,
+      "cssGzipBytes": 4533,
       "details": [
         {
-          "src": "index.astro_astro_type_script_index_0_lang.BSCO9wWR.js",
-          "gzipBytes": 2558
+          "src": "_astro/search.astro_astro_type_script_index_0_lang.CtOMMM8c.js",
+          "gzipBytes": 1268
+        },
+        {
+          "src": "_astro/paths.BkIKa_D9.js",
+          "gzipBytes": 129
+        },
+        {
+          "src": "_astro/search.astro_astro_type_script_index_1_lang.DAcIzBjG.js",
+          "gzipBytes": 97
+        },
+        {
+          "src": "_astro/index.astro_astro_type_script_index_0_lang.JGEo9Evg.js",
+          "gzipBytes": 3367
         }
       ],
       "withinBudget": true
     },
     {
       "url": "lecture\\ai-factories-at-gigawatt-scale\\",
-      "jsGzipBytes": 78,
-      "cssGzipBytes": 3785,
+      "jsGzipBytes": 3593,
+      "cssGzipBytes": 4533,
       "details": [
         {
-          "src": "_slug_.astro_astro_type_script_index_0_lang.B6bdlkTz.js",
-          "gzipBytes": 78
+          "src": "_astro/_slug_.astro_astro_type_script_index_0_lang.DAcIzBjG.js",
+          "gzipBytes": 97
+        },
+        {
+          "src": "_astro/index.astro_astro_type_script_index_0_lang.JGEo9Evg.js",
+          "gzipBytes": 3367
+        },
+        {
+          "src": "_astro/paths.BkIKa_D9.js",
+          "gzipBytes": 129
         }
       ],
       "withinBudget": true
     },
     {
       "url": "lecture\\ai-in-life-sciences\\",
-      "jsGzipBytes": 78,
-      "cssGzipBytes": 3785,
+      "jsGzipBytes": 3593,
+      "cssGzipBytes": 4533,
       "details": [
         {
-          "src": "_slug_.astro_astro_type_script_index_0_lang.B6bdlkTz.js",
-          "gzipBytes": 78
+          "src": "_astro/_slug_.astro_astro_type_script_index_0_lang.DAcIzBjG.js",
+          "gzipBytes": 97
+        },
+        {
+          "src": "_astro/index.astro_astro_type_script_index_0_lang.JGEo9Evg.js",
+          "gzipBytes": 3367
+        },
+        {
+          "src": "_astro/paths.BkIKa_D9.js",
+          "gzipBytes": 129
         }
       ],
       "withinBudget": true
     },
     {
       "url": "lecture\\building-the-inference-cloud\\",
-      "jsGzipBytes": 78,
-      "cssGzipBytes": 3785,
+      "jsGzipBytes": 3593,
+      "cssGzipBytes": 4533,
       "details": [
         {
-          "src": "_slug_.astro_astro_type_script_index_0_lang.B6bdlkTz.js",
-          "gzipBytes": 78
+          "src": "_astro/_slug_.astro_astro_type_script_index_0_lang.DAcIzBjG.js",
+          "gzipBytes": 97
+        },
+        {
+          "src": "_astro/index.astro_astro_type_script_index_0_lang.JGEo9Evg.js",
+          "gzipBytes": 3367
+        },
+        {
+          "src": "_astro/paths.BkIKa_D9.js",
+          "gzipBytes": 129
         }
       ],
       "withinBudget": true
     },
     {
       "url": "lecture\\coding-ai-and-future-of-software\\",
-      "jsGzipBytes": 78,
-      "cssGzipBytes": 3785,
+      "jsGzipBytes": 3593,
+      "cssGzipBytes": 4533,
       "details": [
         {
-          "src": "_slug_.astro_astro_type_script_index_0_lang.B6bdlkTz.js",
-          "gzipBytes": 78
+          "src": "_astro/_slug_.astro_astro_type_script_index_0_lang.DAcIzBjG.js",
+          "gzipBytes": 97
+        },
+        {
+          "src": "_astro/index.astro_astro_type_script_index_0_lang.JGEo9Evg.js",
+          "gzipBytes": 3367
+        },
+        {
+          "src": "_astro/paths.BkIKa_D9.js",
+          "gzipBytes": 129
         }
       ],
       "withinBudget": true
     },
     {
       "url": "lecture\\economics-of-generative-ai\\",
-      "jsGzipBytes": 78,
-      "cssGzipBytes": 3785,
+      "jsGzipBytes": 3593,
+      "cssGzipBytes": 4533,
       "details": [
         {
-          "src": "_slug_.astro_astro_type_script_index_0_lang.B6bdlkTz.js",
-          "gzipBytes": 78
+          "src": "_astro/_slug_.astro_astro_type_script_index_0_lang.DAcIzBjG.js",
+          "gzipBytes": 97
+        },
+        {
+          "src": "_astro/index.astro_astro_type_script_index_0_lang.JGEo9Evg.js",
+          "gzipBytes": 3367
+        },
+        {
+          "src": "_astro/paths.BkIKa_D9.js",
+          "gzipBytes": 129
         }
       ],
       "withinBudget": true
     },
     {
       "url": "lecture\\enterprise-ai-and-service-as-software\\",
-      "jsGzipBytes": 78,
-      "cssGzipBytes": 3785,
+      "jsGzipBytes": 3593,
+      "cssGzipBytes": 4533,
       "details": [
         {
-          "src": "_slug_.astro_astro_type_script_index_0_lang.B6bdlkTz.js",
-          "gzipBytes": 78
+          "src": "_astro/_slug_.astro_astro_type_script_index_0_lang.DAcIzBjG.js",
+          "gzipBytes": 97
+        },
+        {
+          "src": "_astro/index.astro_astro_type_script_index_0_lang.JGEo9Evg.js",
+          "gzipBytes": 3367
+        },
+        {
+          "src": "_astro/paths.BkIKa_D9.js",
+          "gzipBytes": 129
         }
       ],
       "withinBudget": true
     },
     {
       "url": "lecture\\enterprise-internal-knowledge\\",
-      "jsGzipBytes": 78,
-      "cssGzipBytes": 3785,
+      "jsGzipBytes": 3593,
+      "cssGzipBytes": 4533,
       "details": [
         {
-          "src": "_slug_.astro_astro_type_script_index_0_lang.B6bdlkTz.js",
-          "gzipBytes": 78
+          "src": "_astro/_slug_.astro_astro_type_script_index_0_lang.DAcIzBjG.js",
+          "gzipBytes": 97
+        },
+        {
+          "src": "_astro/index.astro_astro_type_script_index_0_lang.JGEo9Evg.js",
+          "gzipBytes": 3367
+        },
+        {
+          "src": "_astro/paths.BkIKa_D9.js",
+          "gzipBytes": 129
         }
       ],
       "withinBudget": true
     }
   ],
-  "pass": false
+  "pass": true
 }

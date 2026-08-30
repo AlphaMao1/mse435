@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
+    "test:audit": "node --test scripts/audit-report.test.mjs",
     "shots": "node scripts/screenshots.mjs",
-    "qa": "playwright test && node scripts/audit-report.mjs"
+    "qa": "playwright test && pnpm test:audit && node scripts/audit-report.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",

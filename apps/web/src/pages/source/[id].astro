@@ -1,6 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
 import { sourcesSync, orderedArticles } from "../../lib/content";
+import { sitePath } from "../../lib/paths";
+
+const imageFiles = import.meta.glob("../../../public/data/images.json", { eager: true }) as Record<
+  string,
+  { default: Record<string, { w: number; h: number; variants?: Array<{ src: string; width: number }> }> }
+>;
+const IMAGE_SIZES = Object.values(imageFiles)[0]?.default ?? {};
 
 export function getStaticPaths() {
   return sourcesSync().map((s) => ({ params: { id: s.id } }));
@@ -9,6 +17,7 @@ export function getStaticPaths() {
 const sources = sourcesSync();
 const { id } = Astro.params;
 const src = sources.find((s) => s.id === id)!;
+const assetSize = src.originalAsset ? IMAGE_SIZES[src.originalAsset] : undefined;
 
 const TYPE_LABELS: Record<string, string> = {
   "official-video": "课程官方录像",
@@ -19,6 +28,7 @@ const TYPE_LABELS: Record<string, string> = {
   "asset-provenance": "图片资产来源",
 };
 const typeLabel = TYPE_LABELS[src.sourceType] ?? src.sourceType;
+const displayTitle = [src.title, src.publisher].find((value) => value?.trim()) ?? typeLabel;
 
 interface Backlink {
   lectureId: string;
@@ -33,7 +43,7 @@ for (const { article } of orderedArticles()) {
     backlinks.push({
       lectureId: article.id,
       lectureTitle: article.title,
-      url: `/lecture/${article.slug}/#${b.anchor}`,
+      url: sitePath(`/lecture/${article.slug}/#${b.anchor}`),
       excerpt: b.type === "figure" || b.type === "figure-spec" ? `图形：${b.alt ?? b.id}` : "",
     });
   }
@@ -54,10 +64,10 @@ for (const bl of backlinks) {
 const relatedLectureTitles = new Map(orderedArticles().map(({ index }) => [index.id, index]));
 ---
 
-<Base title={`来源 ${src.id}｜${src.title ?? typeLabel}｜MS&E 435 编校版`}>
+<Base title={`来源 ${src.id}｜${displayTitle}｜MS&E 435 编校版`}>
   <section class="wrap-read" style="padding-top:48px;">
     <p class="kicker neutral">SOURCE · {typeLabel}</p>
-    <h1 class="lecture-title" style="font-size:clamp(24px,4vw,32px);">{src.title ?? src.url}</h1>
+    <h1 class="lecture-title" style="font-size:clamp(24px,4vw,32px);overflow-wrap:anywhere;">{displayTitle}</h1>
     <div class="meta-line hairline-top">
       {[src.publisher, src.publishedDate, src.timeRanges.length ? `课堂时间 ${src.timeRanges.join("、")}` : ""]
         .filter(Boolean)
@@ -85,8 +95,16 @@ const relatedLectureTitles = new Map(orderedArticles().map(({ index }) => [index
 
     {
       src.originalAsset && (
-        <figure style="margin-top:20px;">
-          <img src={src.originalAsset} alt="" loading="lazy" decoding="async" style="border:1px solid var(--mse-hairline);max-width:420px;" />
+        <figure style="margin-top:20px;max-width:420px;">
+          <ResponsiveImage
+            src={src.originalAsset}
+            alt={src.title ?? "原始公开资产"}
+            width={assetSize?.w}
+            height={assetSize?.h}
+            variants={assetSize?.variants}
+            sizes="(min-width: 456px) 420px, calc(100vw - 36px)"
+            style="border:1px solid var(--mse-hairline);display:block;max-width:100%;height:auto;"
+          />
           <figcaption class="fig-caption">原始公开资产</figcaption>
         </figure>
       )
@@ -98,7 +116,7 @@ const relatedLectureTitles = new Map(orderedArticles().map(({ index }) => [index
           关联课程：
           {src.relatedLectures.map((lid) => {
             const idx = relatedLectureTitles.get(lid);
-            return idx ? <a href={`/lecture/${idx.slug}/`} class="src-detail-link">{idx.title}</a> : lid;
+            return idx ? <a href={sitePath(`/lecture/${idx.slug}/`)} class="src-detail-link">{idx.title}</a> : lid;
           })}
         </p>
       )
@@ -128,6 +146,6 @@ const relatedLectureTitles = new Map(orderedArticles().map(({ index }) => [index
   }
 
   <section class="wrap-read" style="margin:40px auto 0;">
-    <a class="src-detail-link" href="/search/">← 返回索引</a>
+    <a class="src-detail-link" href={sitePath("/search/")}>← 返回索引</a>
   </section>
 </Base>

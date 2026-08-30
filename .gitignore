@@ -1,5 +1,7 @@
 node_modules/
 dist/
+apps/web/public/assets-responsive/
+work/
 .build/
 build/content-model/
 .astro/

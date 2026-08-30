@@ -1,4 +1,15 @@
 {
   "rule": "≥24px both axes for non-inline controls",
+  "projects": [
+    "desktop",
+    "mobile"
+  ],
+  "routes": [
+    "/",
+    "/search/",
+    "/source/s01/",
+    "/lecture/ai-factories-at-gigawatt-scale/",
+    "/lecture/ai-in-life-sciences/"
+  ],
   "violations": []
 }

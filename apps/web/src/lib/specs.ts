@@ -116,8 +116,6 @@ function agentTaskGraph(): SpecVisual {
   const cx = 300;
   inner += box(cx - 90, 26, 180, 54, ["模型判断"], EVID, "计划、生成参数");
   inner += box(cx - 130, 150, 260, 58, ["搜索 / 数据库", "CPU 或虚拟机执行"], LINE, "外部世界");
-  inner += arrow(cx - 40, 80);
-  void 0;
   // vertical arrows both ways
   inner += `<line x1="${cx - 40}" y1="82" x2="${cx - 40}" y2="146" stroke="${LINE}" stroke-width="1.4"/><path d="M${cx - 40},148 l-4,-6 h8 z" fill="${LINE}"/>`;
   inner += `<line x1="${cx + 40}" y1="148" x2="${cx + 40}" y2="84" stroke="${LINE}" stroke-width="1.4"/><path d="M${cx + 40},82 l-4,6 h8 z" fill="${LINE}"/>`;
@@ -391,8 +389,8 @@ function chai2Evidence(): SpecVisual {
     <tr><td>每目标/格式测试候选</td><td>不超过 20</td></tr>
     <tr><td>至少获得一个结合分子的目标</td><td>26 / 52</td></tr>
     <tr><td>所有抗体设计的平均结合命中率</td><td>15.5%</td></tr>
-    <tr><td>VHH 命中率</td><td>20.0%</td></tr>
-    <tr><td>scFv 命中率</td><td>13.7%</td></tr>
+    <tr><td>VHH（纳米抗体格式）命中率</td><td>20.0%</td></tr>
+    <tr><td>scFv（单链抗体片段格式）命中率</td><td>13.7%</td></tr>
     <tr><td>设计到湿实验结果</td><td>少于两周</td></tr>
   </tbody></table></div></details>`;
   return { title: "Chai-2 抗体实验证据", desc: svgReplaceDesc(svg), body: svg + tableHtml };
