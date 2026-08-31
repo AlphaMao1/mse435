@@ -131,23 +131,23 @@
     },
     {
       "path": "lectures/lecture-03.md",
-      "size_bytes": 22695,
-      "sha256": "b256e97f8937de91e85b30b4ceb456e27e40c74ba7d360d5f729a4afa5f5f474"
+      "size_bytes": 23046,
+      "sha256": "618f5826140d6eec8733dcc8dd7d68d4996a3e4f1d94918a7c9843a8b7aca74a"
     },
     {
       "path": "lectures/lecture-04.md",
-      "size_bytes": 18826,
-      "sha256": "be437e761d72670c0cc16a9be4d6d2585954fd8a64ce50a36175775b2450d024"
+      "size_bytes": 20477,
+      "sha256": "effbfdd19a276620ee7b355d0c0a41b6aca59f4cafe469312cbf5ee6c20c205c"
     },
     {
       "path": "lectures/lecture-05.md",
-      "size_bytes": 18329,
-      "sha256": "86d44c56929170b12a60d07e58296f364d4fb2f3819a785ee6bf9d52b679d727"
+      "size_bytes": 19125,
+      "sha256": "d14bac529c18007533c148bd74d9de9e6e722064cdaac3987e51e6795a770c45"
     },
     {
       "path": "lectures/lecture-06.md",
-      "size_bytes": 19128,
-      "sha256": "232a10eb0e1b980b35c22ee1c177efa4b70bf3b85bd562f3b9ae139a75ba07b2"
+      "size_bytes": 19694,
+      "sha256": "340f4c255a62bf24083acdafc4fd6d949a1a3775fb93547c5cc47b58c64e4d0e"
     },
     {
       "path": "lectures/lecture-07.md",
@@ -156,8 +156,8 @@
     },
     {
       "path": "lectures/lecture-08.md",
-      "size_bytes": 17113,
-      "sha256": "ba23fc22cb2df78f261077170a6242d1790017931663ac0848527464fcda386a"
+      "size_bytes": 18808,
+      "sha256": "5c26e9ad2557081961aab4a94cea58905c9704c5b460ef1b7601d0e2ab408825"
     },
     {
       "path": "lectures/lecture-09.md",
