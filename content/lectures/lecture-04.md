@@ -35,7 +35,9 @@ updated: 2026-08-29
 
 > 如果模型已经能通过考试、写代码、分析文件，为什么多数企业的组织结构和工作方式仍然没有发生同等幅度的变化？第四课的答案不是“模型还不够聪明”，而是：企业工作从来不只由通用知识决定，它还依赖状态、权限、隐性规则、责任和组织协作。
 
-Databricks 联合创始人 Ali Ghodsi 用一句刻意挑衅的话开场：从很多知识任务看，今天的模型已经具备足以被称为“通用智能”的能力。Chris Paik 的课前文章则更进一步，认为自然语言生成软件会压低传统软件的进入壁垒。课堂真正有价值的部分，不是判断“软件会不会死亡”，而是把模型能力和企业结果之间缺失的环节逐层拆开。[^lecture][^paik][^ali-solomon]
+Databricks 源于 UC Berkeley AMPLab 的 Apache Spark 项目，Ali Ghodsi 等人在 2013 年把研究团队变成公司，随后从 Spark 扩展到 Lakehouse、数据治理、分析和 AI 平台。公司目前公开披露拥有超过 2 万家客户，覆盖 60% 以上的《财富》500 强企业；Ali 的视角因此来自长期服务大型企业数据和生产系统，而不只是模型产品。[^databricks-company]
+
+Ali 用一句刻意挑衅的话开场：从很多知识任务看，今天的模型已经具备足以被称为“通用智能”的能力。Chris Paik 的课前文章则更进一步，认为自然语言生成软件会压低传统软件的进入壁垒。课堂真正有价值的部分，不是判断“软件会不会死亡”，而是把模型能力和企业结果之间缺失的环节逐层拆开。[^lecture][^paik][^ali-solomon]
 
 ## 模型知道很多，却不知道此刻企业里发生了什么
 
@@ -122,12 +124,6 @@ origin: user+external
 `切换成本 = 界面 + 集成 + 数据迁移 + 定制 + 流程改造 + 验证与风险`
 
 AI 最直接降低的是界面、常规代码和部分集成成本；它不能自动消除历史数据、业务状态、员工培训、权限重新配置和出错损失。
-
-对大型企业软件而言，接口本身常是重要壁垒。一家公司可能同时使用几十套系统，高客单价软件多年积累的连接器、字段映射和部署经验，会让后来者即使功能相似，也难以低风险替换。AI 会显著降低接口代码和格式转换成本，但“两个字段是否真代表同一业务状态”、谁有权写回、异常怎样处理，仍需要语义、权限和验证。
-
-长期运行的遗留系统尤其能说明这一点。它们看起来可能像难以维护的“屎山代码”，但许多奇怪分支实际承载着未写进文档的业务不变量：特殊客户怎样计费，某类异常为什么不能自动关闭，月底哪一步必须保留人工确认。AI 可以更快读懂和重写代码，却不能仅凭代码外观判断一段行为究竟是缺陷还是制度。只要测试、观测和责任记录不完整，重写成本就不会消失，而会从“写出新代码”转移到“证明新系统没有破坏旧世界”。
-
-AI 助手还增加了一种新的沉淀：长期互动形成的上下文。系统逐渐了解用户偏好、项目历史、常用资料和判断方式，迁移时不仅要搬数据，还要搬“这个系统已经怎样与我共同工作”。如果未来记忆和上下文可以标准化导出，这项锁定会减弱；如果它被平台封闭控制，就会成为新的切换成本。
 
 <!-- mse435:block
 id: l04-seven-powers
@@ -257,8 +253,6 @@ alt: 云与 AI 价值栈从基础设施向应用延伸
 
 ## 医疗和教育为什么不能只用“软件替代”判断
 
-课堂把医疗视为高价值应用，但 Alpha Mao 的讨论进一步区分了两类行业。
-
 <!-- mse435:block
 id: l04-responsibility-loop
 type: user-insight
@@ -312,3 +306,4 @@ origin: user+external
 [^ali-solomon]: Goldman Sachs, *Ali Ghodsi in Conversation with David Solomon*。本文使用 Ali 对 Databricks、企业数据、AI 商业化和组织变化的补充讨论。https://www.youtube.com/watch?v=WLrRhc6hig4
 [^ai-index]: Stanford HAI, *2026 AI Index Report — Technical Performance*。本文使用开放权重与闭源模型前沿能力差距的评估。https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance
 [^epoch]: Epoch AI, *Open–Closed ECI Gap*。本文使用开放模型追赶闭源前沿的时间差估计。https://epoch.ai/data-insights/open-closed-eci-gap
+[^databricks-company]: Databricks, *Data Intelligence Platform*。本文使用公司的 Berkeley/Spark 起点、统一数据与 AI 平台定位、客户数量和《财富》500 强覆盖信息。https://www.databricks.com/

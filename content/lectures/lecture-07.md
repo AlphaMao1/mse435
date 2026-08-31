@@ -35,7 +35,9 @@ updated: 2026-08-29
 
 > 用户看到的是一个 API 返回答案，推理平台看到的却是一连串生产决策：请求去哪个区域、哪种 GPU 上是否已经加载模型、队列多长、能否复用缓存、怎样批处理、何时扩容、失败后怎样降级。第七课讨论的不是“租 GPU”，而是怎样把模型稳定地变成在线产品。
 
-Baseten 联合创始人 Tuhin Srivastava 把推理定义为一门独立生产学科。它位于模型与云之间，负责把快速变化的模型、硬件和业务目标连接起来。课前访谈强调定制模型和开放模型的商业机会，技术文章则逐层解释请求生命周期。课堂真正留下的问题是：**独立推理平台能否形成长期控制点，还是最终会被云厂商、模型公司和大型客户同时挤压。**[^lecture][^tuhin][^inference]
+Baseten 由 Tuhin Srivastava 等四位工程师于 2019 年创立，最初解决机器学习模型难以从研究进入生产的问题，随后把重点转向高性能推理。它不以自建单一云为核心，而是提供跨云和私有环境的模型部署、运行时优化、扩缩容、可观测性与工程服务，是云厂商和模型 API 之外的一类独立推理平台。[^baseten-company]
+
+Tuhin 把推理定义为一门独立生产学科。它位于模型与云之间，负责把快速变化的模型、硬件和业务目标连接起来。课前访谈强调定制模型和开放模型的商业机会，技术文章则逐层解释请求生命周期。课堂真正留下的问题是：**独立推理平台能否形成长期控制点，还是最终会被云厂商、模型公司和大型客户同时挤压。**[^lecture][^tuhin][^inference]
 
 ## 一次推理请求经历了什么
 
@@ -291,3 +293,4 @@ origin: user+external
 [^inference]: Baseten, *AI Inference Explained*。本文使用请求生命周期、Prefill、Decode、批处理、缓存、模型服务器与硬件运行的技术说明及原图。https://www.baseten.co/blog/ai-inference-explained/
 [^ai-index]: Stanford HAI, *2026 AI Index Report — Technical Performance*。本文使用开放权重与闭源模型能力差距的评估。https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance
 [^epoch]: Epoch AI, *Open–Closed ECI Gap*。本文使用开放模型相对闭源前沿的时间差估计。https://epoch.ai/data-insights/open-closed-eci-gap
+[^baseten-company]: Baseten, *Meet the Engineers Behind Baseten*。本文使用其 2019 年成立、从模型部署走向全栈推理平台，以及当前跨云生产服务的信息。https://www.baseten.co/about-us/

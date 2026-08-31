@@ -7,7 +7,7 @@
   "validation": {
     "lectures": 9,
     "semantic_blocks": 45,
-    "footnote_references": 55,
+    "footnote_references": 62,
     "asset_files": 20,
     "asset_references": 40,
     "errors": 0,
@@ -17,7 +17,7 @@
     {
       "path": "README.md",
       "size_bytes": 1130,
-      "sha256": "348fbfaf88c21657c796bf448b8c3e9e4451cb5e4e54be81b0d5024997c45b14"
+      "sha256": "c796ca67bfa55ec9c7df37854357a3b863940ca711b5bd651444e0ad3f166169"
     },
     {
       "path": "assets/l01/gross-profit-share.png",
@@ -121,23 +121,23 @@
     },
     {
       "path": "lectures/lecture-01.md",
-      "size_bytes": 18539,
-      "sha256": "5d25b170485b3e1441d7e851ba4d8b8c061769ee0691b0cb95ad6d72e0342f95"
+      "size_bytes": 17930,
+      "sha256": "8697b74355480836a4f7d8e09d763db7a069838de9cb0a48e9dab4c38beab8ae"
     },
     {
       "path": "lectures/lecture-02.md",
-      "size_bytes": 18474,
-      "sha256": "43885975003afb6d015c69184c257b53ef28889c694b034976c8103a055bcbad"
+      "size_bytes": 18829,
+      "sha256": "25002f2d1cff3ee66cf89ee8c7070a9c1a7fb689cba4f976c3eb8a1176b1d86c"
     },
     {
       "path": "lectures/lecture-03.md",
-      "size_bytes": 22118,
-      "sha256": "ea1acebc4607baeea1956bd814438993b070d537639a92ebb4a3075dbf23e09d"
+      "size_bytes": 22695,
+      "sha256": "b256e97f8937de91e85b30b4ceb456e27e40c74ba7d360d5f729a4afa5f5f474"
     },
     {
       "path": "lectures/lecture-04.md",
-      "size_bytes": 19713,
-      "sha256": "cd6d2efad175f15fd80b2eff23bcf9e4d6863237f0a418e1327b6559c2979ddb"
+      "size_bytes": 18826,
+      "sha256": "be437e761d72670c0cc16a9be4d6d2585954fd8a64ce50a36175775b2450d024"
     },
     {
       "path": "lectures/lecture-05.md",
@@ -146,23 +146,23 @@
     },
     {
       "path": "lectures/lecture-06.md",
-      "size_bytes": 18860,
-      "sha256": "c25addedc4f0c7209092cdb30f78946a4680b66de33d19ed1738afa95476b077"
+      "size_bytes": 19128,
+      "sha256": "232a10eb0e1b980b35c22ee1c177efa4b70bf3b85bd562f3b9ae139a75ba07b2"
     },
     {
       "path": "lectures/lecture-07.md",
-      "size_bytes": 15555,
-      "sha256": "78c3599be65478762a95fe900d2530389c7417731b555bff467879992ff34713"
+      "size_bytes": 16142,
+      "sha256": "292503646498846813cb3fc5ed926af523eafa5bbd3cbfa853e8c88a80cb18ad"
     },
     {
       "path": "lectures/lecture-08.md",
-      "size_bytes": 17770,
-      "sha256": "c286596660feb7db130c47e1de3bf9190270b2e372642df5f5a5b6e7a5fbc663"
+      "size_bytes": 17113,
+      "sha256": "ba23fc22cb2df78f261077170a6242d1790017931663ac0848527464fcda386a"
     },
     {
       "path": "lectures/lecture-09.md",
-      "size_bytes": 22060,
-      "sha256": "10183824c5048cab6f0980354f41683a852882ce9df7fffb507b2bd54e881337"
+      "size_bytes": 22256,
+      "sha256": "b750fc44a640b382b73847328306f4f1ba6b459c5ff4ae55d854b5de26482ea6"
     },
     {
       "path": "sources/manifest.json",

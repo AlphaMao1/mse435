@@ -37,7 +37,7 @@ test("all public routes respond with the expected status", async ({ page, reques
   const registry = (await (await request.get("/data/source-registry.json")).json()) as {
     sources: Array<{ id: string }>;
   };
-  expect(registry.sources).toHaveLength(78);
+  expect(registry.sources).toHaveLength(85);
   for (const source of registry.sources) {
     const response = await page.goto(`/source/${source.id}/`);
     expect(response?.status(), source.id).toBe(200);
@@ -104,7 +104,7 @@ for (const width of [320, 390, 768, 1440]) {
       ...registry.sources.map((source) => `/source/${source.id}/`),
       "/route-that-does-not-exist/",
     ];
-    expect(urls).toHaveLength(91);
+    expect(urls).toHaveLength(98);
     const bad: string[] = [];
     await page.setViewportSize({ width, height: 900 });
     for (const u of urls) {

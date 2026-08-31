@@ -35,7 +35,9 @@ updated: 2026-08-29
 
 > 买到 GPU 只是开始。它还需要稳定电力、变电站、冷却、网络、建筑、施工队和一整套运维系统。第三课把 AI 从抽象的软件能力还原成一条物理生产链：电子进入数据中心，经过计算和软件组织，最终变成 token、模型服务和可以完成任务的数字劳动。
 
-Crusoe 联合创始人兼 CEO Chase Lochmiller 从美国得州 Abilene 园区讲起。园区最终规划约 2.1GW，八栋建筑可以在同一后端网络上共同承担训练任务。这不是“把普通数据中心放大几十倍”，而是电力系统、工业建设、计算集群与 AI 工作负载开始共同设计。[^lecture]
+Crusoe 由 Chase Lochmiller 和 Cully Cavness 于 2018 年创立，最早利用油田原本会被燃烧浪费的天然气为高性能计算供电，随后进入 GPU 云和大型 AI 数据中心。今天它同时寻找能源、建设和运营 AI 工厂，并提供 Crusoe Cloud，是少数把能源、工程建设和算力服务放在同一家公司内的 AI 基础设施企业。[^crusoe-company]
+
+Chase 从美国得州 Abilene 园区讲起。园区最终规划约 2.1GW，八栋建筑可以在同一后端网络上共同承担训练任务。这不是“把普通数据中心放大几十倍”，而是电力系统、工业建设、计算集群与 AI 工作负载开始共同设计。[^lecture]
 
 课前两份材料分别提供数据中心成本结构和 Crusoe 从废弃能源走向 AI 基础设施的历史，使课堂可以直接追问：**一兆瓦算力到底要花多少钱、能产生多少收入，以及为什么最稀缺的东西会不断变化。**[^primer][^mckinsey]
 
@@ -383,3 +385,4 @@ AI 数据中心是一条从能源到可用智能的工业生产链。吉瓦级�
 [^growth]: Philippe Aghion, Benjamin F. Jones and Charles I. Jones, *Artificial Intelligence and Economic Growth*, NBER Working Paper 23928。本文使用 AI 自动化生产任务与思想生产、并可能改变长期增长动力的分析。https://www.nber.org/papers/w23928
 [^weak-links]: Chad Jones and Christopher Tonetti, automation and weak-links manuscript。本文使用“总体生产率受仍未自动化的必要弱环节约束”的机制。https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf
 [^coreweave-a100]: CoreWeave, Q2 2026 earnings call。本文使用 CEO 关于新签 A100 合同延续到 2029 年的说明，作为旧 GPU 仍有商业需求的现实证据。https://www.fool.com/earnings/call-transcripts/2026/08/18/coreweave-crwv-q2-2026-earnings-call-transcript/
+[^crusoe-company]: Crusoe, *About Crusoe*。本文使用其 2018 年成立、从废弃天然气计算转向垂直整合 AI 基础设施，以及当前 AI 工厂与云业务的信息。https://www.crusoe.ai/about/company

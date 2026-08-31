@@ -955,6 +955,28 @@
     },
     {
       "id": "s76",
+      "url": "https://groq.com/company",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-02"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s77",
+      "url": "https://www.crusoe.ai/about/company",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-03"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s78",
       "url": "https://www.fool.com/earnings/call-transcripts/2026/08/18/coreweave-crwv-q2-2026-earnings-call-transcript/",
       "sourceType": "footnote-source",
       "relatedLectures": [
@@ -965,7 +987,18 @@
       "timeRanges": []
     },
     {
-      "id": "s77",
+      "id": "s79",
+      "url": "https://www.databricks.com/",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-04"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s80",
       "url": "https://finance.sina.com.cn/stock/companyt/2026-07-23/doc-iniiufvk4580366.shtml",
       "sourceType": "footnote-source",
       "relatedLectures": [
@@ -976,7 +1009,51 @@
       "timeRanges": []
     },
     {
-      "id": "s78",
+      "id": "s81",
+      "url": "https://www.appliedcompute.com/company/fundraise",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-06"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s82",
+      "url": "https://www.baseten.co/about-us/",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-07"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s83",
+      "url": "https://vercel.com/blog/zeit-is-now-vercel",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s84",
+      "url": "https://vercel.com/ai",
+      "sourceType": "footnote-source",
+      "relatedLectures": [
+        "lecture-08"
+      ],
+      "relatedBlocks": [],
+      "relatedFigures": [],
+      "timeRanges": []
+    },
+    {
+      "id": "s85",
       "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/cloud-in-china-the-outlook-for-2025",
       "sourceType": "footnote-source",
       "relatedLectures": [

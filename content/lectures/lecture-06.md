@@ -35,7 +35,7 @@ updated: 2026-08-29
 
 > 企业拥有大量文件和数据，为什么这些资产并没有自动变成更强的 AI？第六课把“知识”推进到“经验”：真正有价值的不只是系统看过什么，而是它在什么状态下采取了什么行动、结果如何、为什么成功或失败，以及这些反馈能否进入下一轮改进。
 
-Yash Patil 是 Applied Compute 联合创始人兼 CEO，曾参与 OpenAI 的后训练、Evals 和 Agentic Coding 研究，相关工作后来发展为 Codex。Applied Compute 的出发点是：通用模型不了解企业内部的评价标准和专有工作，企业需要围绕真实任务建立专门化系统。[^lecture]
+Yash Patil 是 Applied Compute 联合创始人兼 CEO，曾参与 OpenAI 的后训练、Evals 和 Agentic Coding 研究，相关工作后来发展为 Codex。Applied Compute 由多位前 OpenAI 研究人员创立，当前为企业训练和部署围绕内部工作、评价标准与数据持续改进的专用 Agent；公司在 2026 年披露累计融资 8000 万美元。[^lecture][^applied-company]
 
 Yash 从企业内部知识与 Agent 产品出发，Andrej Karpathy 的年度回顾提供当前模型能力的技术背景，David Silver 与 Richard Sutton 的《经验时代》则提出更长期的学习方向。三者共同指向一个判断：**静态语料让模型获得广泛先验，真实环境中的行动—结果闭环，才可能形成持续差异。**[^karpathy][^experience]
 
@@ -367,3 +367,4 @@ origin: user+external
 [^experience]: David Silver and Richard S. Sutton, *Welcome to the Era of Experience*。本文使用持续环境、经验流、行动与结果反馈，以及从人类数据向 Agent 经验学习迁移的框架。https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf
 [^openai-data]: OpenAI, *How Your Data Is Used to Improve Model Performance*。本文用于区分消费者与企业产品的数据使用和用户控制。https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/
 [^anthropic-data]: Anthropic Privacy Center, *Is My Data Used for Model Training?*。本文用于说明商业产品数据、用户选择和模型训练之间的边界。https://privacy.anthropic.com/en/articles/7996868-is-my-data-used-for-model-training
+[^applied-company]: Applied Compute, *The Advantage You Own*。本文使用其创始团队、企业专用 Agent 产品方向和融资信息。https://www.appliedcompute.com/company/fundraise

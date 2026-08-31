@@ -773,12 +773,6 @@
     },
     {
       "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#ai-会怎样改写中国企业软件的旧约束",
-      "title": "AI 会怎样改写中国企业软件的旧约束",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-08",
       "url": "/lecture/coding-ai-and-future-of-software/#权限比能力更早成为瓶颈",
       "title": "权限比能力更早成为瓶颈",
       "level": 2
@@ -787,12 +781,6 @@
       "lectureId": "lecture-08",
       "url": "/lecture/coding-ai-and-future-of-software/#面向-agent-的商业入口必须机器可执行",
       "title": "面向 Agent 的商业入口必须机器可执行",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-08",
-      "url": "/lecture/coding-ai-and-future-of-software/#人类尺度的限制会被-agent-打破",
-      "title": "人类尺度的限制会被 Agent 打破",
       "level": 2
     },
     {
@@ -859,12 +847,6 @@
       "lectureId": "lecture-09",
       "url": "/lecture/ai-in-life-sciences/#ai-可能增加实验需求而不是减少实验",
       "title": "AI 可能增加实验需求，而不是减少实验",
-      "level": 2
-    },
-    {
-      "lectureId": "lecture-09",
-      "url": "/lecture/ai-in-life-sciences/#怎样把线下实验变成-agent-可以调用的服务",
-      "title": "怎样把线下实验变成 Agent 可以调用的服务",
       "level": 2
     },
     {
@@ -1257,7 +1239,7 @@
       "lectureId": "lecture-08",
       "type": "user-insight",
       "origin": "user+external",
-      "excerpt": "Alpha Mao笔记｜中美企业 AI 采用率的差异，可能取决于组织愿意交出多少权限 美国 SaaS 更常见的路径是软件先定义标准流程，组织围绕系统运行；中国大型企业则往往由人决定流程，再让软件逐项定制。这会影响 Agent 能够直接继承多少现有权限。 AI 会让界面、报表、接口转换和部分定制流程更容易生成，因此中国企"
+      "excerpt": "Alpha Mao笔记｜中美企业 AI 采用率的差异，可能取决于组织愿意交出多少权限 传统 SaaS 的规模经济建立在高固定研发成本和低单客户边际成本上。客户接受相对标准的产品，供应商就能用同一套软件服务更多公司。 中国企业软件长期面临一个结构性难题：最容易标准化的中小客户付费能力较弱，预算充足的大客户又经常要求私有部"
     },
     {
       "id": "l09-fig-claude-scrna-qc",
@@ -1273,7 +1255,7 @@
       "lectureId": "lecture-09",
       "type": "user-insight",
       "origin": "user+external",
-      "excerpt": "Alpha Mao笔记｜线下服务会像 API 一样成为 Agent 可以直接购买和调用的能力 Agent 不一定要亲自操作实验仪器。只要实验服务能够被机器发现、报价、下单、跟踪并返回结构化结果，现实中的人和设备就可以成为 Agent 工作流的一部分。 第一阶段可以仍由人完成线下工作，关键是服务目录、交易状态和结果对 A"
+      "excerpt": "Alpha Mao笔记｜线下服务会像 API 一样成为 Agent 可以直接购买和调用的能力 许多实验室服务今天仍依靠邮件、表格、销售沟通和人工解释。Agent 要真正形成闭环，需要像调用云 API 一样调用现实服务。 Agent 不一定要亲自操作实验仪器。只要实验服务能够被机器发现、报价、下单、跟踪并返回结构化结果，"
     },
     {
       "id": "l09-tools-vs-assets",

@@ -2,7 +2,7 @@
   "schema": "mse435-qa/js-budget/v1",
   "rule": "ordinary page interactive JS target <10 KB gzip; framework runtime must be absent",
   "frameworkRuntimeShipped": [],
-  "pagesMeasured": 90,
+  "pagesMeasured": 97,
   "worstPages": [
     {
       "url": "search\\",

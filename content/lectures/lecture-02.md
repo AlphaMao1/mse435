@@ -38,7 +38,7 @@ updated: 2026-08-29
 
 > AI 不像传统软件那样“开发一次，复制无数次”。每生成一个 token，都要重新调动芯片、内存、网络和电力。本课真正追问的不是哪块芯片跑分更高，而是谁能以更低成本、更低时延，把足够多的 token 稳定交付给真实应用。
 
-第二课把第一课的产业倒三角继续向下拆。Brad Gerstner 是 Altimeter 创始人兼 CEO，长期同时投资公开市场和科技创业公司；Sunny Madra 是连续创业者，曾任 Groq 总裁并推动 GroqCloud。Brad 从资本市场和需求侧解释“智能”为什么可能成为极大的新商品，Sunny 则从芯片与推理系统出发，说明同一种模型为什么会在不同硬件上产生完全不同的成本和使用体验。[^lecture][^altimeter][^groq-reading]
+第二课把第一课的产业倒三角继续向下拆。Brad Gerstner 是科技投资机构 Altimeter 的创始人兼 CEO，长期同时投资公开市场和科技创业公司。Sunny Madra 是连续创业者，曾任 Groq 总裁并推动 GroqCloud。Groq 由 Google TPU 的早期负责人 Jonathan Ross 于 2016 年创立，从自研 LPU 芯片逐步扩展到覆盖多地数据中心的实时推理云。Brad 从资本市场和需求侧解释“智能”为什么可能成为极大的新商品，Sunny 则从芯片与推理系统出发，说明同一种模型为什么会在不同硬件上产生完全不同的成本和使用体验。[^lecture][^altimeter][^groq-reading][^groq-company]
 
 两组讨论最后汇合成一个问题：**AI 时代的核心生产函数，正在从“拥有多少计算”转向“每单位电力和资本能够生产多少有用 token”。**
 
@@ -310,3 +310,4 @@ AI 芯片的经济学不能用峰值算力或单次跑分概括。推理包含�
 [^altimeter]: Acquired, *Altimeter (with Brad Gerstner)*。本文使用 Brad Gerstner 对 AI 需求、知识工作价值池和资本市场周期的完整论述。https://www.youtube.com/watch?v=npBC3R-dOr0
 [^groq-reading]: 20VC, *Groq Founder, Jonathan Ross: OpenAI & Anthropic Will Build Their Own Chips & Will NVIDIA Hit $10TRN*。本文使用其对 TPU 起源、Groq 架构选择、推理市场和专用芯片竞争的说明。https://www.youtube.com/watch?v=VfIK5LFGnlk
 [^groq-nvidia]: Groq, *Groq and NVIDIA Enter Non-Exclusive Inference Technology Licensing Agreement to Accelerate AI Inference at Global Scale*。本文用于核实双方安排的性质及其并非简单整体收购。https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale
+[^groq-company]: Groq, *Company*。本文使用 Groq 从芯片走向全球推理云的业务定位、开发者覆盖和基础设施信息。https://groq.com/company
