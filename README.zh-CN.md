@@ -77,3 +77,5 @@ docs/adr/                   # 仍然有效的架构决策
 ---
 
 代码与构建工具链采用 [MIT License](LICENSE) 开源；课程原始教学内容版权归原课程作者与 Stanford 所有。
+
+*更多开源项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1)。*

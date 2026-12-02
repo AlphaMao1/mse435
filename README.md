@@ -29,3 +29,7 @@ pnpm test:e2e
 ## License
 
 Build tooling, compiler, and web template are released under the [MIT License](LICENSE). Original Stanford MS&E 435 lecture rights remain with their respective authors and Stanford University.
+
+---
+
+*More open-source projects at [github.com/AlphaMao1](https://github.com/AlphaMao1).*
